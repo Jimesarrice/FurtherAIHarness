@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_interface">Interface</string>
+    <string name="settings_glow">Lighting effects</string>
+    <string name="settings_glow_hint">On-device models use cool colors and online models use warm colors. The home touch effect is separate.</string>
+    <string name="settings_run_glow">Model activity light</string>
+    <string name="settings_glow_intensity">Activity light intensity</string>
+    <string name="settings_home_glow">Home touch effect</string>
+    <string name="settings_chat_pet">Deepy chat pet</string>
+    <string name="chat_pet_idle">Idle</string>
+    <string name="chat_pet_working">Model is working…</string>
+    <string name="chat_pet_waiting">Waiting for confirmation</string>
+    <string name="chat_pet_complete">Reply complete</string>
+    <string name="chat_pet_error">Something went wrong</string>
+    <string name="chat_pet_description">Deepy: %1$s</string>
+    <string name="chat_pet_expand">Expand status bubble</string>
+    <string name="chat_pet_collapse">Collapse status bubble</string>
+    <string name="chat_pet_task_progress">%1$d of %2$d tasks complete</string>
+    <string name="settings_hardware_diagnostics">Device and labs</string>
+    <string name="settings_edition_sideload">Sideload edition</string>
+    <string name="settings_edition_play">Play edition</string>
+    <string name="settings_qwen_voice">Qwen3-TTS voice</string>
+    <string name="local_image_gallery_empty">No saved images yet. Generated or downloaded images appear here.</string>
+    <string name="settings_media_service">Image and video generation service</string>
+    <string name="settings_media_tasks">Generation history</string>
+    <string name="settings_media_tasks_empty">No generation tasks yet. Images and videos requested in chat appear here.</string>
+    <string name="settings_media_tasks_refresh">Refresh task list</string>
+    <string name="session_rename_title">Rename</string>
+    <string name="session_name">Name</string>
+    <string name="session_trash_checking">Checking linked files…</string>
+    <string name="session_trash_rechecking">Check again</string>
+    <string name="session_trash_moving">Moving the chat and linked files to Trash…</string>
+    <string name="session_trash_meeting">The meeting recording and transcript will also move to Trash.</string>
+    <string name="session_trash_originals">Linked local originals to move to Trash: %1$d. Exported copies are not affected.</string>
+    <string name="session_trash_shared">Files kept because other chats or branches use them: %1$d.</string>
+    <string name="video_studio_tts_setup">For on-device narration, install Qwen3-TTS in Model downloads. For online narration, configure a provider in Voice &amp; meetings and select online speech in Privacy.</string>
+    <string name="session_trash_confirm">Move to Trash</string>
+</resources>

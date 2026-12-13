@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="speech_model_import_title">导入语音模型</string>
+    <string name="speech_model_import_hint">选择已授权的模型目录。</string>
+</resources>

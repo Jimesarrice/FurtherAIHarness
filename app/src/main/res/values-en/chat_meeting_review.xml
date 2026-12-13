@@ -1,0 +1,12 @@
+<resources>
+    <string name="chat_meeting_review_open">Review meeting actions</string>
+    <string name="chat_meeting_review_pick">Choose a meeting to review</string>
+    <string name="chat_meeting_review_picker_notice">Shows up to 50 meetings already in Workspace. Selecting one doesn’t send its transcript.</string>
+    <string name="chat_meeting_review_loading">Loading local meetings…</string>
+    <string name="chat_meeting_review_empty">No meetings are available in Workspace.</string>
+    <string name="chat_meeting_review_list_error">Couldn’t read local meetings. Close and reopen the picker to try again.</string>
+    <string name="chat_meeting_review_date">%1$s, %2$s</string>
+    <string name="chat_meeting_review_id">Meeting ID: %1$s</string>
+    <string name="chat_meeting_review_preparing">Preparing the extraction target. Transcript not sent…</string>
+    <string name="chat_meeting_review_running">Extracting proposals for review only…</string>
+</resources>

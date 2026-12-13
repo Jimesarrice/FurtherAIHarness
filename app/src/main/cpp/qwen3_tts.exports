@@ -1,0 +1,1 @@
+{ global: Java_dev_aiharness_device_Qwen3TtsNative_*; local: *; };

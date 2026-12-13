@@ -1,0 +1,10 @@
+Bundled: pyannote-segmentation.int8.onnx
+Bytes: 1540506
+SHA-256: d582f4b4c6b48205de7e0643c57df0df5615a3c176189be3fc461e9d18827b5d
+Original model: https://huggingface.co/pyannote/segmentation-3.0
+Original model-card license: mit
+Original model revision: e66f3d3b9eb0873085418a7b813d3b369bf160bb
+Conversion: https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0
+Conversion code: https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/pyannote/segmentation
+Copyright (c) 2020 CNRS. See LICENSE-pyannote.txt.
+The bundled file is an INT8 ONNX conversion, not the original checkpoint.

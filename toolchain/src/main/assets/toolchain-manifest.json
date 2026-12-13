@@ -1,0 +1,1483 @@
+{
+  "schema": 1,
+  "version": "1.0.1",
+  "abi": "arm64-v8a",
+  "java": "OpenJDK17",
+  "android_api": 36,
+  "native": [
+    {
+      "file": "libabsl_base.so",
+      "bytes": 43320,
+      "sha256": "b5f177a06b2bf17c78435c1605924bd5620e5a79f30459e7a6184bc1cc66124c",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_base_cpu_detect.so",
+      "bytes": 5000,
+      "sha256": "822002ffd0430887cfc4227430f6ce0e0a3ace189c4646a61c92f424b46feb41",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_city.so",
+      "bytes": 6568,
+      "sha256": "5c3e20e3d2605821241a7f3ef916adbedbb46444fd49edeba1b79b6d5d0f4942",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_civil_time.so",
+      "bytes": 42464,
+      "sha256": "fecba9fec13d37f3dd514969c6c13e993cba482ea60a7f0a170faa5575419f62",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_clock_interface.so",
+      "bytes": 8312,
+      "sha256": "dafc923cae7b44eeac7c8bc47e4a3490d838e4c4b5391a42a80353045c60b8d5",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_cord.so",
+      "bytes": 113296,
+      "sha256": "714265b88db187e1b1c020f7091b8294893802f85599c4c0a3c6f2ff32a05a07",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_cord_internal.so",
+      "bytes": 86448,
+      "sha256": "e434557c44ff910f7070c4e7a7042026b12311b8c6ca029982bd57bb5326b4b9",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_cordz_functions.so",
+      "bytes": 6056,
+      "sha256": "099286c7d80bcdb8bc7f026b6aacc9934ee060088df55ea50921ed23bb1bd59f",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_cordz_handle.so",
+      "bytes": 38320,
+      "sha256": "00feb8eddbc355a66c319b7db7403d07550ab61141d0f19fe87b80a965f31189",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_cordz_info.so",
+      "bytes": 43944,
+      "sha256": "94080e40464e5e44ed521d41273c98303304bf9ce74b8071156ceffdb8e06520",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_cordz_sample_token.so",
+      "bytes": 5712,
+      "sha256": "0ca5a23d20c475c2ce207cc8c1a3f32caaeaf6ef99f5f5ffb9d729d4e28e427c",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_crc32c.so",
+      "bytes": 40080,
+      "sha256": "a702473871f0efb1c7c4e6de9ba0fa0885483c2f731912384d58dbbedaee27aa",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_crc_cord_state.so",
+      "bytes": 46984,
+      "sha256": "36e1d8ad79172db673ffcfbe38372312d77bb00c92e4f68242be3ed1e29eeefa",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_crc_internal.so",
+      "bytes": 41936,
+      "sha256": "c7ced5ac5ed9a528d0f519ad97c0f7e9e86222f334c2f065a79917cd3b905fb4",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_debugging_internal.so",
+      "bytes": 15328,
+      "sha256": "db03b6f95835b766d8342538611dd814446a1ab7d213546fdfdbf416556be683",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_decode_rust_punycode.so",
+      "bytes": 5776,
+      "sha256": "e64e32e8173a547f1018ee56e4ed3a7499449ce9df8f74996c08505821b8450c",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_demangle_internal.so",
+      "bytes": 78416,
+      "sha256": "a1d0710f7cf9e4c2c7fc338a0975b3ef438d012c771a4c7f15125d33fa205e83",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_demangle_rust.so",
+      "bytes": 16488,
+      "sha256": "dff47bb249ebd1f97a55ab4084be104476d756be5a0b4aeed18bb0d90916a364",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_die_if_null.so",
+      "bytes": 6192,
+      "sha256": "bc59400f416dfd2fd91562edc695d3314b59093955b771544f12d7559eb149f3",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_examine_stack.so",
+      "bytes": 6920,
+      "sha256": "57390d37d02a19649804b5c49294c729d24fad810ad5c974d7984dcf711d2873",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_exponential_biased.so",
+      "bytes": 7344,
+      "sha256": "39524ce079a04ffff81dd3ab9ea049e974fbb59e758cef74f19b844a36fef63c",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_failure_signal_handler.so",
+      "bytes": 39680,
+      "sha256": "42972c778710afb60d0000318339bfe77eb7c3a3b44f7ecc9ad5311b87eb3044",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_commandlineflag.so",
+      "bytes": 5464,
+      "sha256": "7fe86ccdfeb39c23e9cd4de35d2a3816ba9f0bcc889e005e9412fcfd3f01efbd",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_commandlineflag_internal.so",
+      "bytes": 5072,
+      "sha256": "0cd890d2d7e08a8ee37e68fb375789b802b45101dd9470cebcc4b1b48c527fc5",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_config.so",
+      "bytes": 52632,
+      "sha256": "1a82215f630c28e552c5f0c916dde52663df65cbab70478edff3706c75de078b",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_internal.so",
+      "bytes": 65392,
+      "sha256": "bf5f913ddbeb69ecd165c9425712c5f8b7c937deffdd227cdc651598e165832a",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_marshalling.so",
+      "bytes": 67696,
+      "sha256": "734e5dea60ac004bc9ece2f380c473ea96667380f547a2a1b8b635d8333001fc",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_parse.so",
+      "bytes": 97840,
+      "sha256": "d4fd1beca33747d35fe71e1df6f35e966883fbe13c103dff64b58686942125f4",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_private_handle_accessor.so",
+      "bytes": 5392,
+      "sha256": "2b36f03907931f7ce5af9a77043360e102be780de6d4a8285db59c16e5d397cc",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_program_name.so",
+      "bytes": 35944,
+      "sha256": "f55d261b1bfc477b1a0adff1e334075d5919e270166b3576c6a80c1b1ce8d9e5",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_reflection.so",
+      "bytes": 67144,
+      "sha256": "daa788a3a00f3b3f65b21e7baa3374ce0abc0a31bb4f2bac948996cfaacf52db",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_usage.so",
+      "bytes": 35168,
+      "sha256": "0b3e7539662a5f70c650f63d73838f78ec6e9b68501261388acd9d174cb3bfce",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_flags_usage_internal.so",
+      "bytes": 76968,
+      "sha256": "feb2d396e9f3395826aa7be9321889ed8b59a8bd057008942df5c62c0ab6d8b6",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_generic_printer_internal.so",
+      "bytes": 41176,
+      "sha256": "0d27f4e7f6cb1196f333987e890d323c3fd8821ee2f7f77c8454276d2ccecd86",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_graphcycles_internal.so",
+      "bytes": 52144,
+      "sha256": "e6f4b13852f9c504de7c3c93456649f6559d4707131fe97350b13907c5267893",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_hardening.so",
+      "bytes": 4080,
+      "sha256": "9004463cf988e525c213089500633b08bfec21a90da712a44bf27e92442faedf",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_hash.so",
+      "bytes": 6544,
+      "sha256": "878e48d66d4347c2acdf3a07750ad115fc62d051e5fe1ddbb188bb81408dd580",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_hashtable_profiler.so",
+      "bytes": 54432,
+      "sha256": "2f3e06cf1c6171908c380c27517ada1679732e4a7a5511f4c582279e38cbb801",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_hashtablez_sampler.so",
+      "bytes": 44032,
+      "sha256": "3ed130301c4da4259a44a970049d32839e6bcbf2a037f56083d8a9fdea029f9f",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_int128.so",
+      "bytes": 44984,
+      "sha256": "ed0716a64bf2c93a4850e910f95b789fd48d898287d08b7d77c35ef02afbc281",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_kernel_timeout_internal.so",
+      "bytes": 9440,
+      "sha256": "434fd519616aff404b0f1e75f520eadd006c044e3dc1db31749fcd9a4de409dd",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_leak_check.so",
+      "bytes": 4896,
+      "sha256": "18d3ae199d0b1c14e06bd247b22532a4447c5073ab590a59b47df49afd961aff",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_entry.so",
+      "bytes": 41224,
+      "sha256": "634e006a44c94f04ca59710aa1072a1293ddf0d220d0933c4d5666be9c41b350",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_flags.so",
+      "bytes": 47704,
+      "sha256": "1802a9e406b8f04ee46cdb21c61573884d46acc57c6b7f864fcebd3bc90d86ad",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_globals.so",
+      "bytes": 41768,
+      "sha256": "a4c42b09c6586bfc51c3a4067c0261a723c56d020605eef9049edc85dde42cb8",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_initialize.so",
+      "bytes": 4584,
+      "sha256": "fe6fad3238441c33c922e7def99ac660d477b3c07f1def6c03164e963e34ca44",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_check_op.so",
+      "bytes": 53624,
+      "sha256": "d7fbac5ed282c3bd4b8cf0755e6b4c9726570298689d3e0404e4e1c1984a9dd7",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_conditions.so",
+      "bytes": 7176,
+      "sha256": "c00052f7da1bafb982ae2dfe5a4c4cc6398be6860cb9b4858dcea0bab36542f7",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_fnmatch.so",
+      "bytes": 4976,
+      "sha256": "e09a90db36a8cbfcf7b8928b245422220420032aaf7afb0f495d9b0e4518bf59",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_format.so",
+      "bytes": 9256,
+      "sha256": "d29071f0bd9a6292c73bdacc456f92c82b18aafa5c508de824318f63c735baf1",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_globals.so",
+      "bytes": 8808,
+      "sha256": "144c3272d5cf332b4bc2449b39451e3a56c0e8c7c1d4f27c74698ee1e47a0ac2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_log_sink_set.so",
+      "bytes": 45336,
+      "sha256": "04edcbb500bd452ed7aa6b63d46afd78ab38035446559b95527111321b1574f1",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_message.so",
+      "bytes": 78264,
+      "sha256": "63d1d273ac6cfd75bc000db48b750b90b17b402a911dc1276a20891f0709a3ca",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_nullguard.so",
+      "bytes": 4312,
+      "sha256": "14a3ecef381306759067ab0634c77531c40d863cdfa8d2ab33d2062955e259cc",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_proto.so",
+      "bytes": 7464,
+      "sha256": "42fd59832986c126d4cb5490e6ea6de6d67827ff816761d63a31886a91ced61f",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_internal_structured_proto.so",
+      "bytes": 7272,
+      "sha256": "3a79e9968290895678c545d4d4010d2bb8222b0cdb5479203c6dab19df9a4534",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_severity.so",
+      "bytes": 35456,
+      "sha256": "bc5d72d967ccf78f083c0b925116cd45f04adc9673fdfe1a8e85a65bb4b5dead",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_log_sink.so",
+      "bytes": 5072,
+      "sha256": "f788a5fd5013b54a9e8135f1b1a7604aef0df80a843159f470aa2c4217b4990c",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_malloc_internal.so",
+      "bytes": 46136,
+      "sha256": "d537f5d290a30d0648c3aecf77b7e57ca6d966052ada4fdbea9b20a10284d21d",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_periodic_sampler.so",
+      "bytes": 6048,
+      "sha256": "175d29f9a7967998aca5026c9f3c415352a99460fcf8f76a90af9dcdc8c14d57",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_poison.so",
+      "bytes": 5008,
+      "sha256": "16a79eff4fba3e5eb8b70d8fc991b347e0ebdf7dfd41cf8bfca20e7239ae0a6d",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_profile_builder.so",
+      "bytes": 65248,
+      "sha256": "feb0cd099ca27c9052083744dff7d6d28ebda713da3fdbd835088bd88971747c",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_distributions.so",
+      "bytes": 37296,
+      "sha256": "e505937aaee888a08b58e17682e969f115e45d477b0e2ed641a76818ef9d4e91",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_distribution_test_util.so",
+      "bytes": 43968,
+      "sha256": "2fca80f5f513a3af946c9a6671793290a40955bee1e893f9f6d84603618b0213",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_entropy_pool.so",
+      "bytes": 38736,
+      "sha256": "e0cb6d187dd69787741263404f5cd8edb11b7bf97e50551b2d2b77afc056cf98",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_platform.so",
+      "bytes": 8584,
+      "sha256": "aaa44c25ceaea5a7c40b502d3fe399c37e06da8c14fccdde0fb4972b8e0157bb",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_randen.so",
+      "bytes": 32872,
+      "sha256": "902443f7f8f81fa2e0805b74f0d141e3f8df312eee4d64da38d769696437d343",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_randen_hwaes.so",
+      "bytes": 4776,
+      "sha256": "eefca11a479870e76f901f3de95e875c0ff5bdb26197d8f9e89738a5bd19397d",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_randen_hwaes_impl.so",
+      "bytes": 5056,
+      "sha256": "78bbd1a438813ef02429baebc3ce671c87d03054e6e42478ad53123ce81bad87",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_randen_slow.so",
+      "bytes": 10472,
+      "sha256": "4e1bf2ca338ccc0491eba2b265b7c3261bd34890f881743dfe50b2b15442e8b7",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_internal_seed_material.so",
+      "bytes": 33416,
+      "sha256": "f28de68725d8494532f25d840eb1aeb7ef6eac47a8a6ab1c958dcb112ac33169",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_seed_gen_exception.so",
+      "bytes": 5944,
+      "sha256": "05b001da502483cf5d13fa394e937dcdc70291f31a41a124d0e140e564a147f7",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_random_seed_sequences.so",
+      "bytes": 33808,
+      "sha256": "2a343c6ac69937e5a8cc63ba14884aca3812cb01c66dfbde4b85bc360c7f6272",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_raw_hash_set.so",
+      "bytes": 33328,
+      "sha256": "672c04053111b5fe89c3d108769e24fb9cd6a11cf1ce77cb04f9658b847fd3b8",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_raw_logging_internal.so",
+      "bytes": 36320,
+      "sha256": "3a503c4fdcea77910a5013f503ea4f0af62f5da5ee0623e5b36007c716e3ad77",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_scoped_set_env.so",
+      "bytes": 34344,
+      "sha256": "37ab5cf8e3fd22b00a69cf1e3a78dbf373b6806d7bab104460d565aacb9c57cb",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_source_location.so",
+      "bytes": 3952,
+      "sha256": "e0720d61ffea320e86e773f99c9d16a8af0883b9e7f40c2f75a0b5175622727f",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_spinlock_wait.so",
+      "bytes": 34256,
+      "sha256": "506a085e40238a832db930eb9f1aeb6d898c73cb240211a70df49fed78986e26",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_stacktrace.so",
+      "bytes": 6856,
+      "sha256": "457d5a89721401ac17213f4677fdd621df7b1e0f5261b91740e1590acacba493",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_status.so",
+      "bytes": 72312,
+      "sha256": "507ad72b792936a5ae3fd90926d264ccb920ca87e22a2b8e5c395e8de170803e",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_status_builder.so",
+      "bytes": 52656,
+      "sha256": "5d263c323e160e47840242bb6201bb3fcc3b280e475df5e0cff6411da2674a0e",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_statusor.so",
+      "bytes": 43312,
+      "sha256": "efb4027752f3f2a31b3f1d33799af3d5cb4f44407b2b9367de3f1261e0b5b58c",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_str_format_internal.so",
+      "bytes": 132312,
+      "sha256": "2fa948ec927a9fb8804390d5d0514468a546d76ec105d6bca5e93b0394f975e6",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_strerror.so",
+      "bytes": 34736,
+      "sha256": "60b87bd0695d67ed353ea13a78ed031a8798cb29f23dbf0d27ebe08b040e41c1",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_strings.so",
+      "bytes": 162416,
+      "sha256": "9d5bf81075a89a15ee58c0fc9d778c34eb9b8f38ba50746f0760195c180bebc0",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_strings_internal.so",
+      "bytes": 38120,
+      "sha256": "05c308c20afdb9e372a411a91b7279d32ee13b907e9a4c63d5cceb0c03bee0a6",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_symbolize.so",
+      "bytes": 5080,
+      "sha256": "ef8a9a9dc6c3856e1680de27c91958a4b0588f18b69bd93fa3accc340c228f58",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_synchronization.so",
+      "bytes": 85552,
+      "sha256": "937208694f704c786dbd5f102843b1ec091ee6a8df694bb71d60d0c4d60307c0",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_throw_delegate.so",
+      "bytes": 42040,
+      "sha256": "01aac4721151ee412f782b34761c03d06451eb3562adeb863b1b9cb0bb97ba91",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_time.so",
+      "bytes": 92680,
+      "sha256": "537861ae4280cd0677377ca017b0ecd90c8c35d15b3d18b02126dba8f4cc00ba",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_time_zone.so",
+      "bytes": 138664,
+      "sha256": "e5b127eb8467a5850fba9e4f0d2d3129be4809f5b0fd7e0feed3b90696d039df",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_tracing_internal.so",
+      "bytes": 4352,
+      "sha256": "cbe054898ac1e15c7406ba2de85661a6d9250e4aaa51e1c1fba88589ac829583",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_utf8_for_code_point.so",
+      "bytes": 4400,
+      "sha256": "8d485d78ba78165bd30b16fd26e902f29e76065570efaa473d88a22ce7523742",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libabsl_vlog_config_internal.so",
+      "bytes": 51448,
+      "sha256": "1e3f27c02b7d4ba85527e2e17799e0dd0312045522989c98c20b667189d34eea",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihaapt2.so",
+      "bytes": 3595544,
+      "sha256": "a96bcab3d90801c2adbc4b23af18e2d725c32ca31379923462de334d74d0d95a",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihbbexec.so",
+      "bytes": 4320,
+      "sha256": "ef1c1dcffae053b392fdcd9cfc6d07dc31d8e9e0546c5f88a0c156c130c0ebe2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihbusybox.so",
+      "bytes": 4896,
+      "sha256": "0f0ab71aa37419edb6ab60fbe30976a835eb28af5bba670dec95edec11195826",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihcompat.so",
+      "bytes": 6088,
+      "sha256": "0739fc2d02c461aaf037c958091c3737a5f947ad2ffe27238b9b48d56244384b",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihjava.so",
+      "bytes": 7544,
+      "sha256": "85b2252af454c504c1a55ebaa77a477a963a8381c47dbf3543a252510195ef74",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihjexec.so",
+      "bytes": 7200,
+      "sha256": "bfc1ef0285c28891e8088652c2f61b0a938f892d534cfa3dcc836916bf5669b7",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihjspawnhelper.so",
+      "bytes": 12592,
+      "sha256": "ae1aeed21d84e306f9a19639eb980160d39576609c25dd6ba7562cd6d674ba8a",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libaihrunner.so",
+      "bytes": 6200,
+      "sha256": "42f7fccbc4e42d5e1d16156293ee3961a406bbe0399b2b7efa589a5e623196e0",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libandroid-selinux.so",
+      "bytes": 179056,
+      "sha256": "d769bc3757df751e4c302cdb55062a33cda2041ba0483d953d93100cd321a810",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libandroid-shmem.so",
+      "bytes": 14432,
+      "sha256": "84475798e07c8174dbbfaec70a827fdb02f19ffa69a589380c13e7507fd0e731",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libandroid-spawn.so",
+      "bytes": 311288,
+      "sha256": "6450be7cedab13d3f4f5aab828587967e6a938e4749b2c3a4f3953b7417e150c",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libattach.so",
+      "bytes": 8904,
+      "sha256": "a9e54485cb302359da7a6184141cc7b645ef96c24e3ad84f17bb0b523cfc3095",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libbusyboxcore.so",
+      "bytes": 876576,
+      "sha256": "173a1a397f8121a3c3abb0cac4b60648191dbe1bc0a0ac7d2f1fb2c0ca0b792a",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libc++_shared.so",
+      "bytes": 1423696,
+      "sha256": "05bef9d3901910c3ff8ab450b03bc8b28383d363a2290f2f7b9aed7331ea6ff7",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libcharset.so",
+      "bytes": 4216,
+      "sha256": "962b8f660cc5f8d88bbea6fe3b73f6bf29a9f31d9f7e3429b7b8d4d3db321a6e",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libdt_socket.so",
+      "bytes": 23512,
+      "sha256": "7646a9b06680794e56677ee5a8e593001350c3aec638e51f43f0a918f43821a2",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libexpat.so",
+      "bytes": 148512,
+      "sha256": "319d73ea6a23cd8bb9ce2607f02dccbc66f1e1fc15522a748609042c0d2ca7f0",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libextnet.so",
+      "bytes": 9704,
+      "sha256": "4f8dc6cfac81986cb37a0712824f284b09c7f5798283c56cb0b6b94c8c96d5e6",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libfmt.so",
+      "bytes": 166608,
+      "sha256": "9b59cf1f5c53e7dcaa890880e1dce473bb1712a4509ba413b228938e070500c4",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libiconv.so",
+      "bytes": 1083488,
+      "sha256": "540df15e445f9117ce757dedf54fefd93c4db34ecf2caf06ef1cb397ac6fc940",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libinstrument.so",
+      "bytes": 43808,
+      "sha256": "5111c60f4731afc31bfd0ea6e9106d8bf67dcc05764de60ae27b0f6b0dc6d649",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libj2gss.so",
+      "bytes": 41024,
+      "sha256": "7e262839491bf64095a00e27fc097516c8991e1dd5fcdef1922715c69f02b3c1",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libj2pcsc.so",
+      "bytes": 15000,
+      "sha256": "f40b8252ba52c8e2cc8412d87179b663cad4ee44a0242d1e1324be4429cba14a",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libj2pkcs11.so",
+      "bytes": 83128,
+      "sha256": "9d97a050b2db760812a691b869f69c8561b7fb4dfc6b7c49792508892bbde223",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjaas.so",
+      "bytes": 6200,
+      "sha256": "f38f28719c537fb0065defc8ea355866153be53c6bc15c77f182d45c489e2ed4",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjava.so",
+      "bytes": 149408,
+      "sha256": "936f5e256dc903189ee880c3a1963658c0d6a83f28f8e208244256dd9dbd5152",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjavajpeg.so",
+      "bytes": 37680,
+      "sha256": "d675ab0722ff568b54c578f911856c6a0e120368adfd694b4b7e0ae44703cce8",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjdwp.so",
+      "bytes": 254352,
+      "sha256": "176b2a2f43238d2854a2925a60d21a57301a4cb933116ec3a52fc2fbd25907e4",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjimage.so",
+      "bytes": 105168,
+      "sha256": "fea5b5a9c8c7f1fe70ef229acf43486f9bc39f448bfcbff2c69041af1bc5e5b7",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjli.so",
+      "bytes": 58208,
+      "sha256": "ce51ea54772c94a9ba4f5d4c5b92df86756af938451b4197eb659c31d8a78c03",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjpeg.so",
+      "bytes": 641888,
+      "sha256": "340dd9fc6027269b30402f6d69079ee8d5cd0e39bda67db0c5f174b0753cb006",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjsig.so",
+      "bytes": 8528,
+      "sha256": "6701c96ff3d32b734db23c03c420cd069ddcfead26c3975ad6c7cb54ece2c8d7",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libjvm.so",
+      "bytes": 11133416,
+      "sha256": "33c5898fa7683068ce737ecf3e0b16eb0c21d6c87c6eb7864d77349143ce8d97",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libmanagement.so",
+      "bytes": 17160,
+      "sha256": "bc05fae5fbdee693ae234eb77920cba9997f049750297f875edd3931e72b1cf1",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libmanagement_agent.so",
+      "bytes": 5296,
+      "sha256": "9b7f1f3d36ac969025e6eda7c043da9ad7166430e359b9612e5e20bf9a4b53f3",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libmanagement_ext.so",
+      "bytes": 23272,
+      "sha256": "c207b1d39df927053e69eff7310a59610cc170cc5747f7fe2ce3bae6352d4d80",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libmlib_image.so",
+      "bytes": 441488,
+      "sha256": "ab41e85b3ad24d626ffb1390288320444df8682f421c3208d2042441c4d3f00a",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libnet.so",
+      "bytes": 88568,
+      "sha256": "11c9597731b4eb87aec44b345c9f986177e35564b1aca719653435147cdf5299",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libnio.so",
+      "bytes": 79944,
+      "sha256": "8069a1cb907399c365bad89c9783e3f293adb85a2dcb76f1a923424ae6a7b8b6",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libpcre2-16.so",
+      "bytes": 452144,
+      "sha256": "68f6fe2e720861c32d8dcc0a3c312d131b933282a10f54e25c776b26195d1e0b",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libpcre2-32.so",
+      "bytes": 436728,
+      "sha256": "c8dfe05119a0e563ffb539e80cbd07a3b02a805566c2045e889c660bc26b517f",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libpcre2-8.so",
+      "bytes": 479984,
+      "sha256": "52c7ab426f4f274f630d05ef04c852153f4bb7e78ae178ce61cb17e258569bdf",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libpcre2-posix.so",
+      "bytes": 7328,
+      "sha256": "2ed3965a726defefb5dea4dc3a921ea6719e5cc38138194700afd243c56413ec",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libpng16.so",
+      "bytes": 178248,
+      "sha256": "17c21f526f0d330cb5f266d4d76774f42fc443d7b405f308f7bb17e4a46ca87b",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libprefs.so",
+      "bytes": 6040,
+      "sha256": "54124bbaf9055974cb71e22aa079b15d2dbcf5f4b69bca3eb18f037d030d230a",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libprotobuf.so",
+      "bytes": 2997784,
+      "sha256": "f2cbb70c97ab3ecdcab2478e33db64de12e953459997a12c19238921d0bc29d0",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "librmi.so",
+      "bytes": 4392,
+      "sha256": "63ee4ea7bfc03bb74e008f193a155ce5d71104bf18962a57a11d6d64f8674cd3",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libsctp.so",
+      "bytes": 22816,
+      "sha256": "ae6c14e5e8e724dc6ec5e76f70ad5d97bfaa022b0b99cb605c980c03d4d7a472",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libsyslookup.so",
+      "bytes": 4288,
+      "sha256": "88b1ac2bc4e30e2bc8d0b5b04c63e15711aeaaa9948d5e44263717b2ce134c02",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libturbojpeg.so",
+      "bytes": 985632,
+      "sha256": "2144b3b295e424d4865c23b58947987cf70c1a9cf17120eee51250848dfc1cb4",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libutf8_range.so",
+      "bytes": 7088,
+      "sha256": "8e2d95b00724233e5d613da10e4af94c83ae2ec53d8b17580a5a7768843c0264",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libutf8_validity.so",
+      "bytes": 7088,
+      "sha256": "bb74924cec6b1326d3a67768208fa41c5db74c45cd72cf353a99f8318ee12c97",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libverify.so",
+      "bytes": 52312,
+      "sha256": "02fe65b92fc53e85586bb03399d695436563c5818bcab1c6b9b05a19382307e2",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libz.so",
+      "bytes": 74056,
+      "sha256": "e2bc3f5dac9ee0de8cbedbaf63de442e632d944f651514f7ab81a31a0dc5bf9a",
+      "load_alignments": [
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libzip.so",
+      "bytes": 30992,
+      "sha256": "76a942a3f5522a1d5b585e895ea484647cb1da80bb7b487389dbcdca61ff0127",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libzopfli.so",
+      "bytes": 62896,
+      "sha256": "c8141cf845d8cb48564789edf38e6bc46cce1b95f91064fd000002166bfbddb6",
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "file": "libzopflipng.so",
+      "bytes": 232688,
+      "sha256": "f6e71e82789c92e6bea30aef19dbab75add8321a14a60a054ec73de6fec60024",
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    }
+  ],
+  "host_min_api": 26,
+  "compile_api": 36,
+  "heap_compatibility": "API30 checked android_mallopt(opcode8); API31+ checked mallopt(-204); real allocation tags verified before HotSpot"
+}

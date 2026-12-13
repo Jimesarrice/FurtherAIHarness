@@ -1,0 +1,12 @@
+<resources>
+    <string name="chat_meeting_review_open">审阅会议行动项</string>
+    <string name="chat_meeting_review_pick">选择要审阅的会议</string>
+    <string name="chat_meeting_review_picker_notice">最多显示 50 条已进入工作区的会议。选择会议不会发送转写。</string>
+    <string name="chat_meeting_review_loading">正在读取本地会议列表…</string>
+    <string name="chat_meeting_review_empty">工作区暂无可选会议。</string>
+    <string name="chat_meeting_review_list_error">无法读取本地会议列表。请关闭后重新打开。</string>
+    <string name="chat_meeting_review_date">%1$s %2$s</string>
+    <string name="chat_meeting_review_id">会议 ID：%1$s</string>
+    <string name="chat_meeting_review_preparing">正在准备提取目标，尚未发送转写…</string>
+    <string name="chat_meeting_review_running">正在提取仅供审阅的候选…</string>
+</resources>

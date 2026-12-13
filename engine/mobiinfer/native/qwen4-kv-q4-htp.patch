@@ -1,0 +1,361 @@
+diff --git a/ggml/src/ggml-hexagon/htp-caps.h b/ggml/src/ggml-hexagon/htp-caps.h
+--- a/ggml/src/ggml-hexagon/htp-caps.h
++++ b/ggml/src/ggml-hexagon/htp-caps.h
+@@ -11,6 +11,7 @@
+     HTP_CAP_ROWNORM = (1u << 1),
+     HTP_CAP_Q4_DSP_BOUNDARY = (1u << 2),
+     HTP_CAP_Q4_BOUNDARY_STEPS = (1u << 3),
++    HTP_CAP_KV_Q4_0 = (1u << 4), // Canonical Q4_0 SET_ROWS and FLASH_ATTN_EXT
+ };
+ 
+ #endif // HTP_CAPS_H
+diff --git a/ggml/src/ggml-hexagon/htp-kparams.cpp b/ggml/src/ggml-hexagon/htp-kparams.cpp
+--- a/ggml/src/ggml-hexagon/htp-kparams.cpp
++++ b/ggml/src/ggml-hexagon/htp-kparams.cpp
+@@ -1,5 +1,6 @@
+ #define _USE_MATH_DEFINES
+ 
++#include "htp-caps.h"
+ #include "htp-kparams.h"
+ #include "htp-mm-dispatch.h"
+ #include "htp-opnode.h"
+@@ -279,6 +280,19 @@
+     }
+ }
+ 
++static bool htp_kparams_supports_q4_0_rows(const struct ggml_hexagon_session * sess, const struct ggml_tensor * t) {
++    if (!htp_session_has_capability(sess, HTP_CAP_KV_Q4_0)) {
++        HEX_VERBOSE("ggml-hex: %s cannot run Q4_0 KV operations with the loaded DSP library\n", htp_session_name(sess));
++        return false;
++    }
++    return htp_q4_0_rows_valid(t->ne[0], t->nb[0], t->nb[1]);
++}
++
++static bool htp_flash_attn_kv_supported(const struct ggml_hexagon_session * sess, const struct ggml_tensor * t) {
++    return t->type == GGML_TYPE_F16 || t->type == GGML_TYPE_Q8_0 ||
++           (t->type == GGML_TYPE_Q4_0 && htp_kparams_supports_q4_0_rows(sess, t));
++}
++
+ static bool htp_flash_attn_is_hmx_eligible(
+     const struct ggml_hexagon_session * sess,
+     const struct ggml_tensor * q,
+@@ -299,11 +313,6 @@
+         return false;
+     }
+ 
+-    if ((k->type != GGML_TYPE_F16 && k->type != GGML_TYPE_Q8_0) ||
+-        (v->type != GGML_TYPE_F16 && v->type != GGML_TYPE_Q8_0)) {
+-        return false;
+-    }
+-
+     const uint32_t DK = q->ne[0];
+     const uint32_t DV = v->ne[0];
+ 
+@@ -377,8 +386,11 @@
+     const struct ggml_tensor * dst   = op;
+ 
+     if ((q->type != GGML_TYPE_F16 && q->type != GGML_TYPE_F32) ||
+-        (k->type != GGML_TYPE_F16 && k->type != GGML_TYPE_Q8_0) ||
+-        (v->type != GGML_TYPE_F16 && v->type != GGML_TYPE_Q8_0)) {
++        !htp_flash_attn_kv_supported(sess, k) || !htp_flash_attn_kv_supported(sess, v)) {
++        return false;
++    }
++    const bool has_q4_kv = k->type == GGML_TYPE_Q4_0 || v->type == GGML_TYPE_Q4_0;
++    if (has_q4_kv && (k->ne[1] != v->ne[1] || k->ne[2] != v->ne[2] || q->ne[2] > 512)) {
+         return false;
+     }
+     if (mask && mask->type != GGML_TYPE_F16) {
+@@ -467,6 +479,9 @@
+             kparams->Br                  = Br;
+             kparams->Bc                  = Bc;
+             kparams->n_kv_blocks         = (nek1 + Bc - 1) / Bc;
++            if (has_q4_kv && kparams->n_kv_blocks > FA_MAX_KV_BLOCKS) {
++                return false;
++            }
+             kparams->n_hvx               = (kparams->n_kv_blocks >= 3 && n_hvx >= 2) ? n_hvx : 1;
+             kparams->u.hmx.g_br          = hex_align_up(G * Br, 32);
+             kparams->u.hmx.pipeline      = (kparams->n_kv_blocks >= 3 && n_hvx >= 2) ? 1 : 0;
+@@ -486,6 +501,9 @@
+     kparams->Bc          = 64;
+     kparams->n_kv_blocks = (k->ne[1] + 64 - 1) / 64;
+     kparams->n_hvx       = n_hvx;
++    if (has_q4_kv && kparams->n_kv_blocks > FA_MAX_KV_BLOCKS) {
++        return false;
++    }
+ 
+     const size_t size_q_row_padded = hex_round_up(q->ne[0] * ((q->type == GGML_TYPE_F32) ? 4 : 2), 128);
+     const size_t size_k_row_padded = hex_round_up(k->ne[0] * 2, 128);
+@@ -1956,7 +1974,12 @@
+     if (src1->type != GGML_TYPE_I32 && src1->type != GGML_TYPE_I64) {
+         return false;
+     }
+-    if (dst->type != GGML_TYPE_F32 && dst->type != GGML_TYPE_F16 && dst->type != GGML_TYPE_Q8_0) {
++    if (dst->type == GGML_TYPE_Q4_0) {
++        if (src0->ne[0] != dst->ne[0] || src0->nb[0] != sizeof(float) ||
++            !htp_kparams_supports_q4_0_rows(sess, dst)) {
++            return false;
++        }
++    } else if (dst->type != GGML_TYPE_F32 && dst->type != GGML_TYPE_F16 && dst->type != GGML_TYPE_Q8_0) {
+         return false;
+     }
+ 
+diff --git a/ggml/src/ggml-hexagon/htp/flash-attn-ops.c b/ggml/src/ggml-hexagon/htp/flash-attn-ops.c
+--- a/ggml/src/ggml-hexagon/htp/flash-attn-ops.c
++++ b/ggml/src/ggml-hexagon/htp/flash-attn-ops.c
+@@ -35,6 +35,24 @@
+ #include "flash-attn-ops.h"
+ #include "hvx-fa-kernels.h"
+ #include "hmx-fa-kernels.h"
++
++static inline bool fa_kv_is_quantized(uint32_t type) {
++    return type == HTP_TYPE_Q8_0 || type == HTP_TYPE_Q4_0;
++}
++
++static inline bool fa_kv_supported(const struct htp_tensor * t) {
++    return t->type == HTP_TYPE_F16 || t->type == HTP_TYPE_Q8_0 ||
++           (t->type == HTP_TYPE_Q4_0 && !htp_tensor_is_tiled(t) &&
++            htp_q4_0_rows_valid(t->ne[0], t->nb[0], t->nb[1]));
++}
++
++static inline void fa_dequantize_row(__fp16 * row, uint32_t width, uint32_t type) {
++    if (type == HTP_TYPE_Q4_0) {
++        hvx_dequantize_row_q4_0_f16_inplace(row, width);
++    } else {
++        hvx_dequantize_row_q8_0_f16_inplace(row, width);
++    }
++}
+ 
+ // Must be multiple of 32
+ #define FLASH_ATTN_BLOCK_SIZE (32 * 2)
+@@ -474,19 +492,19 @@
+             uint8_t * v_base = (void *) dma_queue_pop(dma_q).dst; // V
+             __fp16  * m_base = mask ? (__fp16 *) dma_queue_pop(dma_q).dst : NULL; // M
+ 
+-            if (factx->k->type == HTP_TYPE_Q8_0) {
++            if (fa_kv_is_quantized(factx->k->type)) {
+                 htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_FA_K_PREP, ir);
+                 for (uint32_t r = 0; r < current_block_size; ++r) {
+                     __fp16 * row_k = (__fp16 *)(k_base + r * factx->size_k_row_padded);
+-                    hvx_dequantize_row_flat_q8_0_f16(row_k, row_k, DK);
++                    fa_dequantize_row(row_k, DK, factx->k->type);
+                 }
+                 htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_FA_K_PREP, ir);
+             }
+-            if (factx->v->type == HTP_TYPE_Q8_0) {
++            if (fa_kv_is_quantized(factx->v->type)) {
+                 htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_FA_V_PREP, ir);
+                 for (uint32_t r = 0; r < current_block_size; ++r) {
+                     __fp16 * row_v = (__fp16 *)(v_base + r * factx->size_v_row_padded);
+-                    hvx_dequantize_row_flat_q8_0_f16(row_v, row_v, DV);
++                    fa_dequantize_row(row_v, DV, factx->v->type);
+                 }
+                 htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_FA_V_PREP, ir);
+             }
+@@ -789,10 +807,10 @@
+ 
+     struct htp_thread_trace * tr = th->trace;
+     htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_FA_K_PREP, (uint16_t) (args->kv_start + start));
+-    if (factx->k->type == HTP_TYPE_Q8_0) {
++    if (fa_kv_is_quantized(factx->k->type)) {
+         for (uint32_t r = start; r < end; ++r) {
+             __fp16 * row_k = (__fp16 *)((char *)args->curr_k + r * args->src_stride * sizeof(__fp16));
+-            hvx_dequantize_row_flat_q8_0_f16(row_k, row_k, factx->DK);
++            fa_dequantize_row(row_k, factx->DK, factx->k->type);
+         }
+     }
+     hmx_interleave_rows_to_tiles(factx->vtcm_k_tiles[args->buf_idx], (const __fp16 *) args->curr_k, total_rows, factx->DK_pad,
+@@ -839,10 +857,10 @@
+ 
+     struct htp_thread_trace * tr = th->trace;
+     htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_FA_V_PREP, (uint16_t) (args->kv_start + start));
+-    if (factx->v->type == HTP_TYPE_Q8_0) {
++    if (fa_kv_is_quantized(factx->v->type)) {
+         for (uint32_t r = start; r < end; ++r) {
+             __fp16 * row_v = (__fp16 *)((char *)args->v_src + r * args->src_stride * sizeof(__fp16));
+-            hvx_dequantize_row_flat_q8_0_f16(row_v, row_v, factx->DV);
++            fa_dequantize_row(row_v, factx->DV, factx->v->type);
+         }
+     }
+     hmx_interleave_cols_to_tiles(v_tiles_dst, (const __fp16 *) args->v_src, total_rows, factx->DV_pad,
+@@ -2654,8 +2672,7 @@
+ 
+     // Check support
+     if ((q->type != HTP_TYPE_F16 && q->type != HTP_TYPE_F32) ||
+-        (k->type != HTP_TYPE_F16 && k->type != HTP_TYPE_Q8_0) ||
+-        (v->type != HTP_TYPE_F16 && v->type != HTP_TYPE_Q8_0)) {
++        !fa_kv_supported(k) || !fa_kv_supported(v)) {
+         return HTP_STATUS_NO_SUPPORT;
+     }
+ 
+diff --git a/ggml/src/ggml-hexagon/htp/htp-tensor.h b/ggml/src/ggml-hexagon/htp/htp-tensor.h
+--- a/ggml/src/ggml-hexagon/htp/htp-tensor.h
++++ b/ggml/src/ggml-hexagon/htp/htp-tensor.h
+@@ -9,6 +9,8 @@
+ #include "hex-fastdiv.h"
+ 
+ #define HTP_TENSOR_MDEV_LINE_SIZE   128
++#define HTP_Q4_0_BLOCK_ELEMS        32
++#define HTP_Q4_0_BLOCK_BYTES        18
+ 
+ // Currently HMX requires 32x32 tile formats (do not change)
+ #define HTP_TENSOR_TILE_N_COLS      32
+@@ -179,7 +181,7 @@
+         case HTP_TYPE_F16:
+         case HTP_TYPE_BF16:   return ne00 * 2;
+         case HTP_TYPE_Q8_0:   return (ne00 / 32) * 34;
+-        case HTP_TYPE_Q4_0:
++        case HTP_TYPE_Q4_0:   return (ne00 / HTP_Q4_0_BLOCK_ELEMS) * HTP_Q4_0_BLOCK_BYTES;
+         case HTP_TYPE_IQ4_NL: return (ne00 / 32) * 18;
+         case HTP_TYPE_Q4_1:   return (ne00 / 32) * 20;
+         case HTP_TYPE_MXFP4:  return (ne00 / 32) * 17;
+@@ -196,4 +198,12 @@
+     }
+ }
+ 
++// The RPC descriptor retains ggml byte strides. Heads may be interleaved
++// or permuted in higher dimensions, but blocks within a row are adjacent.
++static inline bool htp_q4_0_rows_valid(uint64_t width, uint64_t block_stride, uint64_t row_stride) {
++    return width > 0 && width % HTP_Q4_0_BLOCK_ELEMS == 0 &&
++           block_stride == HTP_Q4_0_BLOCK_BYTES &&
++           row_stride >= (width / HTP_Q4_0_BLOCK_ELEMS) * HTP_Q4_0_BLOCK_BYTES;
++}
++
+ #endif // HTP_TENSOR_H
+diff --git a/ggml/src/ggml-hexagon/htp/hvx-quant.h b/ggml/src/ggml-hexagon/htp/hvx-quant.h
+--- a/ggml/src/ggml-hexagon/htp/hvx-quant.h
++++ b/ggml/src/ggml-hexagon/htp/hvx-quant.h
+@@ -18,6 +18,34 @@
+ #include "ggml-common.h"
+ #include "ggml-impl.h"
+ 
++// Use the signed extremum and nibble ordering from quantize_row_q4_0_ref.
++static inline void quantize_row_q4_0_f32(void * dst_ptr, const float * src, uint32_t n) {
++    block_q4_0 * dst = (block_q4_0 *) dst_ptr;
++    for (uint32_t i = 0; i < n / QK4_0; ++i) {
++        const float * row = src + i * QK4_0;
++        float amax = 0.0f;
++        float max = 0.0f;
++        for (uint32_t j = 0; j < QK4_0; ++j) {
++            const float magnitude = fabsf(row[j]);
++            if (amax < magnitude) {
++                amax = magnitude;
++                max = row[j];
++            }
++        }
++
++        const float d = max / -8.0f;
++        const float id = d ? 1.0f / d : 0.0f;
++        dst[i].d = GGML_FP32_TO_FP16(d);
++        for (uint32_t j = 0; j < QK4_0 / 2; ++j) {
++            const float x0 = row[j] * id;
++            const float x1 = row[j + QK4_0 / 2] * id;
++            const uint8_t lo = MIN(15, (int8_t) (x0 + 8.5f));
++            const uint8_t hi = MIN(15, (int8_t) (x1 + 8.5f));
++            dst[i].qs[j] = lo | (hi << 4);
++        }
++    }
++}
++
+ static inline void hvx_quantize_row_q8_0_f32(void * restrict dst_ptr, const float * restrict src_ptr, int n) {
+     const int nb = n / QK8_0;
+     block_q8_0 * dst = (block_q8_0 *) dst_ptr;
+@@ -121,9 +149,9 @@
+     }
+ }
+ 
+-static inline void hvx_dequantize_row_flat_q8_0_f16(__fp16 * restrict dst_ptr, const void * restrict src_ptr, uint32_t n) {
++static inline void hvx_dequantize_row_q8_0_f16_inplace(__fp16 * row, uint32_t n) {
+     const int nb = n / QK8_0;
+-    const block_q8_0 * src = (const block_q8_0 *) src_ptr;
++    const block_q8_0 * src = (const block_q8_0 *) row;
+ 
+     for (int i = nb - 1; i >= 0; i--) {
+         HVX_Vector vd_f16     = Q6_Vh_vsplat_R(*(const int16_t *) &src[i].d);
+@@ -142,8 +170,40 @@
+ 
+         HVX_Vector res_f16 = hvx_vec_f32_to_f16(res_f32, Q6_V_vzero());
+ 
+-        __fp16 * block_dst = dst_ptr + i * QK8_0;
++        __fp16 * block_dst = row + i * QK8_0;
+         hvx_vec_store_u(block_dst, QK8_0 * sizeof(__fp16), res_f16);
++    }
++}
++
++// Read the packed DMA row backwards so writes cannot overwrite unread blocks.
++// Each VTCM row starts on a vector boundary and has space for the decoded row.
++static inline void hvx_dequantize_row_q4_0_f16_inplace(__fp16 * row, uint32_t n) {
++    const block_q4_0 * src = (const block_q4_0 *) row;
++    const HVX_VectorPred first_half = Q6_Q_vsetq_R(QK4_0 / 2);
++    const HVX_Vector zero = Q6_V_vzero();
++    const HVX_Vector eight = Q6_Vb_vsplat_R(8);
++    const HVX_Vector nibble = Q6_Vb_vsplat_R(0x0f);
++
++    for (uint32_t i = n / QK4_0; i-- > 0;) {
++        const HVX_Vector d_f16 = Q6_Vh_vsplat_R(src[i].d);
++        const HVX_Vector d_f32 = Q6_V_lo_W(hvx_vec_f16_to_f32(d_f16));
++
++        const uintptr_t addr = (uintptr_t) src[i].qs;
++        const uint32_t offset = addr & (VLEN - 1);
++        const HVX_Vector * aligned = (const HVX_Vector *) (addr - offset);
++        // Load a second vector only when the packed nibbles cross the boundary.
++        const HVX_Vector next = offset + sizeof(src[i].qs) > VLEN ? aligned[1] : zero;
++        const HVX_Vector packed = Q6_V_valign_VVR(next, aligned[0], offset);
++        const HVX_Vector lo = Q6_V_vand_VV(packed, nibble);
++        const HVX_Vector hi = Q6_Vub_vlsr_VubR(packed, 4);
++        const HVX_Vector qs = Q6_V_vmux_QVV(first_half, lo, Q6_V_vlalign_VVR(hi, zero, QK4_0 / 2));
++        const HVX_Vector signed_qs = Q6_Vb_vsub_VbVb(qs, eight);
++
++        const HVX_VectorPair q16 = Q6_Wh_vunpack_Vb(signed_qs);
++        const HVX_VectorPair q32 = Q6_Ww_vunpack_Vh(Q6_V_lo_W(q16));
++        const HVX_Vector values = hvx_vec_mul_f32_f32(Q6_Vsf_equals_Vw(Q6_V_lo_W(q32)), d_f32);
++        const HVX_Vector fp16 = hvx_vec_f32_to_f16(values, zero);
++        hvx_vec_store_u(row + i * QK4_0, QK4_0 * sizeof(__fp16), fp16);
+     }
+ }
+ 
+diff --git a/ggml/src/ggml-hexagon/htp/main.c b/ggml/src/ggml-hexagon/htp/main.c
+--- a/ggml/src/ggml-hexagon/htp/main.c
++++ b/ggml/src/ggml-hexagon/htp/main.c
+@@ -1100,7 +1100,8 @@
+         return AEE_EBADPARM;
+     }
+ 
+-    *flags = HTP_CAP_BIT_Q3K_COMPACT | HTP_CAP_ROWNORM | HTP_CAP_Q4_DSP_BOUNDARY | HTP_CAP_Q4_BOUNDARY_STEPS;
++    *flags = HTP_CAP_BIT_Q3K_COMPACT | HTP_CAP_ROWNORM | HTP_CAP_Q4_DSP_BOUNDARY |
++             HTP_CAP_Q4_BOUNDARY_STEPS | HTP_CAP_KV_Q4_0;
+     return AEE_SUCCESS;
+ }
+ 
+diff --git a/ggml/src/ggml-hexagon/htp/set-rows-ops.c b/ggml/src/ggml-hexagon/htp/set-rows-ops.c
+--- a/ggml/src/ggml-hexagon/htp/set-rows-ops.c
++++ b/ggml/src/ggml-hexagon/htp/set-rows-ops.c
+@@ -187,6 +187,9 @@
+ SET_ROWS_THREAD_DMA_FN(q8_0, int32_t, { hvx_quantize_row_q8_0_f32(dst_spad, (const float *)src_spad, ne00); })
+ SET_ROWS_THREAD_DMA_FN(q8_0, int64_t, { hvx_quantize_row_q8_0_f32(dst_spad, (const float *)src_spad, ne00); })
+ 
++SET_ROWS_THREAD_DMA_FN(q4_0, int32_t, { quantize_row_q4_0_f32(dst_spad, (const float *)src_spad, ne00); })
++SET_ROWS_THREAD_DMA_FN(q4_0, int64_t, { quantize_row_q4_0_f32(dst_spad, (const float *)src_spad, ne00); })
++
+ // Fast bulk VTCM-DMA path for scalar-element rows (ne00 == 1, e.g. sparse attention top-k masks).
+ // Replaces millions of 2B/4B DMA descriptors with 3 bulk 1D DMAs per ci02 row (works with DMA64).
+ // Uses 3 dst VTCM slots and 2 src0 VTCM slots so every writeback completes before its dst slot is reused.
+@@ -338,6 +341,11 @@
+ 
+     const struct htp_tensor * dst = octx->dst;
+     const uint32_t total_tasks    = kparams->total_tasks;
++    if (dst->type == HTP_TYPE_Q4_0 &&
++        (htp_tensor_is_tiled(dst) || htp_tensor_is_tiled(octx->src[2]) || ne00 != ne0 ||
++         octx->src[0]->nb[0] != sizeof(float) || !htp_q4_0_rows_valid(ne0, dst->nb[0], nb1))) {
++        return HTP_STATUS_NO_SUPPORT;
++    }
+ 
+     uint32_t task_start = 0;
+     uint32_t tasks      = total_tasks;
+@@ -415,6 +423,7 @@
+         case HTP_TYPE_F32:  q_func = is_i32 ? set_rows_thread_dma_f32_int32_t  : set_rows_thread_dma_f32_int64_t;  break;
+         case HTP_TYPE_F16:  q_func = is_i32 ? set_rows_thread_dma_f16_int32_t  : set_rows_thread_dma_f16_int64_t;  break;
+         case HTP_TYPE_Q8_0: q_func = is_i32 ? set_rows_thread_dma_q8_0_int32_t : set_rows_thread_dma_q8_0_int64_t; break;
++        case HTP_TYPE_Q4_0: q_func = is_i32 ? set_rows_thread_dma_q4_0_int32_t : set_rows_thread_dma_q4_0_int64_t; break;
+         default:            return HTP_STATUS_NO_SUPPORT;
+     }
+ 

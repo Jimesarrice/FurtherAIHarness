@@ -1,0 +1,9 @@
+<resources>
+    <string name="chat_dictation_sensevoice_select">快速整段</string>
+    <string name="chat_dictation_sensevoice_actual">SenseVoice 快速</string>
+    <string name="chat_dictation_sensevoice_hint">停止后在本机识别，最长 90 秒；超过 30 秒时按语音分段。</string>
+    <string name="chat_dictation_sensevoice_start">开始快速听写</string>
+    <string name="chat_dictation_sensevoice_assets">请在「模型下载」中安装或重新下载 SenseVoice-Small 和 Silero VAD。</string>
+    <string name="chat_dictation_sensevoice_limit">已达录音上限。请重录，并在 90 秒内点停止。</string>
+    <string name="chat_dictation_sensevoice_failed">SenseVoice 听写未完成。</string>
+</resources>

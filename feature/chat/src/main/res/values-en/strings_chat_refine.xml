@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_refine_thinking">Thinking</string>
+    <string name="chat_refine_thought">Thinking process</string>
+    <string name="chat_refine_tools">%1$d tool calls</string>
+    <string name="chat_refine_tools_approval">%1$d awaiting approval</string>
+    <string name="chat_refine_tools_failed">%1$d failed</string>
+    <string name="chat_refine_tools_pending">%1$d in progress</string>
+    <string name="chat_refine_tools_done">%1$d completed</string>
+    <string name="chat_refine_image_preview">Image preview</string>
+    <string name="chat_refine_image_open">Open image preview</string>
+    <string name="chat_refine_image_loading">Loading image…</string>
+    <string name="chat_refine_image_unavailable">Image source is unavailable</string>
+    <string name="chat_refine_image_failed">The image could not be read or exceeds the preview limit</string>
+    <string name="chat_refine_image_retry">Retry</string>
+    <string name="chat_refine_image_external">External image from %1$s</string>
+    <string name="chat_refine_image_load">Load image</string>
+    <string name="chat_refine_image_zoom">Zoom in</string>
+    <string name="chat_refine_image_reset">Reset zoom</string>
+    <string name="chat_refine_image_preview_only">Showing a thumbnail because a higher-resolution preview could not be loaded</string>
+    <string name="chat_refine_media_unavailable">The file was removed or is unavailable</string>
+    <string name="chat_refine_media_export_failed">Export failed</string>
+</resources>

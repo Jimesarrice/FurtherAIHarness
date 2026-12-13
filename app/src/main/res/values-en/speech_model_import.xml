@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="speech_model_import_title">Import speech models</string>
+    <string name="speech_model_import_hint">Choose an authorized model directory.</string>
+</resources>

@@ -1,0 +1,284 @@
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -196,6 +196,17 @@
+         cparams.cb_eval_user_data = nullptr;
+     }
+ 
++    if (model.arch == LLM_ARCH_QWEN4EXP && params.ctx_type == LLAMA_CONTEXT_TYPE_DEFAULT) {
++        const char * trace = std::getenv("LLAMA_Q4_KV_SPARSE_TRACE");
++        if (trace && std::strcmp(trace, "1") == 0) {
++            if (cparams.cb_eval && cparams.cb_eval != q4_target_split_fence) {
++                LLAMA_LOG_WARN("Q4KVSPARSE disabled because another evaluation callback is active\n");
++            } else {
++                q4_sparse_multi_left = q4_sparse_single_left = 2;
++            }
++        }
++    }
++
+     cparams.ctx_other = nullptr;
+ 
+     cparams.ctx_type          = params.ctx_type;
+@@ -1682,6 +1693,184 @@
+ }
+ 
+ namespace {
++// Read one complete query row per tensor, capped at the 4K experiment size.
++// The eval callback sees it after backend synchronization, before buffer reuse.
++struct q4_sparse_trace {
++    static constexpr int64_t max_kv = 4096;
++    static constexpr char top_k_prefix[] = "qsa_top_k-";
++
++    ggml_backend_sched_t sched = nullptr;
++    ggml_backend_sched_eval_callback previous = nullptr;
++    void * previous_data = nullptr;
++    const ggml_tensor * top_k = nullptr;
++    ggml_tensor * attention = nullptr;
++    const ggml_tensor * mask = nullptr;
++    int64_t n_kv = 0;
++    uint64_t ids_hash = 0;
++    uint64_t mask_hash = 0;
++    int invalid_ids = -1;
++    int mask_finite = -1;
++    std::vector<int32_t> indices;
++    uint64_t selected_k = 0;
++    uint64_t selected_v = 0;
++    uint64_t selected_mask = 0;
++
++    bool select(ggml_cgraph * gf, uint32_t n_tokens) {
++        for (int i = 0; i < ggml_graph_n_nodes(gf); ++i) {
++            const ggml_tensor * node = ggml_graph_node(gf, i);
++            if (node->op != GGML_OP_TOP_K || node->type != GGML_TYPE_I32 ||
++                    std::strncmp(node->name, top_k_prefix, sizeof(top_k_prefix) - 1) != 0 || !node->src[0]) {
++                continue;
++            }
++            const int64_t width = node->src[0]->ne[0];
++            if (width > max_kv || node->ne[0] <= 0 || node->ne[0] >= width ||
++                    node->ne[1] != n_tokens || node->ne[2] != 1 || node->ne[3] != 1) {
++                continue;
++            }
++            top_k = node;
++            n_kv = width;
++            char name[GGML_MAX_NAME];
++            std::snprintf(name, sizeof(name), "qsa_mask-%s", node->name + sizeof(top_k_prefix) - 1);
++            const ggml_tensor * candidate = ggml_graph_get_tensor(gf, name);
++            if (candidate && candidate->op == GGML_OP_ADD &&
++                    (candidate->type == GGML_TYPE_F16 || candidate->type == GGML_TYPE_F32) &&
++                    candidate->ne[0] == n_kv && candidate->ne[1] == n_tokens &&
++                    candidate->ne[2] == 1 && candidate->ne[3] == 1) {
++                mask = candidate;
++            }
++            std::snprintf(name, sizeof(name), "%s-%s", LLAMA_TENSOR_NAME_FATTN, node->name + sizeof(top_k_prefix) - 1);
++            attention = ggml_graph_get_tensor(gf, name);
++            return true;
++        }
++        return false;
++    }
++
++    void install(ggml_backend_sched_t scheduler, ggml_backend_sched_eval_callback cb, void * data) {
++        sched = scheduler;
++        previous = cb;
++        previous_data = data;
++        ggml_backend_sched_set_eval_callback(sched, callback, this);
++    }
++
++    ~q4_sparse_trace() {
++        if (sched) {
++            ggml_backend_sched_set_eval_callback(sched, previous, previous_data);
++        }
++    }
++
++    static bool callback(ggml_tensor * node, bool ask, void * data) {
++        auto & trace = *static_cast<q4_sparse_trace *>(data);
++        if (ask) {
++            return node == trace.top_k || node == trace.mask ||
++                (node == trace.attention && node->op == GGML_OP_FLASH_ATTN_EXT && node->src[0]->ne[1] == 1);
++        }
++        if (node == trace.attention) {
++            trace.read_attention(node);
++        } else {
++            trace.read(node);
++        }
++        return true;
++    }
++
++    void read_attention(const ggml_tensor * node) {
++        if (indices.empty() || invalid_ids != 0 || !node->src[3]) return;
++        const auto width = node->src[1]->ne[1];
++        const bool compact = width == (int64_t) indices.size();
++        if (!compact && width != n_kv) return;
++        const auto * mask = node->src[3];
++        if (mask->type != GGML_TYPE_F16 || !mask->buffer || !ggml_is_contiguous(mask) || mask->ne[0] < width) return;
++        std::vector<ggml_fp16_t> bias(width);
++        ggml_backend_tensor_get(mask, bias.data(), 0, bias.size() * sizeof(bias[0]));
++
++        const auto hash_cells = [&](const ggml_tensor * tensor) {
++            if (tensor->type != GGML_TYPE_F16 || tensor->ne[1] != width || tensor->ne[3] != 1 ||
++                    tensor->nb[0] != sizeof(ggml_fp16_t) || !tensor->buffer || ggml_nbytes(tensor) > 8 * 1024 * 1024) {
++                return UINT64_C(0);
++            }
++            std::vector<uint8_t> bytes(ggml_nbytes(tensor));
++            ggml_backend_tensor_get(tensor, bytes.data(), 0, bytes.size());
++            uint64_t hash = UINT64_C(14695981039346656037);
++            const auto row = ggml_row_size(tensor->type, tensor->ne[0]);
++            for (size_t i = 0; i < indices.size(); ++i) {
++                const auto cell = compact ? i : (size_t) indices[i];
++                if (!std::isfinite(ggml_fp16_to_fp32(bias[cell]))) continue;
++                for (int64_t head = 0; head < tensor->ne[2]; ++head) {
++                    const size_t offset = cell * tensor->nb[1] + head * tensor->nb[2];
++                    if (offset + row > bytes.size()) return UINT64_C(0);
++                    for (size_t j = 0; j < row; ++j) {
++                        hash = (hash ^ bytes[offset + j]) * UINT64_C(1099511628211);
++                    }
++                }
++            }
++            return hash;
++        };
++        selected_k = hash_cells(node->src[1]);
++        selected_v = hash_cells(node->src[2]);
++        selected_mask = UINT64_C(14695981039346656037);
++        for (size_t i = 0; i < indices.size(); ++i) {
++            const auto value = bias[compact ? i : indices[i]];
++            selected_mask = (selected_mask ^ (value & 0xffu)) * UINT64_C(1099511628211);
++            selected_mask = (selected_mask ^ (value >> 8)) * UINT64_C(1099511628211);
++        }
++    }
++
++    void read(const ggml_tensor * node) {
++        if (!node->buffer || !node->data || !ggml_is_contiguous(node)) {
++            return;
++        }
++
++        alignas(float) uint8_t row[max_kv * sizeof(int32_t)];
++        const size_t element_bytes = ggml_element_size(node);
++        const size_t row_bytes = node->ne[0] * element_bytes;
++        ggml_backend_tensor_get(node, row, (node->ne[1] - 1) * node->nb[1], row_bytes);
++
++        uint64_t hash = UINT64_C(14695981039346656037);
++        for (size_t i = 0; i < row_bytes; ++i) {
++            hash = (hash ^ row[i]) * UINT64_C(1099511628211);
++        }
++        if (node == top_k) {
++            ids_hash = hash;
++            invalid_ids = 0;
++            indices.resize(node->ne[0]);
++            std::memcpy(indices.data(), row, row_bytes);
++            for (const int32_t id : indices) {
++                invalid_ids += id < 0 || id >= n_kv;
++            }
++        } else {
++            mask_hash = hash;
++            mask_finite = 0;
++            for (size_t i = 0; i < row_bytes; i += element_bytes) {
++                float value;
++                if (node->type == GGML_TYPE_F16) {
++                    ggml_fp16_t half;
++                    std::memcpy(&half, row + i, sizeof(half));
++                    value = ggml_fp16_to_fp32(half);
++                } else {
++                    std::memcpy(&value, row + i, sizeof(value));
++                }
++                mask_finite += std::isfinite(value);
++            }
++        }
++    }
++
++    void log(const llama_ubatch & ubatch) const {
++        const auto row = ubatch.n_tokens - 1;
++        LLAMA_LOG_INFO("Q4KVSPARSE phase=%s ubatch=%u row=%u pos=%d layer=%s kv=%" PRId64 " k=%" PRId64
++                " top_k=%s ids_fnv64=%016" PRIx64 " invalid_ids=%d mask_type=%s mask_fnv64=%016" PRIx64 " mask_finite=%d\n",
++                ubatch.n_tokens > 1 ? "multi" : "single", (unsigned) ubatch.n_tokens, (unsigned) row,
++                ubatch.pos ? (int) ubatch.pos[row] : -1, top_k->name + sizeof(top_k_prefix) - 1, n_kv, top_k->ne[0],
++                invalid_ids >= 0 ? "executed" : "unavailable", ids_hash, invalid_ids,
++                mask ? ggml_type_name(mask->type) : "none", mask_hash, mask_finite);
++        const auto backend = attention ? ggml_backend_sched_get_tensor_backend(sched, attention) : nullptr;
++        if (backend && attention->op == GGML_OP_FLASH_ATTN_EXT) {
++            LLAMA_LOG_INFO("Q4KVATTN phase=%s pos=%d backend=%s rows=%" PRId64
++                    " k_fnv64=%016" PRIx64 " v_fnv64=%016" PRIx64 " mask_fnv64=%016" PRIx64 "\n",
++                    ubatch.n_tokens > 1 ? "multi" : "single", ubatch.pos ? (int) ubatch.pos[row] : -1,
++                    ggml_backend_name(backend), attention->src[1]->ne[1], selected_k, selected_v, selected_mask);
++        }
++    }
++};
++
+ // ── 前向探针（诊断，默认关闭）────────────────────────────────────────────────
+ //
+ // LLAMA_FW_PROBE=1 时，每一次前向（process_ubatch 返回）打一行：
+@@ -1847,6 +2036,7 @@
+     // graph can touch it.  No-op when the env gate is off.
+     q4rsdump::check_pending("pre_compute");
+ 
++    auto eval_cb = cparams.cb_eval;
+     if (model.arch == LLM_ARCH_QWEN4EXP && cparams.cb_eval == q4_target_split_fence) {
+         const char * scope = std::getenv("LLAMA_Q4_TARGET_SYNC_SCOPE");
+         const int mode = scope && std::strcmp(scope, "3") == 0 ? 3 :
+@@ -1857,8 +2047,8 @@
+                                (mode == 3 && ubatch.n_tokens <= 8));
+         // Set this for every graph, including reuse and transitions back to
+         // wide prefill. Keep cparams (and all non-automatic callbacks) intact.
+-        ggml_backend_sched_set_eval_callback(sched.get(), guarded ? cparams.cb_eval : nullptr,
+-                                            cparams.cb_eval_user_data);
++        eval_cb = guarded ? cparams.cb_eval : nullptr;
++        ggml_backend_sched_set_eval_callback(sched.get(), eval_cb, cparams.cb_eval_user_data);
+         if (const char * dir = std::getenv("LLAMA_Q4_TARGET_SYNC_DIR"); dir && *dir) {
+             char path[1024];const int n = std::snprintf(path,sizeof(path),"%s/q4-target-sync.jsonl",dir);
+             if (n < 0 || size_t(n) >= sizeof(path)) throw std::runtime_error("target sync trace path too long");
+@@ -1871,7 +2061,21 @@
+         }
+     }
+ 
+-    const auto status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
++    ggml_status status;
++    {
++        q4_sparse_trace trace;
++        auto & left = ubatch.n_tokens > 1 ? q4_sparse_multi_left : q4_sparse_single_left;
++        if (left > 0 && gtype == LLM_GRAPH_TYPE_DEFAULT && !cparams.warmup && ubatch.n_seqs_unq == 1 &&
++                ubatch.n_tokens > 0 && trace.select(res->get_gf(), ubatch.n_tokens)) {
++            --left;
++            // Keep the existing split fence, if active, after this sampled compute.
++            trace.install(sched.get(), eval_cb, cparams.cb_eval_user_data);
++        }
++        status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
++        if (status == GGML_STATUS_SUCCESS && trace.sched) {
++            trace.log(ubatch);
++        }
++    }
+     if (status != GGML_STATUS_SUCCESS) {
+         LLAMA_LOG_ERROR("%s: failed to compute graph, compute status: %d\n", __func__, status);
+         ret = status;
+diff --git a/src/llama-context.h b/src/llama-context.h
+--- a/src/llama-context.h
++++ b/src/llama-context.h
+@@ -484,6 +484,10 @@
+     // env: LLAMA_GRAPH_REUSE_DISABLE
+     bool graph_reuse_disable = false;
+ 
++    // Per-context budgets for LLAMA_Q4_KV_SPARSE_TRACE.
++    uint8_t q4_sparse_multi_left = 0;
++    uint8_t q4_sparse_single_left = 0;
++
+     // perf
+     mutable int64_t t_start_us  = 0;
+     mutable int64_t t_load_us   = 0;
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -919,7 +919,9 @@
+     // the reference returns indexer_top_k + compress_ratio - 1: whole blocks plus the tail
+     const int64_t width = std::min<int64_t>(n_kv, (int64_t) hparams.indexer_top_k + r - 1);
+ 
+-    ggml_tensor * top_k = ggml_cont(ctx0, ggml_top_k(ctx0, expanded, width));
++    ggml_tensor * top_k = ggml_top_k(ctx0, expanded, width);
++    cb(top_k, "qsa_top_k", il);
++    top_k = ggml_cont(ctx0, top_k);
+ 
+     // build_attn_qsa reads [n_top_k, n_batch, 1, n_stream], matching the KQ mask.
+     top_k = ggml_reshape_4d(ctx0, top_k, width, n_tps, 1, n_stream);
+@@ -994,6 +996,7 @@
+ 
+     // combine with the original kq mask
+     kq_mask_top_k = ggml_add(ctx0, kq_mask_top_k, kq_mask);
++    cb(kq_mask_top_k, "qsa_mask", il);
+ 
+     ggml_tensor * q = q_cur;
+     ggml_tensor * k = mctx_cur->get_k(ctx0, il);

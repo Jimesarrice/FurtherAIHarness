@@ -1,0 +1,88 @@
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+@@ -17,6 +17,7 @@
+ #include <thread>
+ #include <chrono>
+ #include <stdexcept>
++#include <string_view>
+ #include <mutex>
+ #include <unistd.h>
+ 
+@@ -849,6 +850,22 @@
+     p.moe_experts = experts;
+     p.moe_slot_bank = benchmark_bank;
+     p.n_ctx = probe.context_size;
++    if (const char * mode = std::getenv("MOBIINFER_QWEN4_MAIN_KV")) {
++        if (!qwen4) {
++            throw std::invalid_argument("The main KV experiment requires Qwen4");
++        }
++        const std::string_view format(mode);
++        if (format == "f16") {
++            p.cache_type_k = p.cache_type_v = GGML_TYPE_F16;
++        } else if (format == "q8_0") {
++            p.cache_type_k = p.cache_type_v = GGML_TYPE_Q8_0;
++        } else if (format == "q4_0") {
++            p.cache_type_k = p.cache_type_v = GGML_TYPE_Q4_0;
++        } else {
++            throw std::invalid_argument("Expected Qwen4 main KV format f16, q8_0 or q4_0");
++        }
++        LOGi("Qwen4 main KV experiment: K=%s V=%s", ggml_type_name(p.cache_type_k), ggml_type_name(p.cache_type_v));
++    }
+     p.n_batch = benchmark_batch > 0 ? benchmark_batch : MiniCPM47MemoryConfig::batch;
+     p.n_ubatch = benchmark_ubatch;
+     p.n_ctx_checkpoints = cfg_ctx_checkpoints;
+diff --git a/src/llama-memory-hybrid-idx.cpp b/src/llama-memory-hybrid-idx.cpp
+--- a/src/llama-memory-hybrid-idx.cpp
++++ b/src/llama-memory-hybrid-idx.cpp
+@@ -57,7 +57,11 @@
+         LLAMA_LOG_INFO("%s: creating indexer KV cache, size = %u cells, key_only = %d\n", __func__, kv_size, key_only);
+ 
+         return new llama_kv_cache(
+-            model, hparams_idx, type_k, type_v, v_trans, offload, unified,
++            // Quantize the Qwen4 main cache only. The indexer pools raw F16 keys.
++            model, hparams_idx,
++            model.arch == LLM_ARCH_QWEN4EXP ? GGML_TYPE_F16 : type_k,
++            model.arch == LLM_ARCH_QWEN4EXP ? GGML_TYPE_F16 : type_v,
++            v_trans, offload, unified,
+             kv_size, n_seq_max, n_pad, n_swa, swa_type,
+             filter_idx, nullptr, "idx_", key_only);
+     }()) {}
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -1825,6 +1825,34 @@
+             LLAMA_LOG_ERROR("%s: failed to allocate graph\n", __func__);
+             ret = GGML_STATUS_ALLOC_FAILED;
+             return nullptr;
++        }
++
++        // Probe actual graph placement without installing an eval callback or synchronizing the DSP.
++        const char * kv_backends = std::getenv("MOBIINFER_QWEN4_KV_BACKENDS");
++        if (kv_backends && std::strcmp(kv_backends, "1") == 0 &&
++                model.arch == LLM_ARCH_QWEN4EXP && cparams.ctx_type == LLAMA_CONTEXT_TYPE_DEFAULT &&
++                !cparams.warmup && gtype == LLM_GRAPH_TYPE_DEFAULT) {
++            int fa_htp = 0, fa_other = 0, set_rows_htp = 0, set_rows_other = 0;
++            int64_t width = 0;
++            const char * format = "none";
++            for (int i = 0; i < ggml_graph_n_nodes(gf); ++i) {
++                auto * node = ggml_graph_node(gf, i);
++                if (node->op != GGML_OP_FLASH_ATTN_EXT &&
++                        !(node->op == GGML_OP_SET_ROWS && ggml_is_quantized(node->type))) {
++                    continue;
++                }
++                const auto backend = ggml_backend_sched_get_tensor_backend(sched.get(), node);
++                const bool htp = backend && std::strncmp(ggml_backend_name(backend), "HTP", 3) == 0;
++                if (node->op == GGML_OP_FLASH_ATTN_EXT) {
++                    ++(htp ? fa_htp : fa_other);
++                    width = node->src[1]->ne[1];
++                    format = ggml_type_name(node->src[1]->type);
++                } else {
++                    ++(htp ? set_rows_htp : set_rows_other);
++                }
++            }
++            LLAMA_LOG_INFO("Q4KVBACKEND tokens=%u rows=%" PRId64 " type=%s fa_htp=%d fa_other=%d set_htp=%d set_other=%d\n",
++                    (unsigned) ubatch.n_tokens, width, format, fa_htp, fa_other, set_rows_htp, set_rows_other);
+         }
+     }
+ 

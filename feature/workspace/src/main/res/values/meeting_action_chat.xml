@@ -1,0 +1,3 @@
+<resources>
+    <string name="meeting_actions_chat_notice">仅供核实候选，不会向聊天添加消息，也不会保存待办、日程或文档。</string>
+</resources>

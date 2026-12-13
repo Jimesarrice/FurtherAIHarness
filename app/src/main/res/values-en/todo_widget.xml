@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="todo_widget_title">Today\'s tasks</string>
+    <string name="todo_widget_description">A read-only summary of due and overdue tasks. Titles are visible on your home screen.</string>
+    <string name="todo_widget_empty">No tasks due today or overdue.</string>
+    <string name="todo_widget_error">Tasks are temporarily unavailable.</string>
+    <string name="todo_widget_overdue_at">Overdue · %1$s, %2$s</string>
+    <string name="todo_widget_due_at">Due today · %1$s, %2$s</string>
+    <string name="todo_widget_untitled">Untitled task</string>
+</resources>

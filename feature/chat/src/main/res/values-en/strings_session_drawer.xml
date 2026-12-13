@@ -1,0 +1,34 @@
+<resources>
+    <string name="drawer_row_more">More actions for %1$s</string>
+    <string name="drawer_list_more">More conversation list actions</string>
+    <string name="drawer_selection_actions">Actions for selected conversations</string>
+    <string name="drawer_selected_count">%1$d selected</string>
+    <string name="drawer_cancel_selection">Clear selection</string>
+    <string name="drawer_toggle_selection">Toggle selection</string>
+    <string name="drawer_assign_group">Choose group</string>
+    <string name="drawer_create_group">New group</string>
+    <string name="drawer_group_name">Group name</string>
+    <string name="drawer_ungrouped">Ungrouped</string>
+    <string name="drawer_grouped_view">Show groups</string>
+    <string name="drawer_flat_view">Show flat list</string>
+    <string name="drawer_sort_recent">Sort by last modified</string>
+    <string name="drawer_sort_manual">Manual order</string>
+    <string name="drawer_move_up">Move up</string>
+    <string name="drawer_move_down">Move down</string>
+    <string name="drawer_group_collapsed">Collapsed</string>
+    <string name="drawer_group_expanded">Expanded</string>
+    <string name="drawer_archive">Archive</string>
+    <string name="drawer_archive_title">Archive conversations?</string>
+    <string name="drawer_archive_message">Archived conversations leave the list. You can restore them from Archived conversations.</string>
+    <string name="drawer_delete_selected_message">Confirm deletion of the checked conversations below. Conversations that could not be checked will be skipped.</string>
+    <string name="drawer_archives">Archived conversations</string>
+    <string name="drawer_archives_empty">No archived conversations</string>
+    <string name="drawer_restore">Restore</string>
+    <string name="drawer_restore_cleanup_pending">Restored. Archive file cleanup is pending.</string>
+    <string name="drawer_restore_draft_pending">Restored. Reopen the conversation to reload its draft.</string>
+    <string name="drawer_operation_done">Completed</string>
+    <string name="drawer_operation_busy">Busy. Finish active tasks, recording, or saves before retrying.</string>
+    <string name="drawer_operation_failed">Failed. Check the conversation and try again.</string>
+    <string name="drawer_operation_running">Working…</string>
+    <string name="drawer_new_chat_group">New conversation group: %1$s</string>
+</resources>

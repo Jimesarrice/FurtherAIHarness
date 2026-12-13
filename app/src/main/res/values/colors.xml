@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  窗口底色必须与 Compose 的 Color.kt 完全一致，否则冷启动会先闪一帧错色。
+  浅色 = Paper 0xFFFBFCFE；深色见 values-night/colors.xml。
+-->
+<resources>
+    <color name="window_background">#FFFBFCFE</color>
+</resources>

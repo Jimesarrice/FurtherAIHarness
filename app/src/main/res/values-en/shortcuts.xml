@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home-screen long-press shortcuts -->
+    <string name="shortcut_new_chat">New chat</string>
+    <string name="shortcut_new_chat_long">Start a new chat</string>
+    <string name="shortcut_record_meeting">Record meeting</string>
+    <string name="shortcut_record_meeting_long">Start a new meeting record</string>
+    <!-- Quick Settings tile -->
+    <string name="tile_record_meeting">Record meeting</string>
+</resources>

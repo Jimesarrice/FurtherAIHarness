@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  明文 HTTP 仅放行本机/模拟器宿主（本地 Ollama 默认 http://127.0.0.1:11434）。
+  远程供应商一律要求 HTTPS：不要为了「某个网关只支持 http」把 base-config 放开，
+  那会把所有供应商流量降级为可被中间人读取。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- Publisher APK endpoint only; DevelopmentDownloads pins the release SHA-256. -->
+        <domain includeSubdomains="false">download.jimesarrice.cn</domain>
+    </domain-config>
+</network-security-config>

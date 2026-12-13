@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistants_new">新建助手</string>
+    <string name="assistants_empty">还没有助手。新建一个，或由 App 首次启动时自动播种 5 套预设。</string>
+    <string name="assistants_other_section">其他助手</string>
+    <string name="assistants_delete">删除</string>
+    <string name="assistants_delete_label">删除「%1$s」</string>
+    <string name="assistants_delete_title">删除助手</string>
+    <string name="assistants_delete_message">确定删除「%1$s」？</string>
+    <string name="assistants_tool_count">%1$d 个工具</string>
+    <string name="assistants_error_name">助手名称不能为空</string>
+    <string name="assistants_error_prompt">系统提示词不能为空</string>
+    <string name="assistants_error_context">上下文上限需在 1024–1048576 之间</string>
+    <string name="assistants_error_load">读取助手失败</string>
+    <string name="assistants_error_save">保存失败，请重试</string>
+    <string name="assistants_import">导入</string>
+    <string name="assistants_export">导出</string>
+    <string name="assistants_export_empty">没有可导出的助手</string>
+    <string name="assistants_exported">已导出助手备份</string>
+    <string name="assistants_imported">已导入 %1$d 个助手</string>
+    <string name="assistants_import_partial">已导入 %1$d 个助手，跳过 %2$d 条无效记录</string>
+    <string name="assistants_import_failed">导入失败：文件不是有效的助手备份</string>
+    <string name="assistants_export_failed">导出失败，请重试</string>
+
+    <string name="assistant_new_title">新建助手</string>
+    <string name="assistant_edit_title">编辑助手</string>
+    <string name="assistant_name">名称</string>
+    <string name="assistant_prompt">系统提示词</string>
+    <string name="assistant_tokens">估算 %1$d tokens（保存前按字符启发式）</string>
+    <string name="assistant_identity_section">身份与提示词</string>
+    <string name="assistant_model_section">默认模型与推理</string>
+    <string name="assistant_default_model">默认模型</string>
+    <string name="assistant_model_unavailable">已选模型不可用</string>
+    <string name="assistant_default_model_title">选择默认模型</string>
+    <string name="assistant_none">不设置</string>
+    <string name="assistant_thinking">默认思考强度</string>
+    <string name="assistant_context">上下文上限（tokens）</string>
+    <string name="assistant_tools">启用工具</string>
+</resources>

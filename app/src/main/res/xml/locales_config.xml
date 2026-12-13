@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  per-app 语言白名单（API 33+ 系统设置里「应用语言」据此列出可选项）。
+  与 core/data 的 Language 枚举一一对应：zh-CN / en；SYSTEM 不出现在这里，
+  因为「跟随系统」在平台侧就是「清空应用 locale」。
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="zh-CN" />
+    <locale android:name="en" />
+</locale-config>

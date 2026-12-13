@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vision_projector_title">Vision projectors (mmproj)</string>
+    <string name="vision_projector_import">Import mmproj GGUF</string>
+    <string name="vision_projector_hint">Supports the listed F16 projectors for Unsloth Qwen3.5 2B, 4B, and 9B. The model and projector pair automatically after verification. Open a projector to download or remove it.</string>
+    <string name="vision_model_paired">%1$s · vision projector paired</string>
+    <string name="vision_projector_invalid">The selected file does not match a listed Unsloth Qwen3.5 F16 projector.</string>
+    <string name="vision_projector_use_import">Use Import mmproj GGUF to add a vision projector.</string>
+    <string name="vision_projector_delete_failed">Could not remove the vision projector or its partial download.</string>
+</resources>

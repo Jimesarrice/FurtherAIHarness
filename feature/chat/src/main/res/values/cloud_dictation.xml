@@ -1,0 +1,23 @@
+<resources>
+    <string name="chat_dictation_cloud_route">云端逐句</string>
+    <string name="chat_dictation_cloud_hint">在本机检测停顿，逐句将语音音频发送给语音供应商。只有已完成的识别文字可以加入草稿。</string>
+    <string name="chat_dictation_cloud_start">查看音频接收方</string>
+    <string name="chat_dictation_cloud_checking">正在核对音频接收方，尚未录音。</string>
+    <string name="chat_dictation_cloud_active">云端逐句录音中。请在句子之间稍作停顿。停止时会丢弃未完成的语音。</string>
+    <string name="chat_dictation_cloud_consent_title">发送本次录音的语音音频？</string>
+    <string name="chat_dictation_cloud_model">供应商：%1$s\n模型：%2$s\nHTTPS 源站：%3$s</string>
+    <string name="chat_dictation_cloud_operation">供应商：%1$s\n操作：%2$s\nHTTPS 源站：%3$s</string>
+    <string name="chat_dictation_cloud_consent_boundary">本次录音会将语音音频发送给上述接收方，供应商可能收费。识别文字仅供手动加入草稿，不会发送聊天消息。</string>
+    <string name="chat_dictation_cloud_confirm">同意并开始录音</string>
+    <string name="chat_dictation_cloud_unavailable">没有可验证的语音接收方。请在设置中检查语音供应商、模型和凭据。</string>
+    <string name="chat_dictation_cloud_changed">无法确认接收方仍一致。已停止录音并丢弃待处理音频。</string>
+    <string name="chat_dictation_cloud_stopped">录音已停止，未完成或待处理的音频已丢弃。</string>
+    <string name="chat_dictation_cloud_backpressure">上一句尚未处理完，下一句已到达。已停止录音并丢弃待处理音频。</string>
+    <string name="chat_dictation_cloud_utterance_limit">单句超过 10 秒。已停止录音，此句未发送。</string>
+    <string name="chat_dictation_cloud_session_limit">录音或转写文字已达上限。待处理音频已丢弃。</string>
+    <string name="chat_dictation_cloud_assets">需要已校验的本地 Silero 语音检测模型。未开始录音。</string>
+    <string name="chat_dictation_cloud_busy">本地语音检测繁忙。未开始录音。</string>
+    <string name="chat_dictation_cloud_capture_failed">本地录音或语音检测失败。待处理音频已丢弃。</string>
+    <string name="chat_dictation_cloud_request_failed">供应商未返回可用结果。未重试此请求，待处理音频已丢弃。</string>
+    <string name="chat_dictation_cloud_failed">云端逐句已结束，待处理的句子没有已确认的结果。</string>
+</resources>

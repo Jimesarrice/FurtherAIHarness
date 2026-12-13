@@ -1,0 +1,4 @@
+<resources>
+    <string name="settings_cloud_dictation">显示云端逐句录音选项</string>
+    <string name="settings_cloud_dictation_hint">默认关闭。开启后只会在聊天中显示选项，每次录音仍需确认音频接收方。</string>
+</resources>

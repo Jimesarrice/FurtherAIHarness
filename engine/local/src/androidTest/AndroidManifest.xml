@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 仅测试 APK：keep-alive Activity 使 instrument 进程前台化，
+         规避 HyperOS「无可见 Activity → check binder 冻结」。
+         exported=true 是刻意的：MIUI 拦截应用进程的后台 startActivity
+         （Abort background activity starts），测试内经 UiAutomation 以 shell
+         身份 am start 拉起，shell 启动他包 Activity 要求 exported。
+         本页只显示静态提示文字，无敏感面；详见 KeepAliveActivity.kt
+         与 docs/决策台账.md §6.10/§6.11。 -->
+    <application>
+        <activity
+            android:name="dev.aiharness.engine.local.KeepAliveActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:excludeFromRecents="true" />
+    </application>
+</manifest>

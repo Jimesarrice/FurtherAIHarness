@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_modes_title">Tools by mode</string>
+    <string name="tool_modes_standard">Standard tools</string>
+    <string name="tool_modes_minimal">Minimal tools</string>
+    <string name="tool_modes_geek">Geek tools</string>
+    <string name="tool_modes_auto_hint">Auto uses Standard for online models and Minimal for on-device models.</string>
+    <string name="tool_modes_standard_hint">Choose from Standard tools. Actual availability depends on the model, assistant, provider, and permissions.</string>
+    <string name="tool_modes_minimal_hint">Only tools eligible in Minimal are shown. The available set differs between on-device and online models.</string>
+    <string name="tool_modes_geek_hint">Choose registered tools. Chat still enforces model capabilities, existing approvals, and privacy settings.</string>
+    <string name="tool_modes_follow_default">Use defaults</string>
+    <string name="tool_modes_custom">Custom</string>
+    <string name="tool_modes_selected_count">%1$d selected</string>
+    <string name="tool_modes_count">%1$d of %2$d selected</string>
+    <string name="tool_modes_group_count">%1$s (%2$d)</string>
+    <string name="tool_modes_unavailable_count">%1$d saved selections are currently unavailable. Saving keeps them.</string>
+    <string name="tool_modes_search">Search name, purpose, or tool ID</string>
+    <string name="tool_modes_no_results">No matching tools</string>
+    <string name="tool_modes_loading">Loading tool registry…</string>
+    <string name="tool_modes_load_failed">Could not load the tool registry. Close and try again.</string>
+    <string name="tool_modes_restore_default">Restore defaults</string>
+    <string name="tool_modes_clear">Turn all off</string>
+    <string name="tool_modes_none_hint">Saving disables all model tools in this mode.</string>
+    <string name="tool_modes_prompt_hint">Variables include {{assistant_name}}, {{date}}, and {{tool_budget}}. Save to use this prompt in Geek chats. The app adds its safety instructions.</string>
+    <string name="tool_modes_mcp_entry_hint">Manage servers, offline tests, and tool switches</string>
+    <string name="tool_modes_mcp_hint">Enable new servers and servers with changed endpoints before use. Chat uses enabled servers among the first %1$d HTTP(S) configurations.</string>
+    <string name="tool_modes_mcp_server_count">%1$d of %2$d enabled</string>
+    <string name="tool_modes_mcp_add">Add server</string>
+    <string name="tool_modes_mcp_edit">Edit server</string>
+    <string name="tool_modes_mcp_enabled">Enable server</string>
+    <string name="tool_modes_mcp_outside_limit">This configuration is beyond the chat server limit.</string>
+    <string name="tool_modes_mcp_name">Display name</string>
+    <string name="tool_modes_mcp_url">HTTP(S) endpoint</string>
+    <string name="tool_modes_mcp_key">Bearer key (optional)</string>
+    <string name="tool_modes_mcp_has_key">Key set</string>
+    <string name="tool_modes_mcp_no_key">No key</string>
+    <string name="tool_modes_mcp_keep_key_hint">Leave blank to keep the existing key. To change the endpoint, enter the key again or remove it.</string>
+    <string name="tool_modes_mcp_remove_key">Remove existing key</string>
+    <string name="tool_modes_mcp_test">Test configuration offline</string>
+    <string name="tool_modes_mcp_test_hint">The offline test checks endpoint and key formatting without connecting to the server.</string>
+    <string name="tool_modes_mcp_test_pass">The configuration passed validation.</string>
+    <string name="tool_modes_mcp_error_name">Enter a valid display name.</string>
+    <string name="tool_modes_mcp_error_url">Enter an HTTP(S) URL with a host. Omit any username, password, or fragment.</string>
+    <string name="tool_modes_mcp_error_key">The key cannot contain spaces, line breaks, or other invisible characters.</string>
+    <string name="tool_modes_mcp_error_changed_url">The endpoint changed. Enter the key again or explicitly remove it.</string>
+    <string name="tool_modes_mcp_save_failed">Could not save. The configuration may have changed. Return to the list and try again.</string>
+    <string name="tool_modes_mcp_delete">Delete server</string>
+    <string name="tool_modes_mcp_manage_tools">Manage tools</string>
+    <string name="tool_modes_mcp_tool_purpose">Call a discovered remote tool</string>
+    <string name="tool_modes_mcp_discovery_hint">Refresh the list or enter a server-side name to disable one tool. Discovered names are kept for this app run.</string>
+    <string name="tool_modes_mcp_known_count">%1$d known</string>
+    <string name="tool_modes_mcp_disabled_count">%1$d disabled</string>
+    <string name="tool_modes_mcp_remote_name">Server-side tool name</string>
+    <string name="tool_modes_mcp_add_disabled">Add disable rule</string>
+    <string name="tool_modes_mcp_legacy_rules">Legacy disable rules</string>
+    <string name="tool_modes_mcp_legacy_hint">These rules match chat tool IDs. You can remove them individually here.</string>
+    <string name="tool_modes_mcp_legacy_locked">Disabled by a legacy rule</string>
+    <string name="tool_modes_mcp_remove_rule">Remove rule</string>
+    <string name="tool_modes_mcp_back">Back to servers</string>
+    <string name="tool_modes_category_basics">Answers and search</string>
+    <string name="tool_modes_category_documents">Documents and spreadsheets</string>
+    <string name="tool_modes_category_files">Files and storage</string>
+    <string name="tool_modes_category_meetings">Meetings and transcription</string>
+    <string name="tool_modes_category_media">Images and media</string>
+    <string name="tool_modes_category_video">Video production</string>
+    <string name="tool_modes_category_device">Device and permissions</string>
+    <string name="tool_modes_category_communications">Communication and calendar</string>
+    <string name="tool_modes_category_tasks">Tasks and automation</string>
+    <string name="tool_modes_category_development">Development and scripts</string>
+    <string name="tool_modes_category_deepseek">DeepSeek services</string>
+    <string name="tool_modes_category_mcp">MCP</string>
+    <string name="tool_modes_category_other">Other</string>
+    <string name="tool_modes_mcp_refresh">Refresh tool list</string>
+    <string name="tool_modes_mcp_consent">Allow a %2$s request to %1$s? The request uses the saved key if one is configured and only reads the tool catalog.</string>
+    <string name="tool_modes_mcp_allow_once">Allow this request</string>
+    <string name="tool_modes_mcp_refresh_success">Tool list updated. You can select tools from the mode settings.</string>
+    <string name="tool_modes_mcp_refresh_blocked">The request was denied. Check the server and privacy settings.</string>
+    <string name="tool_modes_mcp_refresh_failed">Could not read the tool list. Check the endpoint.</string>
+    <string name="tool_modes_mcp_config_invalid">Edit and validate this configuration before using it.</string>
+    <string-array name="tool_modes_catalog_basics">
+        <item>calculate|Calculator|Evaluate a mathematical expression.</item>
+        <item>datetime|Date and time|Get the time or convert time zones.</item>
+        <item>web_search|Web search|Search public pages for current information.</item>
+        <item>read_url|Read web page|Read the contents of a link.</item>
+        <item>library_search|Search library|Find workspace materials by keyword.</item>
+        <item>semantic_search|Semantic search|Find indexed materials by meaning.</item>
+        <item>translate|Translate|Translate text through the available route.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_documents">
+        <item>doc_read|Read document|Read workspace document content.</item>
+        <item>doc_write|Create document|Save a new workspace document.</item>
+        <item>doc_edit|Edit document|Update workspace document content.</item>
+        <item>doc_export|Export document|Export a formatted workspace document.</item>
+        <item>doc_parse|Parse document|Extract text using the configured parsing route.</item>
+        <item>doc_scan|Scan document|Open the document scanner to create a PDF.</item>
+        <item>text_diff|Compare text|Find changes between two texts.</item>
+        <item>office_read|Read Office document|Read Office document content or structure.</item>
+        <item>office_replace|Replace Office text|Find and replace text in an Office document.</item>
+        <item>office_fill_template|Fill document template|Populate an Office document template.</item>
+        <item>office_table_edit|Edit document table|Read or update a document table.</item>
+        <item>office_insert|Insert document content|Insert content into an Office document.</item>
+        <item>office_review_read|Read document review|Inspect Office revisions and comments.</item>
+        <item>office_open_external|Open Office file|Open the file in an external Office app.</item>
+        <item>xlsx_read_range|Read spreadsheet range|Read cells in a workbook range.</item>
+        <item>xlsx_write_range|Write spreadsheet range|Update cells in a workbook range.</item>
+        <item>xlsx_append_rows|Append spreadsheet rows|Append rows to a worksheet.</item>
+        <item>xlsx_fill_template|Fill workbook template|Populate an XLSX template.</item>
+        <item>pptx_read|Read presentation|Read PPTX content and structure.</item>
+        <item>pptx_replace|Replace slide text|Replace text in a PPTX file.</item>
+        <item>pptx_fill_template|Fill presentation template|Populate a PPTX template.</item>
+        <item>pptx_duplicate_slide|Duplicate slide|Duplicate a slide in a presentation.</item>
+        <item>pdf_merge|Merge PDFs|Combine PDF files in order.</item>
+        <item>pdf_split|Split PDF|Extract selected pages into separate files.</item>
+        <item>pdf_annotate|Annotate PDF|Add annotations to a PDF.</item>
+        <item>pdf_form_fill|Fill PDF form|Inspect or fill PDF form fields.</item>
+        <item>pdf_sign|Sign PDF|Sign a PDF through the app workflow.</item>
+        <item>pdf_ocr_layer|Add PDF text layer|Make a scanned PDF searchable.</item>
+        <item>print_document|Print document|Open the system print interface for a PDF.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_files">
+        <item>file_read|Read file|Read a text file at an authorized path.</item>
+        <item>file_write|Write file|Save text to an authorized path.</item>
+        <item>file_list|List files|List files in a directory.</item>
+        <item>file_search|Search files|Search indexed paths and file content.</item>
+        <item>file_duplicates|Find duplicate files|Find files with duplicate content.</item>
+        <item>file_stat|File properties|Inspect file size and modification time.</item>
+        <item>file_hash|Hash file|Calculate the checksum of a file.</item>
+        <item>file_read_range|Read file range|Read a specific range from a file.</item>
+        <item>file_read_binary|Read binary file|Read binary file content.</item>
+        <item>file_write_range|Write file range|Modify a specific range in a file.</item>
+        <item>file_mkdir|Create folder|Create a folder at an authorized location.</item>
+        <item>file_move|Move file|Move a file to a destination.</item>
+        <item>file_copy|Copy file|Copy a file to a destination.</item>
+        <item>file_rename|Rename file|Change the name of a file.</item>
+        <item>file_delete|Move file to trash|Move a file to the app trash.</item>
+        <item>file_restore|Restore file|Restore a file using its undo token.</item>
+        <item>file_zip|Create ZIP archive|Package files into a ZIP archive.</item>
+        <item>file_unzip|Extract ZIP archive|Extract a ZIP archive to a destination.</item>
+        <item>archive_inspect|Inspect archive|List files in an archive.</item>
+        <item>archive_plan|Plan directory archive|Preview a directory archive operation.</item>
+        <item>archive_apply|Apply directory archive|Apply a prepared directory archive plan.</item>
+        <item>archive_undo|Undo directory archive|Restore a directory after archiving.</item>
+        <item>rename_plan|Plan batch rename|Preview the old and new names.</item>
+        <item>rename_apply|Apply batch rename|Apply a prepared rename plan.</item>
+        <item>rename_undo|Undo batch rename|Restore names after a batch rename.</item>
+        <item>trash_list|List trash|List items in the trash.</item>
+        <item>trash_purge|Purge expired trash|Purge eligible trash items.</item>
+        <item>trash_purge_now|Delete trash item permanently|Permanently delete a trash item.</item>
+        <item>trash_empty|Empty trash|Empty a trash partition after review.</item>
+        <item>path_resolve|Resolve file path|Resolve a workspace or authorized path.</item>
+        <item>storage_diagnostics|Storage diagnostics|Check shared storage accessibility.</item>
+        <item>app_storage_usage|App storage usage|Report app storage by category.</item>
+        <item>app_cache_clear|Clear app cache|Preview and clear reclaimable app cache.</item>
+        <item>cloud_quota_status|Cloud parsing quota|Check cloud parsing usage and limits.</item>
+        <item>index_build|Build file index|Build a full-text index of local files.</item>
+        <item>index_status|File index status|Check indexing scope and progress.</item>
+        <item>index_explain|Explain file index|See why indexing skipped or excluded files.</item>
+        <item>saf_pick|Pick system file|Authorize an individual file through the system picker.</item>
+        <item>saf_read|Import system file|Copy a selected file into the workspace.</item>
+        <item>saf_write|Save via system picker|Save a workspace file through the system picker.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_meetings">
+        <item>meeting_read|Read meeting|Read meeting details and transcription.</item>
+        <item>meeting_summarize|Summarize meeting|Summarize the meeting transcript.</item>
+        <item>meeting_extract_actions|Extract meeting actions|Extract action items for review.</item>
+        <item>asr_transcribe|Transcribe audio|Recognize speech in an existing recording.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_media">
+        <item>view_image|Preview image|Show a local image preview in chat.</item>
+        <item>image_meta|Image metadata|Inspect image dimensions and type.</item>
+        <item>image_ocr|Recognize image text|Extract text from an image on device.</item>
+        <item>image_generate_local|Generate image on device|Generate an image with a local model.</item>
+        <item>image_edit_local|Edit image on device|Edit an image with a local model.</item>
+        <item>media_query|Find device media|Query authorized photos, audio, or video.</item>
+        <item>media_import|Import device media|Copy authorized media into the workspace.</item>
+        <item>media_probe|Media metadata|Inspect media duration, size, and type.</item>
+        <item>media_service_info|Media service details|Inspect media providers and available models.</item>
+        <item>media_provider_doc|Media provider documentation|Review request examples in provider documentation.</item>
+        <item>media_request_preview|Preview media request|Inspect generation request parameters offline.</item>
+        <item>media_template_update|Update media template|Save a media request template.</item>
+        <item>media_generate|Submit media generation|Submit generation to the configured service.</item>
+        <item>media_task|Check media task|Check or refresh an existing generation task.</item>
+        <item>media_download|Download generated media|Download generated media to the device.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_video">
+        <item>video_project_create|Create video project|Save requirements and create a video project.</item>
+        <item>video_project|View video project|Read project details, timeline, and render information.</item>
+        <item>video_script_write|Save video script|Save a line-by-line script for confirmation.</item>
+        <item>video_script_review|Review video script|Show the current script and version.</item>
+        <item>video_script_confirm|Confirm video script|Verify the version the user confirmed.</item>
+        <item>video_code_write|Save scene code|Update drawing code in the video project.</item>
+        <item>video_narrate|Generate video narration|Synthesize narration for a confirmed script.</item>
+        <item>video_narrate_retry|Retry video narration|Retry a narration task after confirmation.</item>
+        <item>video_voice_settings|View narration settings|Inspect narration engines and voices.</item>
+        <item>video_voice_configure|Configure narration|Switch a configured narration engine or voice.</item>
+        <item>video_audio_import|Import video audio|Import existing audio for a script line.</item>
+        <item>video_audio_record|Record video narration|Open the in-chat recording controls.</item>
+        <item>video_sfx_write|Save video sound effects|Set synthesized sound effects and timing.</item>
+        <item>video_audio_merge|Mix video audio|Combine narration and effects into a timeline.</item>
+        <item>video_frames|Render preview frames|Render key frames for inspection.</item>
+        <item>video_render|Render MP4 video|Encode the video from its project timeline.</item>
+        <item>video_task|Manage video task|Inspect, wait for, or cancel a specific task.</item>
+        <item>video_review|Review exported video|Extract frames and inspect media tracks.</item>
+        <item>video_cleanup_preview|Preview video cleanup|List intermediate outputs eligible for cleanup.</item>
+        <item>video_cleanup|Clean video intermediates|Clean up the confirmed intermediate outputs.</item>
+        <item>svg_render|Render SVG|Convert SVG to PNG or GIF.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_device">
+        <item>permission_status|Check permissions|Inspect app permissions.</item>
+        <item>permission_request|Request permission|Open a system permission prompt.</item>
+        <item>request_approval|Request approval|Ask the user to approve a specific action.</item>
+        <item>device_info|Device information|Inspect system, memory, and storage details.</item>
+        <item>screen_capture|Capture screen|Save a screenshot after system approval.</item>
+        <item>clipboard_read|Read clipboard|Read the foreground clipboard.</item>
+        <item>clipboard_write|Write clipboard|Copy text to the clipboard.</item>
+        <item>intent_send|Share content|Open a system share action.</item>
+        <item>intent_view|Open content|Ask another app to view selected content.</item>
+        <item>app_list|List apps|List apps visible to the system integration.</item>
+        <item>app_launch|Launch app|Ask the system to open an installed app.</item>
+        <item>audit_query|Read audit log|Inspect redacted tool activity.</item>
+        <item>audit_undo|Undo audited change|Revert a supported change with an undo token.</item>
+        <item>system_undo|Undo system action|Revert a supported system change.</item>
+        <item>map_open|Open map|Show a place in a map app.</item>
+        <item>location_get|Get device location|Request one approximate location with permission.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_communications">
+        <item>calendar_query|Search calendar|Find calendar events.</item>
+        <item>calendar_insert|Create calendar event|Add an event to a calendar.</item>
+        <item>calendar_update|Update calendar event|Update an existing event.</item>
+        <item>calendar_delete|Delete calendar event|Remove a specific event.</item>
+        <item>calendar_reminder|Manage reminders|Inspect or update event reminders.</item>
+        <item>calendar_attendees|Manage attendees|Inspect or update event attendees.</item>
+        <item>contacts_query|Search contacts|Find contacts within granted permissions.</item>
+        <item>contacts_insert|Add contact|Open the system contact editor.</item>
+        <item>phone_dial|Open dialer|Open the system dialer.</item>
+        <item>calllog_query|Read call history|Read call history on supported builds.</item>
+        <item>sms_compose|Compose SMS|Open a draft in the SMS app.</item>
+        <item>sms_query|Search SMS|Search messages on supported builds.</item>
+        <item>mail_compose_intent|Compose in mail app|Open a draft in an external mail app.</item>
+        <item>mail_list|List mail|List mail synced to the device.</item>
+        <item>mail_read|Read mail|Read synced mail or retrieve a selected attachment.</item>
+        <item>mail_search|Search mail|Search synced messages.</item>
+        <item>mail_send|Send mail|Send from a configured account after confirmation.</item>
+        <item>mail_reply|Reply to mail|Reply to a specific message after confirmation.</item>
+        <item>notification_post|Post notification|Post a notification on the device.</item>
+        <item>notification_list|List app notifications|List notifications from this app.</item>
+        <item>notification_listen_query|Count active notifications|Count active notifications for an approved app.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_tasks">
+        <item>task_list|Chat task list|Track steps and progress in the chat.</item>
+        <item>todo_create|Create to-do|Add a to-do after host confirmation.</item>
+        <item>todo_query|List to-dos|List saved to-dos.</item>
+        <item>todo_update|Update to-do|Update fields on an existing to-do.</item>
+        <item>todo_complete|Complete to-do|Set a to-do completion status.</item>
+        <item>todo_delete|Delete to-do|Delete a specific to-do.</item>
+        <item>todo_undo|Undo to-do change|Revert a to-do change using its receipt.</item>
+        <item>task_schedule|Schedule task|Schedule a supported device task.</item>
+        <item>task_cancel|Cancel scheduled task|Cancel a specific scheduled task.</item>
+        <item>automation_create|Create automation|Save a background rule after confirmation.</item>
+        <item>automation_list|List automations|List automation rules on the device.</item>
+        <item>automation_run_log|Automation activity|Check rule execution history.</item>
+        <item>automation_disable|Toggle automation|Pause or reactivate an automation rule.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_development">
+        <item>script_register|Register script|Save a sandboxed script and its tool list.</item>
+        <item>script_list|List scripts|List registered scripts.</item>
+        <item>script_remove|Remove script|Remove a script registration.</item>
+        <item>termux_status|Termux status|Check Termux status or an existing task receipt.</item>
+        <item>termux_prepare|Prepare Termux|Open the app workflow for setting up Termux.</item>
+        <item>termux_run|Run Termux task|Run a task through authorized Termux integration.</item>
+        <item>termux_cancel|Cancel Termux task|Request cancellation of a managed Termux task.</item>
+        <item>apk_development_guide|APK development guide|Read the on-device APK development workflow.</item>
+        <item>apk_workspace_status|APK workspace status|Inspect project paths and permissions.</item>
+        <item>apk_toolchain_status|APK toolchain status|Inspect the configured toolchain status.</item>
+        <item>apk_toolchain_prepare|Prepare APK toolchain|Open toolchain setup.</item>
+        <item>apk_toolchain_check|Check APK toolchain|Run the app toolchain self-check.</item>
+        <item>apk_project_create|Create APK project|Create an on-device project from a template.</item>
+        <item>apk_project_file|Manage APK project files|List, read, or save source files.</item>
+        <item>apk_test|Test APK project|Run the existing project logic tests.</item>
+        <item>apk_build|Build APK|Compile the project and produce an APK.</item>
+        <item>apk_install|Install APK|Open the system installation confirmation.</item>
+        <item>apk_app_status|Check installed app|Check installation, version, and launch entry.</item>
+        <item>apk_run|Launch project app|Ask the system to open the installed project app.</item>
+        <item>skill_create|Create custom skill|Save a skill for Geek mode.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_deepseek">
+        <item>deepseek_fetch|DeepSeek page reader|Extract web page content with DeepSeek.</item>
+        <item>deepseek_ocr|DeepSeek OCR|Recognize documents or images with DeepSeek.</item>
+        <item>deepseek_file_analyze|DeepSeek file analysis|Submit and analyze a file after approval.</item>
+        <item>deepseek_files|DeepSeek file list|List files uploaded to the account.</item>
+        <item>deepseek_file_delete|Delete DeepSeek file|Remove an uploaded file after approval.</item>
+        <item>deepseek_balance|DeepSeek balance|Check the service account balance.</item>
+        <item>deepseek_models|DeepSeek models|List available service models.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_mcp">
+        <item>mcp_add|Register MCP server|Register an endpoint subject to existing approvals and privacy controls.</item>
+    </string-array>
+    <string-array name="tool_modes_catalog_other">
+    </string-array>
+</resources>

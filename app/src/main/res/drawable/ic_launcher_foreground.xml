@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the mark inside the centered 66dp safe circle on the 108dp canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M25,66 C36.5,61.4 39,50.4 51,45 C56,42.8 62.2,42.2 68,42 C63.2,47.9 63.2,56.6 58.4,64.8 C54.4,71.6 48.4,76 39,79 C46.8,72.6 51.9,63.6 54.8,54.7 C45.9,62.3 36.7,66.1 25,66 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71.5,26.5 C72.9,31.2 73.8,32.1 78.5,33.5 C73.8,34.9 72.9,35.8 71.5,40.5 C70.1,35.8 69.2,34.9 64.5,33.5 C69.2,32.1 70.1,31.2 71.5,26.5 Z" />
+</vector>

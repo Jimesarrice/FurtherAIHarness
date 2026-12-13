@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="todo_reminder_channel">To-do reminders</string>
+    <string name="todo_reminder_title">A to-do is due</string>
+    <string name="todo_reminder_complete">Complete</string>
+    <string name="todo_reminder_snooze">Snooze 1 hour</string>
+</resources>

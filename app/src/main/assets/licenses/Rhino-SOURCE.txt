@@ -1,0 +1,6 @@
+Rhino 1.7.15 (unmodified upstream Java dependency)
+License: Mozilla Public License 2.0; see Rhino-LICENSE.txt and Rhino-NOTICE.txt.
+Upstream: https://github.com/mozilla/rhino
+Corresponding source: https://repo.maven.apache.org/maven2/org/mozilla/rhino/1.7.15/rhino-1.7.15-sources.jar
+Maven coordinate: org.mozilla:rhino:1.7.15
+This application runs Rhino in interpreted mode and supplies its own JSON tool bridge.

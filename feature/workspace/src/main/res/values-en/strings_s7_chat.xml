@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s7_workspace_scan">Scan document</string>
+    <plurals name="s7_meeting_review_count">
+        <item quantity="one">Meeting actions · %1$d suggestion</item>
+        <item quantity="other">Meeting actions · %1$d suggestions</item>
+    </plurals>
+</resources>

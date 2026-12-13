@@ -1,0 +1,109 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c071ca3..b56d994 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -57,6 +57,10 @@ option(BMOE_BACKEND_MODULES "Build the ggml backends as modules loaded from besi
+ if(IOS)
+     set(BMOE_BACKEND_MODULES OFF CACHE BOOL "" FORCE)
+ endif()
++# An Android host app that ships this engine beside a different ggml build in the same
++# nativeLibraryDir: the shared core libraries get a private file name, and the backend scan loads
++# only the CPU tiers this build packaged. Without it the two builds resolve each other's modules.
++option(BMOE_ANDROID_HOST_APP "Android app also ships another ggml in the same nativeLibraryDir" OFF)
+ 
+ # --- Warnings and sanitizers ---------------------------------------------------------
+ # The warning level is this project's, applied to its own targets only (bmoe_apply_warnings, at
+@@ -176,6 +180,13 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/llama.cpp/CMakeLists.txt")
+         enable_language(OBJCXX)
+     endif()
+     add_subdirectory(third_party/llama.cpp EXCLUDE_FROM_ALL)
++    if(BMOE_ANDROID_HOST_APP)
++        foreach(_bmoe_private ggml ggml-base llama llama-common mtmd)
++            if(TARGET ${_bmoe_private})
++                set_target_properties(${_bmoe_private} PROPERTIES OUTPUT_NAME "bmoe-${_bmoe_private}")
++            endif()
++        endforeach()
++    endif()
+     # Upstream's headers are upstream's code: included as system headers, so a warning inside one
+     # (common/'s jinja headers have unused static functions) is not reported against our sources.
+     foreach(_t llama llama-common ggml ggml-base mtmd)
+@@ -191,6 +202,10 @@ endif()
+ add_subdirectory(core)
+ add_subdirectory(frontend)
+ 
++if(BMOE_ANDROID_HOST_APP)
++    target_compile_definitions(bmoe_core PRIVATE BMOE_ANDROID_HOST_APP=1)
++endif()
++
+ if(BMOE_BUILD_SERVER AND BMOE_HAVE_LLAMA)
+     add_subdirectory(server)
+     if(BMOE_BUILD_DESKTOP AND NOT IOS AND NOT ANDROID)
+diff --git a/core/CMakeLists.txt b/core/CMakeLists.txt
+index 8395b8e..fa1b864 100644
+--- a/core/CMakeLists.txt
++++ b/core/CMakeLists.txt
+@@ -106,7 +106,8 @@ if(BMOE_HAVE_LLAMA)
+     if(ANDROID)
+         # libandroid carries AHardwareBuffer_*, Android's reclaim-exempt allocation behind
+         # `--dense-weights pinned` (pio::pinned_alloc; Darwin's needs no extra library).
+-        target_link_libraries(bmoe_core PUBLIC android)
++        # libdl is for the host-app build's CPU tier scoring (BMOE_ANDROID_HOST_APP).
++        target_link_libraries(bmoe_core PUBLIC android dl)
+     endif()
+     if(WIN32)
+         # QueryWorkingSetEx, behind the dense residency sensor (pio::vm_resident_sample). Newer SDKs
+diff --git a/core/src/plan/hardware_probe.cpp b/core/src/plan/hardware_probe.cpp
+index 8dcc3e7..5aeb39b 100644
+--- a/core/src/plan/hardware_probe.cpp
++++ b/core/src/plan/hardware_probe.cpp
+@@ -27,6 +27,7 @@
+ #endif
+ #if defined(__linux__)
+ #include <sched.h>
++#include <dlfcn.h>
+ #endif
+ 
+ namespace bmoe {
+@@ -307,6 +308,34 @@ void register_backends(const std::vector<std::string> & extra_dirs) {
+     // too, which is wherever the process happened to be started from. Only the directory the
+     // executable is in is a place a release put files; a module it did not ship is not loaded.
+     g_backends_linked = (uint32_t) ggml_backend_reg_count();
++#if defined(BMOE_ANDROID_HOST_APP)
++    // The host APK also ships another ggml build in this same nativeLibraryDir. Loading every
++    // module beside the executable would register that build's backends in this process, so this
++    // build loads only the CPU tier it packaged, chosen with the same score upstream uses.
++    (void) extra_dirs;
++    const std::string self = pio::self_path();
++    if (!self.empty()) {
++        const size_t slash = self.find_last_of("/\\");
++        const std::string dir = slash == std::string::npos ? std::string(".") : self.substr(0, slash);
++        std::string best_module;
++        int best_score = 0;
++        for (const std::string & f : files_in(dir)) {
++            if (f.rfind("libggml-cpu-android_", 0) != 0) continue;
++            const std::string module =
++                (std::filesystem::u8path(dir) / std::filesystem::u8path(f)).u8string();
++            void * handle = dlopen(module.c_str(), RTLD_LAZY | RTLD_LOCAL);
++            if (!handle) continue;
++            auto score_fn = reinterpret_cast<int (*)()>(dlsym(handle, "ggml_backend_score"));
++            const int score = score_fn ? score_fn() : 0;
++            dlclose(handle);
++            if (score > best_score) {
++                best_score = score;
++                best_module = module;
++            }
++        }
++        if (!best_module.empty()) ggml_backend_load(best_module.c_str());
++    }
++#else
+     const std::string self = pio::self_path();
+     if (!self.empty()) {
+         const size_t slash = self.find_last_of("/\\");
+@@ -319,6 +348,7 @@ void register_backends(const std::vector<std::string> & extra_dirs) {
+     } else {
+         ggml_backend_load_all();
+     }
++#endif
+     const uint32_t after = (uint32_t) ggml_backend_reg_count();
+     g_backends_loaded = after > g_backends_linked ? after - g_backends_linked : 0;
+     g_backends_looked = true;

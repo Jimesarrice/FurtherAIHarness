@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      M0 是可安装空壳，本身不发任何网络请求。
+      INTERNET 先声明：M1 起要连用户自己配置的云端供应商（计划书 §4.1）。
+      不声明 ACCESS_NETWORK_STATE 之外的任何敏感权限；录音/存储等到 M3 按需再加。
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 文件工具访问共享存储：Android 10 及以下走传统读写权限；11+ 由用户在系统页授予“所有文件访问”。 -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+    <uses-permission android:name="com.jimes.aiharness.toolchain.ACCESS" />
+
+    <queries>
+        <package android:name="com.termux" />
+        <package android:name="com.jimes.aiharness.toolchain" />
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="mailto" /></intent>
+        <intent><action android:name="android.intent.action.SEND" /><data android:mimeType="*/*" /></intent>
+        <intent><action android:name="android.content.action.DOCUMENTS_PROVIDER" /></intent>
+    </queries>
+
+    <application
+        android:name=".AiHarnessApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AiHarness">
+
+        <!--
+          targetSdk 36 下访问 vendor 公共原生库需显式声明（测试 APK targetSdk 26 不需要）。
+          Hexagon 后端 dlopen libcdsprpc.so 走 FastRPC；libOpenCL 供后续 GPU 后端预留。
+          required=false：无 NPU 的设备照常安装并走 CPU。
+        -->
+        <uses-native-library
+            android:name="libcdsprpc.so"
+            android:required="false" />
+        <uses-native-library
+            android:name="libOpenCL.so"
+            android:required="false" />
+
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/tool_file_paths" />
+        </provider>
+        <service android:name=".device.ChatExecutionService" android:exported="false" android:foregroundServiceType="dataSync" android:stopWithTask="false" />
+        <service android:name=".device.MobiInferService" android:exported="false" android:process=":mobiinfer" />
+        <service android:name=".device.video.VideoWorkService" android:exported="false" android:foregroundServiceType="dataSync|mediaProcessing" android:stopWithTask="false" />
+        <service android:name=".device.image.LocalImageService" android:exported="false" android:foregroundServiceType="dataSync|mediaProcessing" android:stopWithTask="false" />
+        <service android:name=".device.image.LocalImageDownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".device.SpeechDownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".device.MeetingRecordingService" android:exported="false" android:foregroundServiceType="microphone" android:stopWithTask="false" />
+        <service android:name=".device.interpret.InterpretService" android:exported="false" android:foregroundServiceType="microphone" android:stopWithTask="true" />
+        <service android:name=".device.TrashCleanupService" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name=".device.MeetingDeferredJobService" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".device.TermuxResultReceiver" android:exported="false" />
+        <receiver android:name=".device.ToolAlarmReceiver" android:exported="false" />
+        <receiver
+            android:name=".widget.TodoWidgetProvider"
+            android:exported="false"
+            android:label="@string/todo_widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/todo_widget_info" />
+        </receiver>
+
+        <receiver android:name=".automation.AutomationReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".device.TodoReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".device.ScreenCaptureService" android:exported="false" android:foregroundServiceType="mediaProjection" />
+
+        <!--
+          快捷设置磁贴：一键打开「记会议」入口。
+          android:exported="true" 是 TileService 的系统要求；不暴露任何数据。
+          minSdk 26 (Android 8) 已原生支持 TileService，无版本检查。
+        -->
+        <service
+            android:name=".shortcut.MeetingTileService"
+            android:exported="true"
+            android:icon="@drawable/shortcut_meeting"
+            android:label="@string/tile_record_meeting"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          appcompat 1.7 的 per-app 语言持久化：API 33 以下没有平台 LocaleManager，
+          靠这个（enabled=false 的）服务把用户选择写进 appcompat 自己的存储，
+          进程重启后仍然生效。API 33+ 走平台，本服务不参与。
+        -->
+        <!-- 模型下载前台服务：后台继续下载并显示进度；dataSync 类型（API 34+ 必需声明）。 -->
+        <service
+            android:name=".device.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+        <!--
+          Outlook OAuth 重定向回调：只声明重定向 scheme，不新增权限。
+          只接收授权码与 state 并交给内存中转，自己不联网、不记录日志；state 校验与令牌交换由前台状态机完成。
+        -->
+        <activity
+            android:name=".ui.mail.OutlookCallbackActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.jimes.aiharness.mail" android:host="callback" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

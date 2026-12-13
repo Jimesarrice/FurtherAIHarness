@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s7_trash_title">回收站</string>
+    <string name="s7_trash_browse">查看回收站</string>
+    <string name="s7_trash_description">文件（含已删除的会议和会话）、工程、视频、待办各自管理。ZIP 会话归档不在这里。</string>
+    <string name="s7_trash_search">按名称搜索回收站</string>
+    <string name="s7_trash_refresh">刷新</string>
+    <string name="s7_trash_files">文件</string>
+    <string name="s7_trash_projects">工程</string>
+    <string name="s7_trash_videos">视频</string>
+    <string name="s7_trash_todos">待办</string>
+    <string name="s7_trash_loading">正在读取…</string>
+    <string name="s7_trash_read_failed">此分区读取失败</string>
+    <string name="s7_trash_empty">此分区为空</string>
+    <string name="s7_trash_no_matches">没有匹配条目</string>
+    <string name="s7_trash_clear_count">核对并清空此分区（%1$d 项）</string>
+    <string name="s7_trash_restore">恢复</string>
+    <string name="s7_trash_delete">永久删除</string>
+    <string name="s7_trash_clear_final">永久清空此分区</string>
+    <string name="s7_trash_confirm">永久清理 · 确认 %1$d/2</string>
+    <string name="s7_trash_warning">将永久删除「%1$s」分区中下列 %2$d 项。此操作不可恢复，不会删除原位置上现有的数据。</string>
+    <string name="s7_trash_continue">继续核对</string>
+    <string name="s7_trash_cancel">取消</string>
+    <string name="s7_trash_changed">条目或清单已变化。请刷新后重新预览并确认。</string>
+    <string name="s7_trash_action_failed">操作未完成</string>
+    <string name="s7_trash_restored">已恢复。</string>
+    <string name="s7_trash_todo_stale">待办未恢复：它已变化或已不在回收站。请核对最新状态。</string>
+    <string name="s7_trash_deleted">已永久删除 %1$d 项。</string>
+    <string name="s7_trash_purge_failures">已永久删除 %1$d 项，%2$d 项未完成。请查看刷新后的回收站。</string>
+</resources>

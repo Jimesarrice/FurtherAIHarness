@@ -1,0 +1,15 @@
+<resources>
+    <string name="chat_task_list_title">Task list</string>
+    <string name="chat_task_list_summary">%1$d of %2$d complete · %3$s</string>
+    <string name="chat_task_list_pending">Pending</string>
+    <string name="chat_task_list_in_progress">In progress</string>
+    <string name="chat_task_list_completed">Completed</string>
+    <string name="chat_task_list_blocked">Blocked</string>
+    <string name="chat_task_list_unfinished">Unfinished</string>
+    <string name="chat_task_list_interrupted">Interrupted</string>
+    <string name="chat_task_list_current">Current: %1$s</string>
+    <string name="chat_task_list_last_active">Last active: %1$s</string>
+    <string name="chat_task_list_collapse">Collapse</string>
+    <string name="chat_task_list_expand">Expand</string>
+    <string name="chat_task_list_item">%1$s: %2$s</string>
+</resources>

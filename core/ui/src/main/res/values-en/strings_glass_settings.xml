@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_ai_services">Models &amp; assistants</string>
+    <string name="settings_group_chat_media">Chat &amp; media</string>
+    <string name="settings_group_productivity">Office &amp; automation</string>
+    <string name="settings_group_files_storage">Files &amp; storage</string>
+    <string name="settings_group_display_language">Display &amp; language</string>
+    <string name="settings_group_developer">Development &amp; diagnostics</string>
+    <string name="settings_liquid_glass">Liquid glass</string>
+    <string name="settings_liquid_glass_summary">Adds translucent backgrounds and refractive edges to selected input and navigation bars.</string>
+    <string name="settings_provider_parameters">Provider generation parameters</string>
+    <string name="settings_provider_parameters_location">Choose a provider, select Edit, then expand Generation options</string>
+    <string name="settings_modes_and_tools">Modes &amp; tools</string>
+    <string name="settings_mode_tools_location">Search within the tool list for this mode</string>
+    <string name="settings_geek_controls_location">Under the Geek mode section</string>
+    <string name="settings_mcp_edit_location">Open MCP servers, then edit a server</string>
+    <string name="settings_mcp_tools_location">Open MCP servers, then choose Manage tools</string>
+    <string name="settings_about_group">App information</string>
+</resources>

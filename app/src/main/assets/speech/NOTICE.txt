@@ -1,0 +1,32 @@
+Speech runtime attribution
+
+sherpa-onnx 1.12.40
+Copyright (c) k2-fsa contributors.
+Source: https://github.com/k2-fsa/sherpa-onnx/tree/v1.12.40
+License: Apache-2.0; see LICENSE-sherpa-onnx.txt.
+This application uses the Android arm64 native runtime and Kotlin API from the
+upstream AAR. Qwen3-ASR weights are downloaded separately.
+CAM++ speaker embedding and Pyannote segmentation ONNX weights are bundled.
+See LICENSE-3D-Speaker.txt, LICENSE-pyannote.txt and PROVENANCE-pyannote.txt.
+
+ONNX Runtime
+Copyright (c) Microsoft Corporation.
+Source: https://github.com/microsoft/onnxruntime
+License: MIT; see LICENSE-onnxruntime.txt.
+
+Separately downloaded models
+Qwen3-ASR-1.7B: https://huggingface.co/Qwen/Qwen3-ASR-1.7B (Apache-2.0)
+ONNX export: https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx
+Pyannote ONNX conversion: https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0
+Original segmentation model: https://huggingface.co/pyannote/segmentation-3.0
+Bundled CAM++ speaker embeddings (ONNX conversion): https://huggingface.co/csukuangfj/speaker-embedding-models
+Original CAM++ model: https://modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced
+Model terms are provided by the respective model repositories.
+
+Bundled file: speech/campplus.onnx (28,281,164 bytes)
+SHA-256: aa3cfc16963a10586a9393f5035d6d6b57e98d358b347f80c2a30bf4f00ceba2
+Copyright: Alibaba DAMO Academy / 3D-Speaker contributors.
+License: Apache-2.0; see LICENSE-3D-Speaker.txt.
+The bundled file is an ONNX conversion, not the original PyTorch checkpoint.
+Source code: https://github.com/modelscope/3D-Speaker
+Conversion scripts: https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/3d-speaker

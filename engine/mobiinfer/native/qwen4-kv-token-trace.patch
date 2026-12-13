@@ -1,0 +1,113 @@
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -25,6 +25,7 @@
+ #include <chrono>
+ #include <cstddef>
+ #include <cinttypes>
++#include <cstdio>
+ #include <exception>
+ #include <memory>
+ #include <filesystem>
+@@ -69,6 +70,58 @@
+     return on;
+ }
+ 
++// Report text prompt token identity without dumping the prompt.
++static bool q4_kv_token_trace_enabled() {
++    static const bool enabled = [] {
++        const char * value = std::getenv("MOBIINFER_QWEN4_KV_TOKEN_TRACE");
++        return value && value[0] == '1' && value[1] == '\0';
++    }();
++    return enabled;
++}
++
++// FNV-1a over the token IDs encoded as four little-endian bytes each.
++static uint64_t q4_kv_prompt_hash(const llama_tokens & tokens) {
++    uint64_t hash = 14695981039346656037ULL;
++    for (const llama_token token : tokens) {
++        const uint32_t id = static_cast<uint32_t>(token);
++        for (unsigned shift = 0; shift < 32; shift += 8) {
++            hash ^= (id >> shift) & 0xffU;
++            hash *= 1099511628211ULL;
++        }
++    }
++    return hash;
++}
++
++// Replay is restricted to the local, single-request experiment driver.
++static const llama_tokens & q4_kv_replay_ids() {
++    static const llama_tokens tokens = [] {
++        llama_tokens ids;
++        const char * path = std::getenv("MOBIINFER_QWEN4_KV_REPLAY_IDS");
++        if (!path || !*path) return ids;
++        std::ifstream source(path);
++        for (llama_token token; source >> token;) {
++            if (token < 0 || ids.size() >= 128) {
++                throw std::runtime_error("invalid Qwen4 KV replay token sequence");
++            }
++            ids.push_back(token);
++        }
++        if (ids.empty() || !source.eof()) throw std::runtime_error("could not read Qwen4 KV replay tokens");
++        return ids;
++    }();
++    return tokens;
++}
++
++static void q4_kv_save_logits(llama_context * ctx, int idx, int n_vocab) {
++    const char * path = std::getenv("MOBIINFER_QWEN4_KV_LOGITS");
++    if (!path || !*path) return;
++    const float * logits = llama_get_logits_ith(ctx, idx);
++    if (!logits) throw std::runtime_error("Qwen4 KV replay logits are unavailable");
++    std::ofstream file(path, std::ios::binary | std::ios::app);
++    file.write(reinterpret_cast<const char *>(logits), n_vocab * sizeof(*logits));
++    file.close();
++    if (!file) throw std::runtime_error("could not save Qwen4 KV replay logits");
++}
++
+ // state diagram: https://github.com/ggml-org/llama.cpp/pull/9283
+ enum slot_state {
+     SLOT_STATE_IDLE,
+@@ -1773,6 +1826,10 @@
+     }
+ 
+     bool process_token(completion_token_output & result, server_slot & slot) {
++        if (q4_kv_token_trace_enabled()) {
++            std::fprintf(stderr, "Q4KV_TOKEN task=%d step=%d id=%d\n",
++                    slot.task->id, slot.n_decoded, result.tok);
++        }
+         // remember which tokens were sampled - used for repetition penalties during sampling
+         const std::string token_str = result.text_to_send;
+         slot.sampled = result.tok;
+@@ -3068,6 +3125,11 @@
+                         slot.t_start_generation = 0;
+ 
+                         slot.state = SLOT_STATE_PROCESSING_PROMPT;
++
++                        if (q4_kv_token_trace_enabled()) {
++                            std::fprintf(stderr, "Q4KV_PROMPT task=%d tokens=%zu fnv=%016" PRIx64 "\n",
++                                    slot.task->id, input_tokens.size(), q4_kv_prompt_hash(input_tokens.get_tokens()));
++                        }
+ 
+                         SLT_TRC(slot, "new prompt, n_ctx_slot = %d, n_keep = %d, task.n_tokens = %d\n",
+                                 slot.n_ctx, slot.task->params.n_keep, slot.task->n_tokens());
+@@ -3884,6 +3946,19 @@
+                 const int tok_idx = slot.i_batch - i;
+ 
+                 llama_token id = common_sampler_sample(slot.smpl.get(), slot.ctx_tgt, tok_idx);
++                const auto & replay = q4_kv_replay_ids();
++                if (!replay.empty()) {
++                    if (slot.can_speculate() || slot.n_decoded < 0 || (size_t) slot.n_decoded >= replay.size()) {
++                        throw std::runtime_error("Qwen4 KV replay requires a complete non-speculative trajectory");
++                    }
++                    const int n_vocab = llama_vocab_n_tokens(vocab);
++                    const llama_token forced = replay[(size_t) slot.n_decoded];
++                    if (forced >= n_vocab) throw std::runtime_error("Qwen4 KV replay token is out of range");
++                    q4_kv_save_logits(slot.ctx_tgt, tok_idx, n_vocab);
++                    std::fprintf(stderr, "Q4KV_REPLAY step=%d sample=%d forced=%d vocab=%d\n",
++                            slot.n_decoded + 1, id, forced, n_vocab);
++                    id = forced;
++                }
+ 
+                 slot.i_batch = -1;
+ 

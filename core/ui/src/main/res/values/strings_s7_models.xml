@@ -1,0 +1,34 @@
+<resources>
+    <string name="s7_model_downloads">模型下载</string>
+    <string name="s7_download_model">下载模型</string>
+    <string name="s7_local_chat_settings">本地聊天模型</string>
+    <string name="s7_group_chat">本地聊天</string>
+    <string name="s7_group_speech">语音识别</string>
+    <string name="s7_group_tts">语音合成</string>
+    <string name="s7_group_image">本地图片生成</string>
+    <string name="s7_model_asr">Qwen3-ASR-1.7B · INT8</string>
+    <string name="s7_model_speakers">Pyannote + CAM++</string>
+    <string name="s7_model_streaming">Zipformer + Silero VAD</string>
+    <string name="s7_model_sensevoice">SenseVoiceSmall + Silero VAD</string>
+    <string name="s7_model_vad">Silero VAD</string>
+    <string name="s7_model_tts">Qwen3-TTS · 默认版</string>
+    <string name="s7_model_custom_tts">Qwen3-TTS · 音色版</string>
+    <string name="s7_model_ocr">PP-OCRv5 Mobile</string>
+    <string name="s7_model_semantic">BGE-small-zh-v1.5</string>
+    <string name="s7_model_image_base">Qwen-Image 2.1 · 基础包</string>
+    <string name="s7_model_image_edit">Qwen-Image 2.1 · 编辑包</string>
+    <string name="s7_model_image_turbo">Qwen-Image 2.1 · 加速包</string>
+    <string name="s7_bundled">安装包内置；可删除运行副本。</string>
+    <string name="s7_shared_vad">听写与同传共享；删除后相关功能需重新下载。</string>
+    <string name="s7_image_needs_base">使用此包需要基础包。</string>
+    <string name="s7_ready">已就绪</string>
+    <string name="s7_not_ready">未下载</string>
+    <string name="s7_downloading">下载中</string>
+    <string name="s7_unknown">—</string>
+    <string name="s7_delete_message">删除 %1$s 的模型文件和下载断点？</string>
+    <string name="s7_minutes">%1$d 分钟</string>
+    <string name="s7_seconds">%1$d 秒</string>
+    <string name="s7_transfer_speed">%1$.2f MB/s</string>
+    <string name="s7_transfer_stats">%1$s · %2$s · 剩余 %3$s</string>
+    <string name="s7_model_busy">模型正在使用或更新</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vision_projector_title">视觉投影（mmproj）</string>
+    <string name="vision_projector_import">导入 mmproj GGUF</string>
+    <string name="vision_projector_hint">支持清单内 Unsloth Qwen3.5 2B、4B、9B 的 F16 投影。主模型和投影校验通过后自动配对。点对应投影可下载或移除。</string>
+    <string name="vision_model_paired">%1$s · 视觉投影已配对</string>
+    <string name="vision_projector_invalid">所选文件与清单内 Unsloth Qwen3.5 F16 投影不符。</string>
+    <string name="vision_projector_use_import">请通过“导入 mmproj GGUF”添加视觉投影。</string>
+    <string name="vision_projector_delete_failed">无法移除视觉投影或其下载缓存。</string>
+</resources>

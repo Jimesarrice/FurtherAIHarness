@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_deferred_prepare">Stop and prepare deferred transcription</string>
+    <string name="meeting_deferred_stopping">Stopping recording and waiting for the segment already being transcribed…</string>
+    <string name="meeting_deferred_title">Defer local transcription?</string>
+    <plurals name="meeting_deferred_tail_scope">
+        <item quantity="one">Only the %1$d remaining segment from the recording you just stopped. Older cache and other meetings are excluded.</item>
+        <item quantity="other">Only the %1$d remaining segments from the recording you just stopped. Older cache and other meetings are excluded.</item>
+    </plurals>
+    <string name="meeting_deferred_condition">Android can run this while charging or when it considers the device idle. Idle is not the same as the screen being off. Start and finish times are not guaranteed. Existing temporary audio may stay cached longer.</string>
+    <string name="meeting_deferred_limits">Runs only on this device. No microphone, network, model downloads, or automatic retries. Authorization expires 24 hours after stopping; you can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_confirm">Confirm deferred transcription</string>
+    <string name="meeting_deferred_dismiss">Don’t register</string>
+    <string name="meeting_deferred_close">Close</string>
+    <string name="meeting_deferred_arming">Checking registration…</string>
+    <plurals name="meeting_deferred_registered_scope">
+        <item quantity="one">Registration accepted for %1$d segment. Transcription is not confirmed.</item>
+        <item quantity="other">Registration accepted for %1$d segments. Transcription is not confirmed.</item>
+    </plurals>
+    <string name="meeting_deferred_cancel_task">Cancel this deferred task</string>
+    <string name="meeting_deferred_no_stop">Deferred stop did not run. If recording is still active, use the regular Stop button.</string>
+    <string name="meeting_deferred_no_offer">Recording stopped. No deferred task was registered. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_stop_unconfirmed">Could not confirm that recording stopped. Check the recording status and use regular Stop or manual Retry as needed.</string>
+    <string name="meeting_deferred_expired">This recording’s deferred offer is no longer valid. Nothing was registered. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_active">A deferred task is already active. No new task was registered. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_state_unconfirmed">Could not verify or revoke the previous task record. No new task was registered. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_stale_cancel_unconfirmed">Could not confirm cancellation of all related system jobs. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_unknown">Could not verify who owns the system registration. No unknown jobs were cancelled and no new task was registered. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_not_armed">No deferred task was registered. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_arm_unconfirmed">Could not confirm registration or cleanup. Do not assume the task was registered or transcription finished.</string>
+    <string name="meeting_deferred_revoke_unconfirmed">Deferred transcription was not enabled, but revocation of the task record could not be confirmed.</string>
+    <string name="meeting_deferred_registered">Registration accepted. Transcription is not confirmed.</string>
+    <string name="meeting_deferred_cancelled">This deferred task was cancelled. You can retry any remaining cache manually.</string>
+    <string name="meeting_deferred_cancel_unconfirmed">Could not confirm cancellation of this deferred task. You can try cancelling again if it is still shown.</string>
+</resources>

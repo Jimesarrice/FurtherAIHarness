@@ -1,0 +1,23 @@
+<resources>
+    <string name="chat_dictation_cloud_route">Cloud per-utterance</string>
+    <string name="chat_dictation_cloud_hint">The app detects utterances on this device and sends their audio to your speech provider. Only completed text can be added to your draft.</string>
+    <string name="chat_dictation_cloud_start">Review recipient</string>
+    <string name="chat_dictation_cloud_checking">Checking the audio recipient… No audio is being recorded.</string>
+    <string name="chat_dictation_cloud_active">Cloud recording in progress. Pause between utterances. Stop discards unfinished speech.</string>
+    <string name="chat_dictation_cloud_consent_title">Send this recording’s speech audio?</string>
+    <string name="chat_dictation_cloud_model">Provider: %1$s\nModel: %2$s\nHTTPS origin: %3$s</string>
+    <string name="chat_dictation_cloud_operation">Provider: %1$s\nOperation: %2$s\nHTTPS origin: %3$s</string>
+    <string name="chat_dictation_cloud_consent_boundary">This recording sends speech audio to this recipient and may incur provider charges. Recognition is for a manual draft only; it won’t send a chat message.</string>
+    <string name="chat_dictation_cloud_confirm">Agree and start recording</string>
+    <string name="chat_dictation_cloud_unavailable">No validated speech recipient. Check the speech provider, model and credentials in Settings.</string>
+    <string name="chat_dictation_cloud_changed">Could not confirm the same recipient. Recording stopped and pending audio was discarded.</string>
+    <string name="chat_dictation_cloud_stopped">Recording stopped. Unfinished or pending audio was discarded.</string>
+    <string name="chat_dictation_cloud_backpressure">The next utterance arrived before the previous request finished. Recording stopped and pending audio was discarded.</string>
+    <string name="chat_dictation_cloud_utterance_limit">An utterance exceeded 10 seconds. Recording stopped without sending that utterance.</string>
+    <string name="chat_dictation_cloud_session_limit">The recording or transcript reached its limit. Pending audio was discarded.</string>
+    <string name="chat_dictation_cloud_assets">A verified local Silero speech detection model is required. Recording did not start.</string>
+    <string name="chat_dictation_cloud_busy">Local speech detection is busy. Recording did not start.</string>
+    <string name="chat_dictation_cloud_capture_failed">Local audio capture or speech detection failed. Pending audio was discarded.</string>
+    <string name="chat_dictation_cloud_request_failed">The provider did not return a usable result. This request was not retried. Pending audio was discarded.</string>
+    <string name="chat_dictation_cloud_failed">Cloud dictation ended without a confirmed result for the pending utterance.</string>
+</resources>

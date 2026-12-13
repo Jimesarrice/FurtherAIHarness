@@ -1,0 +1,66 @@
+# 构建产物
+build/
+.gradle/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# 第三方源码快照：由 scripts/fetch-llama-sources.sh 拉取，不随仓库分发。
+# 每份快照内的 AIH_SOURCE.txt 记录了 repo/branch/tarball SHA256，可复现。
+third_party/
+
+# JVM 验证工具链（kotlinc + Maven jars，由 scripts/fetch-jvm-toolchain.sh 下载）
+# 落在仓库外的 ../tools/，此处仅防误提交。
+tools/
+
+# Robolectric 离线 SDK jar（144MB）：由 scripts/fetch-robolectric-sdk.mjs 下载并校验 SHA-1。
+# Robolectric 4.16 内置 POM 校验和与三源实际发布值不符，在线拉取必失败，故离线供给。
+.robolectric-deps/
+
+# 参考资料快照（官方 demo / fork 源码 tarball），体积大且非本项目产物
+references/_moe/*.tar.gz
+references/_moe/MiniCPM-V-Apps-main/
+references/_moe/omni-src/
+references/_src/
+references/BigMoeOnEdge/
+
+# Gradle/Kotlin/CMake 本机缓存与模型运行产物
+.cxx/
+.kotlin/
+npu-out/
+npu-out-gpu/
+npu-out-gpuonly/
+*.gguf
+*.gguf.part
+*.apk
+*.aab
+
+# IDE / 系统
+.idea/
+*.iml
+local.properties
+.env
+.env.*
+!.env.example
+.claude/
+.DS_Store
+Thumbs.db
+
+# Release signing：口令与私钥绝不入库
+keystore.properties
+keystore/
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Prepared toolchain inputs are restored from the checksum-pinned Release APK.
+toolchain/src/main/assets/runtime/
+toolchain/src/main/assets/tools/
+toolchain/src/main/jniLibs/
+
+# Raw device captures stay local; curated summaries live in docs/releases/.
+docs/evidence/
+
+# 软件著作权申请材料：独立存放，不入库
+copyright-application-materials/

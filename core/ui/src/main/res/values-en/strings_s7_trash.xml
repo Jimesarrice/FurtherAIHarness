@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s7_trash_title">Recycle Bin</string>
+    <string name="s7_trash_browse">View Recycle Bin</string>
+    <string name="s7_trash_description">Manage files (including deleted meetings and chats), projects, videos, and to-dos separately. ZIP session archives are not included.</string>
+    <string name="s7_trash_search">Search the Recycle Bin by name</string>
+    <string name="s7_trash_refresh">Refresh</string>
+    <string name="s7_trash_files">Files</string>
+    <string name="s7_trash_projects">Projects</string>
+    <string name="s7_trash_videos">Videos</string>
+    <string name="s7_trash_todos">To-dos</string>
+    <string name="s7_trash_loading">Loading…</string>
+    <string name="s7_trash_read_failed">Could not load this section</string>
+    <string name="s7_trash_empty">This section is empty</string>
+    <string name="s7_trash_no_matches">No matching items</string>
+    <string name="s7_trash_clear_count">Review and clear this section (%1$d)</string>
+    <string name="s7_trash_restore">Restore</string>
+    <string name="s7_trash_delete">Delete permanently</string>
+    <string name="s7_trash_clear_final">Permanently clear this section</string>
+    <string name="s7_trash_confirm">Permanent deletion · Confirmation %1$d/2</string>
+    <string name="s7_trash_warning">Permanently delete the following %2$d items from %1$s. This cannot be undone. Data currently at the original location will not be deleted.</string>
+    <string name="s7_trash_continue">Continue review</string>
+    <string name="s7_trash_cancel">Cancel</string>
+    <string name="s7_trash_changed">The items or selection changed. Refresh, then review and confirm again.</string>
+    <string name="s7_trash_action_failed">Operation did not complete</string>
+    <string name="s7_trash_restored">Restored.</string>
+    <string name="s7_trash_todo_stale">The to-do was not restored. It changed or is no longer in the Recycle Bin. Check its latest status.</string>
+    <string name="s7_trash_deleted">Permanently deleted %1$d items.</string>
+    <string name="s7_trash_purge_failures">Permanently deleted %1$d items. Deletion did not complete for %2$d items. Check the refreshed Recycle Bin.</string>
+</resources>

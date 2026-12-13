@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "chatModels": [
+    {
+      "id": "qwen3.5-2b-q4km",
+      "displayName": "Qwen3.5 2B · Q4_K_M",
+      "fileName": "Qwen3.5-2B-Q4_K_M.gguf",
+      "sizeBytes": 1280835840,
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "minRamGb": 6,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-2B-GGUF/resolve/master/Qwen3.5-2B-Q4_K_M.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-4b-q4km",
+      "displayName": "Qwen3.5 4B · Q4_K_M",
+      "fileName": "Qwen3.5-4B-Q4_K_M.gguf",
+      "sizeBytes": 2740937888,
+      "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "minRamGb": 8,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-4B-GGUF/resolve/master/Qwen3.5-4B-Q4_K_M.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-4b-q8",
+      "displayName": "Qwen3.5 4B · Q8_0",
+      "fileName": "Qwen3.5-4B-Q8_0.gguf",
+      "sizeBytes": 4482403488,
+      "sha256": "10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1",
+      "minRamGb": 12,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-4B-GGUF/resolve/master/Qwen3.5-4B-Q8_0.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q8_0.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-9b-iq2",
+      "displayName": "Qwen3.5 9B · IQ2_M（最低内存）",
+      "fileName": "Qwen3.5-9B-UD-IQ2_M.gguf",
+      "sizeBytes": 3649365216,
+      "sha256": "a31b6b4c603ddd66b5496ee065c9dd13b2b6de77dce9e5d59609aef8d39868e7",
+      "minRamGb": 12,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-UD-IQ2_M.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-UD-IQ2_M.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-9b-iq3",
+      "displayName": "Qwen3.5 9B · IQ3_XXS",
+      "fileName": "Qwen3.5-9B-UD-IQ3_XXS.gguf",
+      "sizeBytes": 4016235744,
+      "sha256": "40d0f32cd3030b04f0784139a589fb63e876cfbf8667d56311b79783c74fd149",
+      "minRamGb": 12,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-UD-IQ3_XXS.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-UD-IQ3_XXS.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-9b-iq4",
+      "displayName": "Qwen3.5 9B · IQ4_XS",
+      "fileName": "Qwen3.5-9B-IQ4_XS.gguf",
+      "sizeBytes": 5168653536,
+      "sha256": "7e918aeca06c52bcb528ea6b04b4ec957e75ee8c0a73138854c0dfcf371ea429",
+      "minRamGb": 16,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-IQ4_XS.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-IQ4_XS.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-9b-q3",
+      "displayName": "Qwen3.5 9B · Q3_K_M",
+      "fileName": "Qwen3.5-9B-Q3_K_M.gguf",
+      "sizeBytes": 4673643744,
+      "sha256": "8fed90306e4f019e2bf35f3766470b7bc59ea1a9dae00f5ceb20b43cb5514393",
+      "minRamGb": 12,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-Q3_K_M.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q3_K_M.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-9b-q4",
+      "displayName": "Qwen3.5 9B · Q4_K_M（推荐 16GB+）",
+      "fileName": "Qwen3.5-9B-Q4_K_M.gguf",
+      "sizeBytes": 5680522464,
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "minRamGb": 16,
+      "lab": false,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-Q4_K_M.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-35b-a3b-iq4",
+      "displayName": "Qwen3.5 35B-A3B · IQ4_NL（实验室）",
+      "fileName": "Qwen3.5-35B-A3B-UD-IQ4_NL.gguf",
+      "sizeBytes": 17821719168,
+      "sha256": "6aec31ed654fbf12f9950c98bab0a09faea433ffdc4b3acfeb55a1f050e3e444",
+      "minRamGb": 16,
+      "lab": true,
+      "sources": [
+        {
+          "mirror": "MODELSCOPE",
+          "url": "https://www.modelscope.cn/models/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/master/Qwen3.5-35B-A3B-UD-IQ4_NL.gguf"
+        },
+        {
+          "mirror": "HUGGINGFACE",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-UD-IQ4_NL.gguf"
+        }
+      ]
+    }
+  ],
+  "speech": {
+    "tts": [
+      {
+        "path": "qwen3-tts-0.6b/qwen3-tts-0.6b-f16.gguf",
+        "bytes": 1835428960,
+        "sha256": "0b89770118463af8f2467d824a8de57d96df6a09f927a9769a3f7b7fffa7087d",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/qwqpotato/qwen3-tts-gguf/resolve/32c5973ff700d5e38650a9b4e96be59e15be5a23/qwen3-tts-0.6b-f16.gguf"
+          }
+        ]
+      },
+      {
+        "path": "qwen3-tts-0.6b/qwen3-tts-tokenizer-f16.gguf",
+        "bytes": 341157120,
+        "sha256": "d1ad9660bd99343f4851d5a4b17e31f65648feb3559f6ea062ae6575e5cd9d90",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/qwqpotato/qwen3-tts-gguf/resolve/6df1eb8c78e962ec3b2d0a3fdd4a35a1aebc418e/qwen3-tts-tokenizer-f16.gguf"
+          }
+        ]
+      }
+    ],
+    "customVoiceTts": [
+      {
+        "path": "qwen3-tts-customvoice-0.6b/qwen3-tts-0.6b-q8_0.gguf",
+        "bytes": 1325190880,
+        "sha256": "6dc55956938958572a6a3c23c549c69da19a100650dbda7865f5457850080fca",
+        "sources": [
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/khimaros/Qwen3-TTS-12Hz-0.6B-CustomVoice-GGUF/resolve/317e89450001324287f4b46e52b4807145b8c46a/Qwen3-TTS-12Hz-0.6B-CustomVoice-Q8_0.gguf"
+          }
+        ]
+      },
+      {
+        "path": "qwen3-tts-customvoice-0.6b/qwen3-tts-tokenizer-f16.gguf",
+        "bytes": 341157120,
+        "sha256": "d1ad9660bd99343f4851d5a4b17e31f65648feb3559f6ea062ae6575e5cd9d90",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/qwqpotato/qwen3-tts-gguf/resolve/6df1eb8c78e962ec3b2d0a3fdd4a35a1aebc418e/qwen3-tts-tokenizer-f16.gguf"
+          }
+        ]
+      }
+    ],
+    "asr": [
+      {
+        "path": "qwen3-asr-1.7b/conv_frontend.onnx",
+        "bytes": 48080441,
+        "sha256": "fa894a4ba53da6a4238f2a6ca0b09362e505d39cecbd646051b033e2e8d7e2fb",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx/resolve/9c182309/model_1.7B/conv_frontend.onnx"
+          },
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/main/conv_frontend.onnx"
+          }
+        ]
+      },
+      {
+        "path": "qwen3-asr-1.7b/encoder.int8.onnx",
+        "bytes": 314222162,
+        "sha256": "436fbd910a0c8914851e5ac1354e807be9f283d08a5da728adaa609731c41469",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx/resolve/9c182309/model_1.7B/encoder.int8.onnx"
+          },
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/main/encoder.int8.onnx"
+          }
+        ]
+      },
+      {
+        "path": "qwen3-asr-1.7b/decoder.int8.onnx",
+        "bytes": 2037458645,
+        "sha256": "c43c853fa6e97d08365cb8a5502b360b595cd43c00dc60e4d8ca7cc18cad460b",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx/resolve/9c182309/model_1.7B/decoder.int8.onnx"
+          },
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/main/decoder.int8.onnx"
+          }
+        ]
+      },
+      {
+        "path": "qwen3-asr-1.7b/tokenizer/merges.txt",
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx/resolve/9c182309/tokenizer/merges.txt"
+          },
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/main/tokenizer/merges.txt"
+          }
+        ]
+      },
+      {
+        "path": "qwen3-asr-1.7b/tokenizer/vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx/resolve/9c182309/tokenizer/vocab.json"
+          },
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/main/tokenizer/vocab.json"
+          }
+        ]
+      },
+      {
+        "path": "qwen3-asr-1.7b/tokenizer/tokenizer_config.json",
+        "bytes": 12487,
+        "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/zengshuishui/Qwen3-ASR-onnx/resolve/9c182309/tokenizer/tokenizer_config.json"
+          },
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/ilmina/qwen3-asr-1.7b-sherpa-onnx/resolve/main/tokenizer/tokenizer_config.json"
+          }
+        ]
+      }
+    ],
+    "speakers": [
+      {
+        "path": "speakers/segmentation.onnx",
+        "bytes": 1540506,
+        "sha256": "d582f4b4c6b48205de7e0643c57df0df5615a3c176189be3fc461e9d18827b5d",
+        "sources": [
+          {
+            "mirror": "MODELSCOPE",
+            "url": "https://modelscope.cn/models/pengzhendong/sherpa-onnx-pyannote-segmentation-3-0/resolve/master/model.int8.onnx"
+          },
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0/resolve/main/model.int8.onnx"
+          }
+        ]
+      },
+      {
+        "path": "speakers/embedding.onnx",
+        "bytes": 28281164,
+        "sha256": "aa3cfc16963a10586a9393f5035d6d6b57e98d358b347f80c2a30bf4f00ceba2",
+        "sources": [
+          {
+            "mirror": "HUGGINGFACE",
+            "url": "https://huggingface.co/csukuangfj/speaker-embedding-models/resolve/main/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx"
+          }
+        ]
+      }
+    ]
+  },
+  "development": {
+    "toolchain": {
+      "sha256": "245fa9ebc07bed6daf070209a5b7b24121ee6301c3f9f46adcdb26dcca35c075",
+      "legacySha256": "8bcff13353b7ebc6401d8757b5493b6aa6b6893713fc3937ddfd1309022ddac0",
+      "maxBytes": 268435456,
+      "sources": [
+        {
+          "mirror": "SELF_HOSTED",
+          "url": "http://download.jimesarrice.cn/56599733"
+        }
+      ]
+    },
+    "termux": {
+      "sha256": "72fdb596045116bf5ba1b5bdf5b26fddb9acc0bd074ad9f2da9eb0ae85e83a4e",
+      "maxBytes": 67108864,
+      "sources": [
+        {
+          "mirror": "OFFICIAL",
+          "url": "https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3%2Bgithub-debug_arm64-v8a.apk"
+        },
+        {
+          "mirror": "SELF_HOSTED",
+          "url": "http://download.jimesarrice.cn/56576279"
+        }
+      ]
+    },
+    "links": {
+      "sources": "http://download.jimesarrice.cn/56323008",
+      "checksums": "http://download.jimesarrice.cn/56576200",
+      "native": "http://download.jimesarrice.cn/56599734",
+      "termuxChecksums": "http://download.jimesarrice.cn/56488641",
+      "termuxPage": "https://github.com/termux/termux-app/releases/tag/v0.118.3"
+    }
+  }
+}

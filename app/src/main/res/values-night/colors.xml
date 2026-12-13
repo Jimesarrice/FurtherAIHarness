@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 与 DarkColors.background = 0xFF121417 一致（刻意非纯黑，见 Color.kt 注释）。 -->
+<resources>
+    <color name="window_background">#FF121417</color>
+</resources>

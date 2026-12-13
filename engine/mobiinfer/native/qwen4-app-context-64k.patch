@@ -1,0 +1,49 @@
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h b/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h
+@@ -5,5 +5,11 @@
+ #include <cstdlib>
+ #include <cstring>
++
++static inline bool mobiinfer_qwen4_key_only() {
++    const char * mode = std::getenv("MOBIINFER_QWEN4_KV");
++    return mode && std::strcmp(mode, "k-only") == 0;
++}
++
+
+ #ifndef LOG_TAG
+ #define LOG_TAG "minicpm-v"
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+@@ -565,6 +565,14 @@ static void llama_jni_log_callback(enum ggml_log_level level, const char * text, void * user) {
+         common_log_default_callback(level, text, nullptr);
+     } else if (mobiinfer_benchmark_enabled()) {
+         minicpm_android_log_callback(level, text, nullptr);
++    } else if (text && mobiinfer_qwen4_key_only()) {
++        // Only cache allocation metadata reaches logcat in the app.
++        constexpr char index[] = "operator(): creating indexer KV cache, size = ";
++        constexpr char kv[] = "llama_kv_cache: size = ";
++        if (std::strncmp(text, index, sizeof(index) - 1) == 0 ||
++            std::strncmp(text, kv, sizeof(kv) - 1) == 0) {
++            minicpm_android_log_callback(level, text, nullptr);
++        }
+     }
+ }
+ 
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+@@ -1536,7 +1536,11 @@
+
+     server_task task(SERVER_TASK_TYPE_COMPLETION);
+     task.params.n_predict = n_predict;
+-    impl->prepare_text_task(task, formatted.prompt, has_tools ? std::min(meta.slot_n_ctx, 32768) : meta.slot_n_ctx);
++    const bool extended_tools = has_tools && meta.slot_n_ctx > 32768 && mobiinfer_qwen4_key_only();
++    const int tool_limit = extended_tools ? 65536 : 32768;
++    const int context_limit = has_tools ? std::min(meta.slot_n_ctx, tool_limit) : meta.slot_n_ctx;
++    impl->prepare_text_task(task, formatted.prompt, context_limit);
++    if (extended_tools) LOGi("Qwen4 64K tool context=%d prompt_tokens=%d", context_limit, task.n_tokens());
+     task.params.stream = true;
+     task.params.cache_prompt = impl->cache_prompt;
+     task.params.timings_per_token = true;

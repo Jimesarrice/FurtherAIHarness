@@ -1,0 +1,22 @@
+Further AI Harness
+Copyright 2026 Jimes (GitHub @Jimesarrice)
+Project source: https://github.com/Jimesarrice/FurtherAIHarness
+
+The project license is provided in LICENSE and ADDITIONAL-TERMS.md.
+Third-party material follows the applicable upstream licenses and terms.
+
+See the following locations for third-party notices and provenance:
+
+- app/src/main/assets/licenses/ and app/src/main/assets/speech/
+  for bundled application and speech components.
+- app/libs/ and app/src/main/assets/qwen3-tts/
+  for image library and speech synthesis provenance and notices.
+- engine/bmoe/src/main/assets/bmoe/
+  for BigMoeOnEdge and llama.cpp license texts.
+- engine/local/release-native/licenses/
+  for llama.cpp, ggml, KleidiAI, Android NDK and MobiInfer notices.
+- toolchain/src/main/assets/licenses/
+  for the Android APK toolchain notices and source index.
+- app/src/main/assets/download-manifest.json
+  for the origins of downloadable models. Model weights are subject to
+  the licenses and terms of the applicable upstream publishers.

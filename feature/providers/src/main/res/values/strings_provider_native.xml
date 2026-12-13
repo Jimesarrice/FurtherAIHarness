@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="provider_native_protocol">API 协议</string>
+    <string name="provider_native_auto">OpenAI 兼容（自动）</string>
+    <string name="provider_native_chat_completions">OpenAI Chat Completions</string>
+    <string name="provider_native_responses">OpenAI Responses</string>
+    <string name="provider_native_anthropic">Anthropic Messages</string>
+    <string name="provider_native_gemini">Google Gemini 原生</string>
+    <string name="provider_native_use_address">使用官方 API 地址</string>
+    <string name="provider_native_base_hint">输入 API 基址，例如 /v1。请使用 HTTPS 保护密钥。</string>
+    <string name="provider_native_gemini_base_hint">输入 Gemini API 基址，例如 /v1beta。请使用 HTTPS 保护密钥。</string>
+    <string name="provider_native_address_changed">保存新地址会移除原密钥。若新地址需要鉴权，请输入对应的密钥。</string>
+    <string name="provider_native_generation">生成参数（可选）</string>
+    <string name="provider_native_generation_hide">收起生成参数</string>
+    <string name="provider_native_sampling_optional">留空使用服务端默认值。参数仅在模型支持时生效。</string>
+    <string name="provider_native_sampling_anthropic">温度、Top P 和 Top K 仅适用于支持采样的模型。输出上限留空时使用 Messages 所需的默认上限。</string>
+    <string name="provider_native_temperature">温度</string>
+    <string name="provider_native_top_p">Top P</string>
+    <string name="provider_native_top_k">Top K</string>
+    <string name="provider_native_max_output">输出上限（令牌）</string>
+    <string name="provider_native_presence_penalty">存在惩罚</string>
+    <string name="provider_native_frequency_penalty">频率惩罚</string>
+    <string name="provider_native_seed">随机种子</string>
+    <string name="provider_native_range">有效范围 %1$s 至 %2$s</string>
+    <string name="provider_native_invalid_generation">请检查标出的生成参数。</string>
+    <string name="provider_native_load_failed">无法读取供应商设置，请重试。</string>
+</resources>

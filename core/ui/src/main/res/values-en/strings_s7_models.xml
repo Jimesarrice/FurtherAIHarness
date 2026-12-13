@@ -1,0 +1,34 @@
+<resources>
+    <string name="s7_model_downloads">Model downloads</string>
+    <string name="s7_download_model">Download model</string>
+    <string name="s7_local_chat_settings">Local chat models</string>
+    <string name="s7_group_chat">Local chat</string>
+    <string name="s7_group_speech">Speech recognition</string>
+    <string name="s7_group_tts">Speech synthesis</string>
+    <string name="s7_group_image">Local image generation</string>
+    <string name="s7_model_asr">Qwen3-ASR-1.7B · INT8</string>
+    <string name="s7_model_speakers">Pyannote + CAM++</string>
+    <string name="s7_model_streaming">Zipformer + Silero VAD</string>
+    <string name="s7_model_sensevoice">SenseVoiceSmall + Silero VAD</string>
+    <string name="s7_model_vad">Silero VAD</string>
+    <string name="s7_model_tts">Qwen3-TTS · Base</string>
+    <string name="s7_model_custom_tts">Qwen3-TTS · Custom Voice</string>
+    <string name="s7_model_ocr">PP-OCRv5 Mobile</string>
+    <string name="s7_model_semantic">BGE-small-zh-v1.5</string>
+    <string name="s7_model_image_base">Qwen-Image 2.1 · Base</string>
+    <string name="s7_model_image_edit">Qwen-Image 2.1 · Edit</string>
+    <string name="s7_model_image_turbo">Qwen-Image 2.1 · Turbo</string>
+    <string name="s7_bundled">Built in. The runtime copy can be deleted.</string>
+    <string name="s7_shared_vad">Shared by dictation and interpretation. These features need it again after deletion.</string>
+    <string name="s7_image_needs_base">Requires the base pack.</string>
+    <string name="s7_ready">Ready</string>
+    <string name="s7_not_ready">Not downloaded</string>
+    <string name="s7_downloading">Downloading</string>
+    <string name="s7_unknown">—</string>
+    <string name="s7_delete_message">Delete model files and partial downloads for %1$s?</string>
+    <string name="s7_minutes">%1$d min</string>
+    <string name="s7_seconds">%1$d sec</string>
+    <string name="s7_transfer_speed">%1$.2f MB/s</string>
+    <string name="s7_transfer_stats">%1$s · %2$s · %3$s left</string>
+    <string name="s7_model_busy">Model is in use or being updated</string>
+</resources>

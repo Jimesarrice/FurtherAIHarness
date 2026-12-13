@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_interface">界面</string>
+    <string name="settings_glow">光效</string>
+    <string name="settings_glow_hint">运行模型时，端侧为冷色，在线为暖色。主页触摸光效独立设置。</string>
+    <string name="settings_run_glow">运行光效</string>
+    <string name="settings_glow_intensity">运行光效强度</string>
+    <string name="settings_home_glow">主页触摸光效</string>
+    <string name="settings_chat_pet">Deepy 聊天宠物</string>
+    <string name="chat_pet_idle">待机</string>
+    <string name="chat_pet_working">模型正在处理…</string>
+    <string name="chat_pet_waiting">等待确认</string>
+    <string name="chat_pet_complete">回复完成</string>
+    <string name="chat_pet_error">处理遇到问题</string>
+    <string name="chat_pet_description">Deepy：%1$s</string>
+    <string name="chat_pet_expand">展开状态气泡</string>
+    <string name="chat_pet_collapse">收起状态气泡</string>
+    <string name="chat_pet_task_progress">已完成 %1$d/%2$d 项</string>
+    <string name="settings_hardware_diagnostics">设备与实验</string>
+    <string name="settings_edition_sideload">侧载版</string>
+    <string name="settings_edition_play">Play 版</string>
+    <string name="settings_qwen_voice">Qwen3-TTS 合成音色</string>
+    <string name="local_image_gallery_empty">暂无保存的图片。生成或下载图片后会显示在这里。</string>
+    <string name="settings_media_service">图片与视频生成服务</string>
+    <string name="settings_media_tasks">生成任务</string>
+    <string name="settings_media_tasks_empty">暂无生成任务。在对话中生成的图片和视频会显示在这里。</string>
+    <string name="settings_media_tasks_refresh">刷新任务列表</string>
+    <string name="session_rename_title">重命名</string>
+    <string name="session_name">名称</string>
+    <string name="session_trash_checking">正在检查关联文件…</string>
+    <string name="session_trash_rechecking">重新检查</string>
+    <string name="session_trash_moving">正在将会话与关联文件移入回收站…</string>
+    <string name="session_trash_meeting">会议录音与转写也会一起移入回收站。</string>
+    <string name="session_trash_originals">%1$d 个关联的本地原件将随会话移入回收站。已导出的副本不受影响。</string>
+    <string name="session_trash_shared">%1$d 个被其他会话或分支引用的文件会保留。</string>
+    <string name="video_studio_tts_setup">端侧配音请先在「模型下载」安装 Qwen3-TTS；在线配音请在「语音与会议」配置供应商，并在「隐私」选择在线朗读。</string>
+    <string name="session_trash_confirm">删除并移入回收站</string>
+</resources>

@@ -1,0 +1,7 @@
+libQwenImage21 v0.4.0 — Apache License 2.0
+Release: https://github.com/scsonic/libQwenImage21/releases/tag/v0.4.0
+Upstream asset: qwenimage21-v0.4.0.aar
+SHA-256: 9b34e8de8ac1339264446c0624787126b268393da3f8a25fdce4cf125d30dab8
+MNN runtime: scsonic/MNN, branch qwen-image-21 — Apache License 2.0
+https://github.com/scsonic/MNN/tree/qwen-image-21
+No model weights are bundled or automatically downloaded.

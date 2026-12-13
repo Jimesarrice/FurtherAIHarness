@@ -1,0 +1,35 @@
+<resources>
+    <string name="qwen4_download_title">Download Qwen4-35B MobiInfer</string>
+    <string name="qwen4_import_folder">Import a Qwen4-35B folder offline</string>
+    <string name="qwen4_runtime_title">Qwen4 MobiInfer backend</string>
+    <string name="qwen4_runtime_requirements">The only device check is at least 16 GB of RAM. Inference depends on driver and MobiInfer runtime compatibility.</string>
+    <string name="qwen4_runtime_eligible">RAM requirement met. MobiInfer initializes when you chat.</string>
+    <string name="qwen4_chat_scope">Chat accepts text input and can use enabled document, search, and basic tools.</string>
+    <string name="qwen4_context">Context limit</string>
+    <string name="local_backend_gguf">General GGUF backend</string>
+    <string name="local_backend_gguf_hint">Automatically selects Hexagon NPU, GPU, or CPU based on the device and model memory budget. If an accelerator fails to load, the app tries a fallback.</string>
+    <string name="local_backend_preview">Backend preview for selected model</string>
+    <string name="local_backend_detected">Detected accelerators</string>
+    <string name="local_backend_no_accelerator">None detected</string>
+    <string name="local_backend_checking">Checking compatibility…</string>
+    <string name="local_backend_hexagon">Hexagon NPU</string>
+    <string name="local_model_unavailable">%1$s · Unavailable on this device or app build</string>
+    <string name="local_model_needs_repair">%1$s · Not ready. Delete the files to import again.</string>
+    <string name="qwen4_download_size">About 22.25 GiB</string>
+    <string name="qwen4_check_download_error">Unable to check download requirements.</string>
+    <string name="qwen4_download_failed">The Qwen4 download failed.</string>
+    <string name="qwen4_download_repair">Stored, needs repair</string>
+    <string name="qwen4_download_unavailable">Stored, requires at least 16 GB of RAM</string>
+    <string name="qwen4_source_modelscope">ModelScope</string>
+    <string name="qwen4_builtin_sources">Built-in download sources&#58; %1$s</string>
+    <string name="qwen4_custom_source">Download from a custom HTTPS source</string>
+    <string name="qwen4_custom_root">HTTPS model root address</string>
+    <string name="qwen4_custom_source_hint">Enter the HTTPS root that directly contains models/ and experts-htp-tiled/. Remove credentials, query parameters, and fragments.</string>
+    <string name="qwen4_confirm_download">Model size is %1$s. Wi-Fi is recommended. If you cancel, you can resume from the saved data the next time you start the download.</string>
+    <string name="qwen4_resume_download">Resume download</string>
+    <string name="qwen4_clear_partial">Clear Qwen4 download cache</string>
+    <string name="qwen4_confirm_clear_partial">The next download will start from the beginning.</string>
+    <string name="qwen4_partial_delete_error">Unable to clear the Qwen4 download cache.</string>
+    <string name="qwen4_transfer_stats">%1$s / %2$s · %3$d%%</string>
+    <string name="qwen4_import_hint">To import Qwen4 offline, select the folder that contains models/ and experts-htp-tiled/.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 品牌名不翻译；其余界面文案全在 core/ui 的 strings.xml（中英两份，键集由单测比对）。 -->
+<resources>
+    <string name="app_name" translatable="false">Further AI Harness</string>
+    <string name="settings_realtime_billing">百炼按量计费授权</string>
+    <string name="settings_realtime_hint">单次最多 10 分钟，本机累计最多 30 分钟。每次录音前仍须确认接收方和计费。</string>
+    <string name="settings_realtime_on">已设置</string>
+    <string name="settings_realtime_off">未设置</string>
+    <string name="settings_realtime_workspace">百炼北京工作空间标识</string>
+    <string name="settings_realtime_key">百炼 API 密钥</string>
+    <string name="settings_realtime_remove_key">移除百炼 API 密钥</string>
+    <string name="settings_realtime_usage">本机累计用时</string>
+    <string name="settings_realtime_usage_value">%1$d 分 %2$02d 秒</string>
+    <string name="settings_realtime_reset">清零本机累计用时</string>
+    <string name="settings_realtime_error">设置未保存，请检查输入或重试。</string>
+    <string name="settings_realtime_disable">撤销按量计费授权将关闭云端实时听写。</string>
+    <string name="settings_realtime_accept">云端实时听写由阿里云百炼按量收费。确认后可启用该路线；每次录音前仍须单独授权。</string>
+    <string name="settings_realtime_agree">同意按量计费</string>
+    <string name="settings_realtime_remove_warning">移除后，云端实时听写将不可用。</string>
+    <string name="settings_realtime_reset_warning">只清除本机计时，不会撤销百炼已经产生的费用。</string>
+</resources>

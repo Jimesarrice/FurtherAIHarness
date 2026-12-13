@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s7_chat_file">文件</string>
+    <string name="s7_chat_image">图片</string>
+    <string name="s7_chat_photo">拍照</string>
+    <string name="s7_chat_scan">扫描</string>
+    <string name="s7_chat_attachment_error">无法读取附件</string>
+    <string name="s7_chat_camera_error">无法拍照</string>
+    <string name="s7_chat_stats_button">会话统计：%1$s Token</string>
+    <string name="s7_chat_stats_title">会话统计</string>
+    <string name="s7_chat_stats_running">会话统计 · 进行中</string>
+    <string name="s7_chat_stats_unavailable">未提供</string>
+    <string name="s7_chat_stats_requests">%1$d 轮对话 · %2$d 次请求</string>
+    <string name="s7_chat_stats_usage">Token：%1$s · 缓存命中：%2$s</string>
+    <string name="s7_chat_stats_perf">平均首字：%1$s · 平均速度：%2$s</string>
+    <string name="s7_chat_stats_seconds">秒</string>
+    <string name="s7_chat_stats_context">最近请求上下文：%1$d / %2$d Token (%3$s)</string>
+    <string name="s7_chat_stats_context_estimate">估算上下文：%1$d / %2$d Token (%3$s)</string>
+    <string name="s7_chat_stats_context_empty">上下文：等待首次请求</string>
+    <string name="s7_chat_stats_breakdown">输入 %1$d · 输出 %2$d · 思考 %3$d · 缓存读取 %4$d</string>
+    <string name="s7_chat_stats_coverage">%3$d 次请求中，%1$d 次报告用量，%2$d 次报告缓存</string>
+</resources>

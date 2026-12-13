@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission android:name="com.jimes.aiharness.toolchain.ACCESS" android:protectionLevel="signature" />
+    <application android:label="Harness APK 工具链" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:allowNativeHeapPointerTagging="false" android:extractNativeLibs="true" android:usesCleartextTraffic="false">
+        <activity android:name=".ToolchainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+        <service android:name=".ToolchainService" android:exported="true" android:permission="com.jimes.aiharness.toolchain.ACCESS" />
+        <provider android:name=".ArtifactProvider" android:authorities="com.jimes.aiharness.toolchain.artifacts" android:exported="true" android:permission="com.jimes.aiharness.toolchain.ACCESS" android:grantUriPermissions="false" />
+    </application>
+</manifest>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="settings_realtime_billing">Bailian usage-charge consent</string>
+    <string name="settings_realtime_hint">Up to 10 minutes per session and 30 minutes total on this device. Confirm the recipient and charges before every recording.</string>
+    <string name="settings_realtime_on">Configured</string>
+    <string name="settings_realtime_off">Not configured</string>
+    <string name="settings_realtime_workspace">Bailian Beijing workspace label</string>
+    <string name="settings_realtime_key">Bailian API key</string>
+    <string name="settings_realtime_remove_key">Remove Bailian API key</string>
+    <string name="settings_realtime_usage">Total time on this device</string>
+    <string name="settings_realtime_usage_value">%1$d:%2$02d</string>
+    <string name="settings_realtime_reset">Reset device usage counter</string>
+    <string name="settings_realtime_error">Settings not saved. Check the input or try again.</string>
+    <string name="settings_realtime_disable">Revoking consent turns off cloud realtime dictation.</string>
+    <string name="settings_realtime_accept">Alibaba Cloud Bailian charges based on usage. Accept to enable this route. Each recording still requires separate consent.</string>
+    <string name="settings_realtime_agree">Accept usage charges</string>
+    <string name="settings_realtime_remove_warning">Cloud realtime dictation will be unavailable without the key.</string>
+    <string name="settings_realtime_reset_warning">This clears only the device counter. It does not reverse any Bailian charges.</string>
+</resources>

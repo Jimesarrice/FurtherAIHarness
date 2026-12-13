@@ -1,0 +1,37 @@
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+index fdb487c..48b23a6 100644
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+@@ -580,7 +580,13 @@ Java_com_mobiinfer_demo_LlamaEngine_init(JNIEnv *env, jobject /*unused*/, jstrin
+         // MoE pread I/O pool and raising SoC thermals during co-resident workloads.
+         char kmp_bt[PROP_VALUE_MAX] = {0};
+         __system_property_get("debug.mobiinfer.kmp_blocktime", kmp_bt);
+-        const char * kmp_val = kmp_bt[0] != '\0' ? kmp_bt : "0";
++        // A launcher may opt into a short spin window for interactive decoding.
++        // Keep the device debug override authoritative and passive waiting as the default.
++        const char * process_bt = std::getenv("MOBIINFER_OMP_BLOCKTIME_MS");
++        const bool valid_process_bt = process_bt && *process_bt &&
++            std::strlen(process_bt) <= 3 && std::strspn(process_bt, "0123456789") == std::strlen(process_bt) &&
++            std::atoi(process_bt) <= 200;
++        const char * kmp_val = kmp_bt[0] ? kmp_bt : (valid_process_bt ? process_bt : "0");
+         setenv("KMP_BLOCKTIME", kmp_val, 1);
+         if (std::strcmp(kmp_val, "0") == 0) {
+             setenv("OMP_WAIT_POLICY", "PASSIVE", 1);
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+index a57dbb2..83c77c2 100644
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+@@ -471,6 +471,13 @@ MiniCPM47Runtime::MiniCPM47Runtime(const std::string & model, const std::string
+     // Optional local benchmark overrides. Normal use defaults to HTP + DSpark/DFlash
+     // with deferred mmproj (loads only when an image is attached).
+     std::ifstream config_file(dir + "/runtime.json");
++    if (!config_file && qwen4 && !low_vmem && !elastic_resize && memory_budget_mb >= 10200 &&
++        env_flag_enabled("MOBIINFER_QWEN4_REDMI16")) {
++        benchmark_cache_slots = 144;
++        cfg_prefetch = 0;
++        config_had_prefetch = true;
++        cfg_draft_n_max = 5;
++    }
+     if (config_file) {
+         const auto config = nlohmann::json::parse(config_file);
+         impl->vision_htp = config.value("vision_htp", impl->vision_htp);

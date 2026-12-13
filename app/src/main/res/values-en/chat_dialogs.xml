@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_chat_project">Project: %1$s · %2$s · Script version %3$s</string>
+    <string name="video_chat_record_hint">The microphone turns on only when you start recording. Stopping saves the audio to this project. Leaving the app stops and saves the recording. The limit is 10 minutes.</string>
+    <string name="video_chat_import_hint">Choose audio for this sentence. The original file is kept, and you can continue merging and rendering in this chat after import.</string>
+    <string name="video_chat_recording">Recording…</string>
+    <string name="video_chat_stop_recording">Stop and save</string>
+    <string name="video_chat_start_recording">Start recording</string>
+    <string name="video_chat_pick_audio">Choose audio file</string>
+    <string name="video_chat_microphone_denied">Microphone access was not granted, so recording did not start. You can cancel and import audio or use text to speech instead.</string>
+
+    <string name="media_provider_docs_title">Provider integration docs</string>
+    <string name="media_provider_docs_privacy_hint">Review the document text that will be sent to the model handling this task. Do not import keys, personal data, or private links.</string>
+    <string name="media_provider_docs_return">Back to document</string>
+    <string name="media_provider_docs_confirm">Confirm import</string>
+    <string name="media_provider_docs_reload">Reload</string>
+    <string name="media_provider_docs_reading">Reading…</string>
+    <string name="media_provider_docs_preview">Preview text to import</string>
+    <string name="media_provider_docs_http_error">Could not open the document (HTTP %1$d). Reload it, or cancel and paste a redacted example.</string>
+    <string name="media_provider_docs_load_error">Could not open the document. Check your network connection or access to the document.</string>
+    <string name="media_provider_docs_read_error">Could not read the document text from the same origin. Wait for the page to load and try again, or paste a redacted example.</string>
+
+    <string name="pdf_sign_title">Sign PDF</string>
+    <string name="pdf_sign_pad_hint">Write your signature in the blank area below. This is a visual signature image, not a digital certificate signature. Nothing is written until you confirm the position.</string>
+    <string name="pdf_sign_clear">Clear and redo</string>
+    <string name="pdf_sign_use_saved">Use saved signature</string>
+    <string name="pdf_sign_next">Next: choose position</string>
+    <string name="pdf_sign_place_hint">Page %1$d: drag the signature into place and use the slider to resize. Nothing is written until you confirm.</string>
+    <string name="pdf_sign_size">Signature width</string>
+    <string name="pdf_sign_save">Save this signature encrypted for next time</string>
+    <string name="pdf_sign_back">Back to drawing</string>
+    <string name="pdf_sign_confirm">Confirm and sign</string>
+    <string name="pdf_sign_render_error">Could not preview this page. Cancel and check the file.</string>
+
+    <string name="doc_scan_title">Scan document · Page %1$d</string>
+    <string name="doc_scan_corners">Drag the four corners to match the edges of the paper.</string>
+    <string name="doc_scan_corners_fallback">No large page outline found. Drag the four corners to match the edges of the paper.</string>
+    <string name="doc_scan_corners_invalid">Keep the corners from crossing and enclose a larger area.</string>
+    <string name="doc_scan_preview_failed">Cannot show this preview. Retake this page or cancel the scan.</string>
+    <string name="doc_scan_image_preview_failed">Cannot show this preview. Cancel the scan and check the image.</string>
+    <string name="doc_scan_color">Color</string>
+    <string name="doc_scan_gray">Grayscale</string>
+    <string name="doc_scan_bw">Black and white</string>
+    <string name="doc_scan_take_next">Scan another</string>
+    <string name="doc_scan_retake">Retake page</string>
+    <string name="doc_scan_next_image">Next page</string>
+    <string name="doc_scan_finish">Finish</string>
+    <string name="doc_scan_cancel">Cancel</string>
+</resources>

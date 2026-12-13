@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="provider_native_protocol">API protocol</string>
+    <string name="provider_native_auto">OpenAI compatible (automatic)</string>
+    <string name="provider_native_chat_completions">OpenAI Chat Completions</string>
+    <string name="provider_native_responses">OpenAI Responses</string>
+    <string name="provider_native_anthropic">Anthropic Messages</string>
+    <string name="provider_native_gemini">Google Gemini native</string>
+    <string name="provider_native_use_address">Use official API address</string>
+    <string name="provider_native_base_hint">Enter the API base, such as /v1. Use HTTPS to protect your key.</string>
+    <string name="provider_native_gemini_base_hint">Enter the Gemini API base, such as /v1beta. Use HTTPS to protect your key.</string>
+    <string name="provider_native_address_changed">Saving a new address removes the previous key. Enter a key if the new address requires one.</string>
+    <string name="provider_native_generation">Generation options (optional)</string>
+    <string name="provider_native_generation_hide">Collapse generation options</string>
+    <string name="provider_native_sampling_optional">Blank fields use server defaults. Options depend on model support.</string>
+    <string name="provider_native_sampling_anthropic">Temperature, Top P and Top K apply only to models that support sampling. If the output limit is blank, Messages uses the default required limit.</string>
+    <string name="provider_native_temperature">Temperature</string>
+    <string name="provider_native_top_p">Top P</string>
+    <string name="provider_native_top_k">Top K</string>
+    <string name="provider_native_max_output">Output limit (tokens)</string>
+    <string name="provider_native_presence_penalty">Presence penalty</string>
+    <string name="provider_native_frequency_penalty">Frequency penalty</string>
+    <string name="provider_native_seed">Random seed</string>
+    <string name="provider_native_range">Valid range %1$s to %2$s</string>
+    <string name="provider_native_invalid_generation">Check the highlighted generation options.</string>
+    <string name="provider_native_load_failed">The provider settings could not be loaded. Try again.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="synthetic_dictation_diagnostic_title">Synthetic dictation self-test</string>
+    <string name="synthetic_dictation_diagnostic_description">Uses only synthetic data. No recording or network access.</string>
+    <string name="synthetic_dictation_diagnostic_run">Run self-test</string>
+    <string name="synthetic_dictation_diagnostic_ready">Not yet run</string>
+    <string name="synthetic_dictation_diagnostic_running">Running self-test</string>
+    <string name="synthetic_dictation_diagnostic_passed">Self-test passed</string>
+    <string name="synthetic_dictation_diagnostic_failed">Self-test failed</string>
+</resources>

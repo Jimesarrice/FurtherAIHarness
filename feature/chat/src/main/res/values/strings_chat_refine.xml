@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_refine_thinking">正在思考</string>
+    <string name="chat_refine_thought">思考过程</string>
+    <string name="chat_refine_tools">%1$d 项工具调用</string>
+    <string name="chat_refine_tools_approval">%1$d 项待审批</string>
+    <string name="chat_refine_tools_failed">%1$d 项失败</string>
+    <string name="chat_refine_tools_pending">%1$d 项进行中</string>
+    <string name="chat_refine_tools_done">%1$d 项完成</string>
+    <string name="chat_refine_image_preview">图片预览</string>
+    <string name="chat_refine_image_open">打开图片预览</string>
+    <string name="chat_refine_image_loading">正在加载图片…</string>
+    <string name="chat_refine_image_unavailable">图片来源不可访问</string>
+    <string name="chat_refine_image_failed">无法读取图片，或图片超过预览上限</string>
+    <string name="chat_refine_image_retry">重试</string>
+    <string name="chat_refine_image_external">来自 %1$s 的外部图片</string>
+    <string name="chat_refine_image_load">加载图片</string>
+    <string name="chat_refine_image_zoom">放大</string>
+    <string name="chat_refine_image_reset">重置缩放</string>
+    <string name="chat_refine_image_preview_only">无法加载更清晰的图片，当前显示缩略图</string>
+    <string name="chat_refine_media_unavailable">文件已移除或不可访问</string>
+    <string name="chat_refine_media_export_failed">导出失败</string>
+</resources>

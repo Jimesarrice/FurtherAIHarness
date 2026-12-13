@@ -1,0 +1,622 @@
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h b/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/logging.h
+@@ -1,6 +1,8 @@
+ #pragma once
+ #include <android/log.h>
+ #include <ggml.h>
++#include <cstdlib>
++#include <cstring>
+ 
+ #ifndef LOG_TAG
+ #define LOG_TAG "minicpm-v"
+@@ -13,6 +15,14 @@
+ #define LOG_MIN_LEVEL ANDROID_LOG_VERBOSE
+ #endif
+ #endif
++
++// Set in a dedicated diagnostics process before native initialization.
++static inline bool mobiinfer_benchmark_enabled() {
++    const char * value = std::getenv("MOBIINFER_AIH_BENCH");
++    return value && std::strcmp(value, "1") == 0;
++}
++
++static inline void mobiinfer_discard_log(enum ggml_log_level, const char *, void *) {}
+ 
+ static inline int minicpm_should_log(int prio) {
+ #if __ANDROID_API__ >= 30
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+@@ -171,6 +171,9 @@
+     std::thread worker;
+     std::mutex failure_mutex;
+     std::string worker_failure;
++    const bool benchmark = mobiinfer_benchmark_enabled();
++    bool qwen4 = false;
++    bool strict_text_turn = false;
+ 
+     bool failed() {
+         std::lock_guard<std::mutex> lock(failure_mutex);
+@@ -184,7 +187,8 @@
+ 
+     void fail_worker(const char * detail) {
+         std::lock_guard<std::mutex> lock(failure_mutex);
+-        worker_failure = std::string("Inference stopped; reload the model. ") + detail;
++        worker_failure = "Inference stopped; reload the model.";
++        if (benchmark) worker_failure += std::string(" ") + detail;
+         LOGe("MoE runtime: worker failed: %s", worker_failure.c_str());
+     }
+     std::vector<common_chat_msg> messages;
+@@ -235,10 +239,22 @@
+             msg.reasoning_content = reasoning;
+             messages.push_back(std::move(msg));
+         }
++        clear_completion();
++    }
++
++    void discard_turn() {
++        if (!reader) return;
++        messages.pop_back();  // The active user message has no completed answer.
++        cache_prompt = false;
++        clear_completion();
++    }
++
++    void clear_completion() {
+         response.clear();
+         reasoning.clear();
+         reasoning_started = false;
+         reasoning_closed = false;
++        strict_text_turn = false;
+         reader.reset();
+     }
+ };
+@@ -1128,7 +1144,7 @@
+     LOGi("MoE runtime: expert configuration: cache=%d prefetch=%d io_threads=%d dynamic_window=%d baseless=%d chunk_paging=%d",
+          impl->cache_slots, prefetch, io_threads, dynamic_window ? 1 : 0,
+          baseless_pool_on ? 1 : 0, chunk_paging_on ? 1 : 0);
+-    if (const char * trace=std::getenv("LLAMA_Q4_TRACE"); trace && std::strcmp(trace,"1")==0) {
++    if (const char * trace=std::getenv("LLAMA_Q4_TRACE"); impl->benchmark && trace && std::strcmp(trace,"1")==0) {
+         const auto ms=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+         nlohmann::json config={{"version",1},{"cache_slots",impl->cache_slots},{"prefetch",prefetch},
+             {"io_threads",io_threads},{"ready",impl->ready},{"refresh",impl->refresh},{"configured_ms",ms},{"complete",true}};
+@@ -1231,8 +1247,14 @@
+ }
+ 
+ bool MiniCPM47Runtime::start() {
+-    common_log_set_file(common_log_main(), (impl->directory + "/runtime.log").c_str());
+-    common_log_set_timestamps(common_log_main(), true);
++    if (impl->benchmark) {
++        common_log_set_file(common_log_main(), (impl->directory + "/runtime.log").c_str());
++        common_log_set_timestamps(common_log_main(), true);
++    } else {
++        common_log_set_file(common_log_main(), nullptr);
++        // Even warning/error messages from the server or template engine can contain text.
++        common_log_pause(common_log_main());
++    }
+     impl->server = std::make_unique<server_context>();
+     LOGi("MoE runtime: mmproj: %s", impl->params.mmproj.path.empty() ? "deferred until image input" : "loading");
+     LOGi("MoE runtime: vision=%s dspark=%d bank=%d batch=%d ubatch=%d n_max=%d budget=%dMB cache=%d image_tokens=%d..%d temp=0 seed=42",
+@@ -1252,6 +1274,10 @@
+             return false;
+         }
+     }
++    const auto * model = llama_get_model(impl->server->get_llama_context());
++    char architecture[32] = {};
++    llama_model_meta_val_str(model, "general.architecture", architecture, sizeof(architecture));
++    impl->qwen4 = std::strcmp(architecture, "qwen4exp") == 0;
+     impl->vision_loaded = !impl->params.mmproj.path.empty();
+     // Only register the worker-thread pressure hook when an elastic mode is
+     // actually active; default-off has strictly zero callback overhead.
+@@ -1295,6 +1321,7 @@
+ void MiniCPM47Runtime::submit(const std::string & text, int n_predict) {
+     impl->check_worker();
+     if (impl->reader) throw std::runtime_error("A completion is already active");
++    impl->context_truncated = false;
+     if (!impl->files.empty() && !impl->vision_loaded) {
+         if (impl->vision_path.empty()) {
+             throw std::runtime_error("Image input requires an mmproj model");
+@@ -1352,9 +1379,9 @@
+         }
+     }
+     std::string effective_text = text;
+-    if (!impl->benchmark_prompt_files.empty()) {
++    const bool use_benchmark_prompt = impl->benchmark && !impl->benchmark_prompt_files.empty();
++    if (use_benchmark_prompt) {
+         const size_t idx = std::min(impl->benchmark_turn_idx, impl->benchmark_prompt_files.size() - 1);
+-        impl->benchmark_turn_idx++;
+         const std::string & pfile = impl->benchmark_prompt_files[idx];
+         const std::string full_path = (!pfile.empty() && pfile[0] == '/') ? pfile : (impl->directory + "/" + pfile);
+         std::ifstream ifs(full_path, std::ios::binary);
+@@ -1369,54 +1396,75 @@
+             LOGw("MoE runtime: benchmark_prompt_file not found: %s", full_path.c_str());
+         }
+     }
+-    common_chat_msg msg;
+-    msg.role = "user";
+-    msg.content = impl->pending_media + effective_text;
+-    impl->pending_media.clear();
+-    impl->last_performance_stats = {0.0, 0.0, 0.0, 0.0, 0.0};
+-    impl->context_truncated = false;
+-    impl->reasoning_started = false;
+-    impl->reasoning_closed = false;
+-    impl->messages.push_back(std::move(msg));
+     const auto meta = impl->server->get_meta();
+     common_chat_templates_inputs inputs;
+     inputs.messages = impl->messages;
++    auto & user = inputs.messages.emplace_back();
++    user.role = "user";
++    user.content = impl->pending_media + effective_text;
+     inputs.use_jinja = meta.chat_params.use_jinja;
+     inputs.add_generation_prompt = true;
+     inputs.enable_thinking = impl->thinking;
+     inputs.reasoning_format = COMMON_REASONING_FORMAT_DEEPSEEK;
+     auto formatted = common_chat_templates_apply(meta.chat_params.tmpls.get(), inputs);
+-    impl->reader = std::make_unique<server_response_reader>(impl->server->get_response_reader());
++
+     server_task task(SERVER_TASK_TYPE_COMPLETION);
+-    task.id = impl->reader->get_new_id();
+-    task.cli = true;
+-    task.cli_prompt = formatted.prompt;
+-    task.cli_files = impl->files;
+-    task.params.n_predict = impl->benchmark_max_tokens > 0 ? impl->benchmark_max_tokens : n_predict;
++    task.params.n_predict = impl->benchmark && impl->benchmark_max_tokens > 0
++            ? impl->benchmark_max_tokens : n_predict;
++    const bool strict_text = impl->qwen4 && !impl->benchmark && !meta.has_mtmd && impl->files.empty();
++    if (strict_text) {
++        if (task.params.n_predict <= 0) {
++            throw Qwen4ChatLimitError("Qwen4 chat requires a positive output token limit");
++        }
++        const auto * model = llama_get_model(impl->server->get_llama_context());
++        // Use the same tokenizer and BOS/special-token flags as the server's CLI path.
++        auto prompts = tokenize_input_prompts(llama_model_get_vocab(model), nullptr, formatted.prompt, true, true);
++        task.tokens = std::move(prompts.front());
++        // Leave one token of headroom for the server's context cutoff.
++        const int64_t required = int64_t(task.n_tokens()) + task.params.n_predict + 1;
++        if (required > meta.slot_n_ctx) {
++            impl->context_truncated = true;
++            throw Qwen4ChatLimitError("Qwen4 context limit exceeded: prompt " + std::to_string(task.n_tokens()) +
++                                    " + output " + std::to_string(task.params.n_predict) +
++                                    " + 1 reserved token exceeds " + std::to_string(meta.slot_n_ctx));
++        }
++    } else {
++        task.cli = true;
++        task.cli_prompt = formatted.prompt;
++        task.cli_files = impl->files;
++    }
+     task.params.stream = true;
+     task.params.cache_prompt = impl->cache_prompt;
+-    impl->cache_prompt = true;
+     task.params.timings_per_token = true;
+     task.params.sampling = impl->params.sampling;
+     task.params.speculative = impl->params.speculative;
+     task.params.chat_parser_params = common_chat_parser_params(formatted);
+     if (!formatted.parser.empty()) task.params.chat_parser_params.parser.load(formatted.parser);
++    auto reader = std::make_unique<server_response_reader>(impl->server->get_response_reader());
++    task.id = reader->get_new_id();
++    // Allocate history space before posting; publish the user turn only after it succeeds.
++    impl->messages.reserve(impl->messages.size() + 1);
+     impl->request_start = ggml_time_ms();
++    reader->post_task(std::move(task));
++    impl->messages.push_back(std::move(user));
++    impl->reader = std::move(reader);
++    impl->strict_text_turn = strict_text;
++    impl->pending_media.clear();
++    impl->last_performance_stats = {0.0, 0.0, 0.0, 0.0, 0.0};
+     impl->first_token = 0;
++    impl->cache_prompt = true;
++    if (use_benchmark_prompt) ++impl->benchmark_turn_idx;
+     LOGi("MoE runtime: request: vision=%s dspark=%d images=%zu max_tokens=%d",
+          impl->vision_htp ? "HTP" : "CPU", impl->dspark, impl->files.size(), n_predict);
+-    impl->reader->post_task(std::move(task));
+-}
+-
+-std::string MiniCPM47Runtime::next(bool & done) {
++}
++
++std::string MiniCPM47Runtime::next(bool & done) try {
+     done = false;
+     if (!impl->reader) { done = true; return {}; }
+     impl->check_worker();
+     while (auto result = impl->reader->next([this] { return impl->failed(); })) {
+         if (result->is_error()) {
+-            const auto error = result->to_json().dump();
+-            impl->finish();
+-            throw std::runtime_error(error);
++            throw std::runtime_error(impl->benchmark ? result->to_json().dump() : "Native generation failed");
+         }
+         if (auto * partial = dynamic_cast<server_task_result_cmpl_partial *>(result.get())) {
+             std::string chunk;
+@@ -1455,33 +1503,43 @@
+                 final->timings.vision_encode_ms
+             };
+             impl->context_truncated = final->truncated;
+-            const int64_t wall = ggml_time_ms() - impl->request_start;
+-            const int64_t ttft = impl->first_token ? impl->first_token - impl->request_start : -1;
+-            json record = {
+-                {"vision_htp", impl->vision_htp}, {"dspark", impl->dspark},
+-                {"label", impl->label}, {"images", impl->files.size()},
+-                {"wall_ms", wall}, {"ttft_ms", ttft},
+-                {"timings", final->timings.to_json()}, {"response", impl->response}
+-            };
+-            std::ofstream(impl->directory + "/benchmark.jsonl", std::ios::app) << record.dump() << '\n';
+-            common_log_flush(common_log_main());
+-            LOGi("MoE runtime: BENCH vision=%s dspark=%d wall_ms=%lld ttft_ms=%lld timings=%s",
+-                 impl->vision_htp ? "HTP" : "CPU", impl->dspark,
+-                 (long long)(ggml_time_ms() - impl->request_start),
+-                 (long long)(impl->first_token ? impl->first_token - impl->request_start : -1),
+-                 final->timings.to_json().dump().c_str());
++            if (impl->strict_text_turn && final->truncated) {
++                throw Qwen4ChatLimitError("Qwen4 generation reached the context limit");
++            }
++            if (impl->benchmark) {
++                const int64_t wall = ggml_time_ms() - impl->request_start;
++                const int64_t ttft = impl->first_token ? impl->first_token - impl->request_start : -1;
++                json record = {
++                    {"vision_htp", impl->vision_htp}, {"dspark", impl->dspark},
++                    {"label", impl->label}, {"images", impl->files.size()},
++                    {"wall_ms", wall}, {"ttft_ms", ttft},
++                    {"timings", final->timings.to_json()}, {"response", impl->response}
++                };
++                std::ofstream(impl->directory + "/benchmark.jsonl", std::ios::app) << record.dump() << '\n';
++                common_log_flush(common_log_main());
++                LOGi("MiniCPM47 BENCH vision=%s dspark=%d wall_ms=%lld ttft_ms=%lld timings=%s",
++                     impl->vision_htp ? "HTP" : "CPU", impl->dspark,
++                     (long long)(ggml_time_ms() - impl->request_start),
++                     (long long)(impl->first_token ? impl->first_token - impl->request_start : -1),
++                     final->timings.to_json().dump().c_str());
++            }
+             impl->finish();
+             done = true;
+             return {};
+         }
+     }
++    impl->check_worker();
+     impl->finish();
+-    impl->check_worker();
+     done = true;
+     return {};
++} catch (...) {
++    impl->discard_turn();
++    throw;
+ }
+ 
+ void MiniCPM47Runtime::cancel() { impl->finish(); }
++
++void MiniCPM47Runtime::discardTurn() { impl->discard_turn(); }
+ 
+ void MiniCPM47Runtime::reset() {
+     cancel();
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+@@ -561,7 +561,7 @@ static void llama_jni_log_callback(enum ggml_log_level level, const char * text, void * user) {
+     }
+     if (user) {
+         common_log_default_callback(level, text, nullptr);
+-    } else {
++    } else if (mobiinfer_benchmark_enabled()) {
+         minicpm_android_log_callback(level, text, nullptr);
+     }
+ }
+@@ -576,10 +576,14 @@
+ 
+ extern "C"
+ JNIEXPORT void JNICALL
+-Java_com_mobiinfer_demo_LlamaEngine_init(JNIEnv *env, jobject /*unused*/, jstring nativeLibDir, jboolean allowHtp) {
+-    g_allow_htp = allowHtp == JNI_TRUE;
++Java_com_mobiinfer_demo_LlamaEngine_init(JNIEnv *env, jobject /*unused*/, jstring nativeLibDir) {
++    // The host and benchmark bridge keep the one-argument JNI ABI. The host
++    // admits this runtime only on the supported Hexagon device configuration.
++    g_allow_htp = true;
+     g_htp_load_rejected.store(false);
++    const bool benchmark = mobiinfer_benchmark_enabled();
+     llama_log_set(llama_jni_log_callback, nullptr);
+-    mtmd_log_set(minicpm_android_log_callback, nullptr);
++    mtmd_log_set(benchmark ? minicpm_android_log_callback : mobiinfer_discard_log, nullptr);
++    if (!benchmark) common_log_pause(common_log_main());
+ 
+     try {
+@@ -606,7 +609,7 @@
+         LOGi("HTP response wait: %s", poll ? "poll" : "blocking");
+         char profile_property[PROP_VALUE_MAX] = {0};
+         __system_property_get("debug.mobiinfer.htp_profile", profile_property);
+-        const bool profile = std::strcmp(profile_property, "1") == 0;
++        const bool profile = benchmark && std::strcmp(profile_property, "1") == 0;
+         setenv("GGML_HEXAGON_PROFILE", profile ? "1" : "0", 1);
+         setenv("LLAMA_PROFILE_TARGET", profile ? "1" : "0", 1);
+         // Qwen4 rollback experiment toggles.  Default: no property -> native
+@@ -634,7 +637,7 @@
+         // default; the trace lines go to logcat with tag "Qwen4Trace".
+         char q4_trace_property[PROP_VALUE_MAX] = {0};
+         __system_property_get("debug.mobiinfer.q4_trace", q4_trace_property);
+-        if (q4_trace_property[0] != '\0') {
++        if (benchmark && q4_trace_property[0] != '\0') {
+             setenv("LLAMA_Q4_TRACE", q4_trace_property, 1);
+         } else {
+             unsetenv("LLAMA_Q4_TRACE");
+@@ -1603,12 +1606,51 @@
+     return 0;
+ }
+ 
++static void throw_moe_chat_error(JNIEnv * env, const std::exception & error, const char * fallback) {
++    if (env->ExceptionCheck()) return;
++    const bool show_detail = mobiinfer_benchmark_enabled() || dynamic_cast<const Qwen4ChatLimitError *>(&error);
++    env->ThrowNew(env->FindClass("java/lang/RuntimeException"), show_detail ? error.what() : fallback);
++}
++
++static std::string read_utf8_bytes(JNIEnv * env, jbyteArray bytes) {
++    const jsize size = env->GetArrayLength(bytes);
++    std::string text(size, '\0');
++    if (size > 0) env->GetByteArrayRegion(bytes, 0, size, reinterpret_cast<jbyte *>(text.data()));
++    return text;
++}
++
++// GetStringUTFChars returns modified UTF-8, which encodes supplementary code points
++// as surrogate pairs. Ask Java for standard UTF-8 before using text in the MoE template.
++static std::string encode_chat_string(JNIEnv * env, jstring text) {
++    if (!text) {
++        env->ThrowNew(env->FindClass("java/lang/NullPointerException"), "Missing chat text");
++        return {};
++    }
++    auto cls = env->GetObjectClass(text);
++    auto get_bytes = env->GetMethodID(cls, "getBytes", "(Ljava/lang/String;)[B");
++    env->DeleteLocalRef(cls);
++    if (!get_bytes) return {};
++    auto charset = env->NewStringUTF("UTF-8");
++    if (!charset) return {};
++    auto bytes = static_cast<jbyteArray>(env->CallObjectMethod(text, get_bytes, charset));
++    env->DeleteLocalRef(charset);
++    if (env->ExceptionCheck() || !bytes) return {};
++    auto result = read_utf8_bytes(env, bytes);
++    env->DeleteLocalRef(bytes);
++    return result;
++}
++
+ static int apply_system_prompt(JNIEnv *env, jstring jsystem_prompt, bool keep_state) {
+     if (g_moe_runtime) {
+-        const char *text = env->GetStringUTFChars(jsystem_prompt, nullptr);
+-        g_moe_runtime->setSystemPrompt(text);
+-        env->ReleaseStringUTFChars(jsystem_prompt, text);
+-        return 0;
++        try {
++            const auto text = encode_chat_string(env, jsystem_prompt);
++            if (env->ExceptionCheck()) return 1;
++            g_moe_runtime->setSystemPrompt(text);
++            return 0;
++        } catch (const std::exception & e) {
++            throw_moe_chat_error(env, e, "Native system prompt setup failed");
++            return 1;
++        }
+     }
+     if (!g_context || !g_chat_templates) {
+         LOGe("%s: engine not ready (context=%p templates=%p); refusing system prompt",
+@@ -1754,8 +1796,10 @@
+                         }
+                         current_position += (int) tokens.size();
+                     }
+-                    LOGi("%s: generation prompt decoded at position %d: %.80s",
+-                         __func__, current_position, tail.c_str());
++                    if (mobiinfer_benchmark_enabled()) {
++                        LOGi("%s: generation prompt decoded at position %d: %.80s",
++                             __func__, current_position, tail.c_str());
++                    }
+                 }
+             } else {
+                 LOGw("%s: tool-aware apply() differs from the formatted system turn; "
+@@ -2004,6 +2048,25 @@
+ 
+ extern "C"
+ JNIEXPORT jint JNICALL
++Java_com_mobiinfer_demo_LlamaEngine_processUserPromptUtf8(
++        JNIEnv * env, jobject, jbyteArray prompt, jint n_predict) {
++    if (!g_moe_runtime || !prompt) {
++        env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), "A loaded MoE runtime and UTF-8 prompt are required");
++        return 1;
++    }
++    try {
++        const auto text = read_utf8_bytes(env, prompt);
++        if (env->ExceptionCheck()) return 1;
++        g_moe_runtime->submit(text, n_predict);
++        return 0;
++    } catch (const std::exception & e) {
++        throw_moe_chat_error(env, e, "Native prompt submission failed");
++        return 1;
++    }
++}
++
++extern "C"
++JNIEXPORT jint JNICALL
+ Java_com_mobiinfer_demo_LlamaEngine_processUserPrompt(
+         JNIEnv *env,
+         jobject /*unused*/,
+@@ -2011,15 +2074,15 @@
+         jint n_predict
+ ) {
+     if (g_moe_runtime) {
+-        const char *text = env->GetStringUTFChars(juser_prompt, nullptr);
+-        const std::string prompt(text);
+-        env->ReleaseStringUTFChars(juser_prompt, text);
+-        try { g_moe_runtime->submit(prompt, n_predict); }
+-        catch (const std::exception & e) {
+-            env->ThrowNew(env->FindClass("java/lang/RuntimeException"), e.what());
++        try {
++            const auto prompt = encode_chat_string(env, juser_prompt);
++            if (env->ExceptionCheck()) return 1;
++            g_moe_runtime->submit(prompt, n_predict);
++            return 0;
++        } catch (const std::exception & e) {
++            throw_moe_chat_error(env, e, "Native prompt submission failed");
+             return 1;
+         }
+-        return 0;
+     }
+     if (!g_model || !g_context || !g_chat_templates || !g_sampler) {
+         env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), "Model is not ready; reload before sending a prompt");
+@@ -2064,11 +2127,11 @@
+         new_msg.content = content_for_format;
+         chat_msgs.push_back(new_msg);
+ 
+-        LOGi("%s: Formatted user prompt (mtmd, image=%s, minicpmv=%d): \n%s\n",
+-             __func__,
+-             g_image_prefilled ? "yes" : "no",
+-             g_minicpmv_version,
+-             formatted_user_prompt.c_str());
++        if (mobiinfer_benchmark_enabled()) {
++            LOGi("%s: Formatted user prompt (mtmd, image=%s, minicpmv=%d): \n%s\n",
++                 __func__, g_image_prefilled ? "yes" : "no", g_minicpmv_version,
++                 formatted_user_prompt.c_str());
++        }
+ 
+         g_image_prefilled = false;
+     } else {
+@@ -2475,10 +2538,14 @@
+         jobjectArray jtexts,
+         jintArray jimage_counts,
+         jobjectArray jimages
+-) {
++) try {
+     const jsize turns_n  = env->GetArrayLength(jroles);
+     const jsize images_n = jimages ? env->GetArrayLength(jimages) : 0;
+-    jint * counts = jimage_counts ? env->GetIntArrayElements(jimage_counts, nullptr) : nullptr;
++    std::vector<jint> counts(turns_n);
++    if (jimage_counts && turns_n > 0) {
++        env->GetIntArrayRegion(jimage_counts, 0, turns_n, counts.data());
++        if (env->ExceptionCheck()) return 2;
++    }
+ 
+     std::vector<RestoreTurn> turns;
+     turns.reserve(turns_n);
+@@ -2494,12 +2561,19 @@
+             env->DeleteLocalRef(jr);
+         }
+         if (jt) {
+-            const char * s = env->GetStringUTFChars(jt, nullptr);
+-            turn.text = s;
+-            env->ReleaseStringUTFChars(jt, s);
++            if (g_moe_runtime) {
++                turn.text = encode_chat_string(env, jt);
++            } else {
++                const char * s = env->GetStringUTFChars(jt, nullptr);
++                if (s) {
++                    turn.text = s;
++                    env->ReleaseStringUTFChars(jt, s);
++                }
++            }
+             env->DeleteLocalRef(jt);
+         }
+-        const int n_for_turn = counts ? counts[i] : 0;
++        if (env->ExceptionCheck()) return 2;
++        const int n_for_turn = counts[i];
+         for (int j = 0; j < n_for_turn && image_cursor < images_n; ++j, ++image_cursor) {
+             auto jb = (jbyteArray) env->GetObjectArrayElement(jimages, image_cursor);
+             if (!jb) continue;
+@@ -2515,19 +2589,13 @@
+         }
+         turns.push_back(std::move(turn));
+     }
+-    if (counts) env->ReleaseIntArrayElements(jimage_counts, counts, JNI_ABORT);
+ 
+     // Record the turns in template shape first: the next system prompt
+     // prepends them when the model's template renders tools.
+     tool_history_begin(turns);
+ 
+     if (g_moe_runtime) {
+-        try {
+-            g_moe_runtime->restore(turns);
+-        } catch (const std::exception & e) {
+-            env->ThrowNew(env->FindClass("java/lang/RuntimeException"), e.what());
+-            return 2;
+-        }
++        g_moe_runtime->restore(turns);
+     } else {
+         int restore_rc = 0;
+         try {
+@@ -2545,6 +2613,9 @@
+     }
+     LOGi("%s: restored %d turns", __func__, (int) turns.size());
+     return 0;
++} catch (const std::exception & e) {
++    throw_moe_chat_error(env, e, "Native history restoration failed");
++    return 2;
+ }
+ 
+ static bool is_valid_utf8(const char *string) {
+@@ -2587,6 +2658,30 @@
+ }
+ 
+ extern "C"
++JNIEXPORT jbyteArray JNICALL
++Java_com_mobiinfer_demo_LlamaEngine_generateNextTokenUtf8(JNIEnv * env, jobject) {
++    if (!g_moe_runtime) {
++        env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), "A loaded MoE runtime is required");
++        return nullptr;
++    }
++    try {
++        bool done;
++        const auto chunk = g_moe_runtime->next(done);
++        if (done) return nullptr;
++        const auto size = static_cast<jsize>(chunk.size());
++        auto bytes = env->NewByteArray(size);
++        if (bytes && size > 0) {
++            env->SetByteArrayRegion(bytes, 0, size, reinterpret_cast<const jbyte *>(chunk.data()));
++        }
++        if (env->ExceptionCheck()) g_moe_runtime->discardTurn();
++        return bytes;
++    } catch (const std::exception & e) {
++        throw_moe_chat_error(env, e, "Native generation failed");
++        return nullptr;
++    }
++}
++
++extern "C"
+ JNIEXPORT jstring JNICALL
+ Java_com_mobiinfer_demo_LlamaEngine_generateNextToken(
+         JNIEnv *env,
+@@ -2596,9 +2691,12 @@
+         try {
+             bool done;
+             const auto chunk = g_moe_runtime->next(done);
+-            return done ? nullptr : env->NewStringUTF(chunk.c_str());
++            if (done) return nullptr;
++            auto text = env->NewStringUTF(chunk.c_str());
++            if (env->ExceptionCheck()) g_moe_runtime->discardTurn();
++            return text;
+         } catch (const std::exception & e) {
+-            env->ThrowNew(env->FindClass("java/lang/RuntimeException"), e.what());
++            throw_moe_chat_error(env, e, "Native generation failed");
+             return nullptr;
+         }
+     }
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h
+@@ -4,6 +4,7 @@
+ #include <cstdint>
+ #include <array>
+ #include <memory>
++#include <stdexcept>
+ #include <string>
+ #include <vector>
+ 
+@@ -37,6 +38,12 @@
+     MoeWindowStats stats{};            // post-step stats captured on sole owner thread
+ };
+ 
++// This error carries a content-free message safe to expose to the app.
++class Qwen4ChatLimitError : public std::runtime_error {
++public:
++    using std::runtime_error::runtime_error;
++};
++
+ // In-process CLI core: owns target/draft contexts, media history, streaming
+ // requests and the worker loop. No HTTP listener or external process.
+ class MiniCPM47Runtime {
+@@ -53,6 +60,7 @@
+     void submit(const std::string & text, int n_predict);
+     std::string next(bool & done);
+     void cancel();
++    void discardTurn();
+     void reset();
+     // Replace the in-memory chat history (used when the user switches back to
+     // a saved conversation). Does not prefill immediately: the KV prefix is

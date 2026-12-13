@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_review_title">Meeting action review</string>
+    <string name="meeting_review_notice">These proposals are unconfirmed, and nothing was created.</string>
+    <string name="meeting_review_loading">Preparing meeting action proposals…</string>
+    <string name="meeting_review_unavailable">Meeting action proposals are unavailable.</string>
+    <string name="meeting_review_empty">No actions were proposed.</string>
+    <string name="meeting_review_todo">To-do proposal</string>
+    <string name="meeting_review_schedule">Schedule proposal</string>
+    <string name="meeting_review_assignee">Assignee: %1$s</string>
+    <string name="meeting_review_due">Due: %1$s</string>
+    <string name="meeting_review_time">Proposed time: %1$s</string>
+    <string name="meeting_review_unknown">Unknown</string>
+    <string name="meeting_review_uncertainties">Reported uncertainties</string>
+    <string name="meeting_review_no_uncertainties">No uncertainties were reported; this does not verify the proposal.</string>
+    <string name="meeting_review_show_quotes">Show transcript quotes</string>
+    <string name="meeting_review_hide_quotes">Hide transcript quotes</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s7_scan_title">Document scan</string>
+    <string name="s7_scan_original">Original</string>
+    <string name="s7_scan_color">Enhanced color</string>
+    <string name="s7_scan_capture_error">Could not process the photo</string>
+    <string name="s7_scan_save_error">Could not save PDF</string>
+    <string name="s7_scan_share_error">Could not share PDF</string>
+    <string name="s7_scan_saved">Saved to Files: %1$s</string>
+    <string name="s7_scan_text_pages">%1$d of %2$d pages contain searchable text</string>
+    <string name="s7_scan_partial_text">Some characters could not be embedded</string>
+    <string name="s7_scan_share">Share PDF</string>
+    <string name="s7_scan_empty">Capture the first page</string>
+    <string name="s7_scan_page">Page %1$d</string>
+    <string name="s7_scan_move_up">Move page up</string>
+    <string name="s7_scan_move_down">Move page down</string>
+    <string name="s7_scan_delete">Delete page</string>
+    <string name="s7_scan_add_page">Capture page</string>
+    <string name="s7_scan_save">Save PDF</string>
+    <string name="s7_scan_keep_page">Keep page</string>
+</resources>

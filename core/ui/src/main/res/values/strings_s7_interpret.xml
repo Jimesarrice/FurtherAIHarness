@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="interpret_languages">语言组合</string>
+    <string name="interpret_default_languages">默认语言组合</string>
+    <string name="interpret_pair_zh_en">中文 ↔ English</string>
+    <string name="interpret_pair_zh_ja">中文 ↔ 日本語</string>
+    <string name="interpret_pair_en_ja">English ↔ 日本語</string>
+    <string name="interpret_russian_unavailable">俄语暂不可用：当前同传识别模型不支持俄语。</string>
+    <string name="interpret_sensevoice_needed">此语言需要 SenseVoice。请在「模型下载」中安装。</string>
+    <string name="interpret_decoding">识别中…</string>
+    <string name="interpret_caption_direction">%1$s → %2$s</string>
+    <string name="interpret_caption_edit">校正原文</string>
+    <string name="interpret_caption_original">原文</string>
+    <string name="interpret_caption_edited">已校正</string>
+    <string name="interpret_caption_retranslating">正在重新翻译…</string>
+    <string name="interpret_caption_awaiting_retranslation">待重新翻译</string>
+    <string name="interpret_caption_edit_too_long">原文不能超过 %1$d 个字符。</string>
+    <string name="interpret_caption_speak">朗读这句译文</string>
+    <string name="interpret_caption_speech_stop">停止朗读</string>
+    <string name="interpret_caption_speech_loading">生成语音中，点按取消</string>
+    <string name="interpret_caption_speech_memory">内存不足，暂不能朗读。</string>
+    <string name="interpret_caption_speech_model">请在「设置 → 模型下载」中安装 Qwen3-TTS。</string>
+    <string name="interpret_caption_speech_failed">未能朗读这句译文。</string>
+</resources>

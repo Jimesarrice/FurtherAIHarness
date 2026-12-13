@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_ai_services">模型与助手</string>
+    <string name="settings_group_chat_media">对话与媒体</string>
+    <string name="settings_group_productivity">办公与自动化</string>
+    <string name="settings_group_files_storage">文件与存储</string>
+    <string name="settings_group_display_language">显示与语言</string>
+    <string name="settings_group_developer">开发与诊断</string>
+    <string name="settings_liquid_glass">液态玻璃</string>
+    <string name="settings_liquid_glass_summary">为部分输入栏与导航加上半透明底色和折光边缘。</string>
+    <string name="settings_provider_parameters">供应商生成参数</string>
+    <string name="settings_provider_parameters_location">选择供应商，打开编辑，再展开生成参数</string>
+    <string name="settings_modes_and_tools">模式与工具</string>
+    <string name="settings_mode_tools_location">在按模式配置的工具列表内搜索</string>
+    <string name="settings_geek_controls_location">位于极客模式分组</string>
+    <string name="settings_mcp_edit_location">打开 MCP 服务器，再编辑服务器</string>
+    <string name="settings_mcp_tools_location">打开 MCP 服务器，再选择管理工具</string>
+    <string name="settings_about_group">应用信息</string>
+</resources>

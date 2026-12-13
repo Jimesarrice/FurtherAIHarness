@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_deferred_prepare">停止并准备延后转写</string>
+    <string name="meeting_deferred_stopping">正在停止录音，等待当前已开始转写的片段处理完毕…</string>
+    <string name="meeting_deferred_title">延后本地转写？</string>
+    <plurals name="meeting_deferred_tail_scope"><item quantity="other">仅处理刚停止的这次录音中剩余的 %1$d 个片段，不处理旧缓存或其他会议。</item></plurals>
+    <string name="meeting_deferred_condition">Android 可在充电或系统判定设备空闲时安排执行。设备空闲不等于熄屏；不保证何时开始或完成。现有临时音频缓存可能等待更久。</string>
+    <string name="meeting_deferred_limits">仅在本机处理，不打开麦克风、不联网、不下载模型，也不自动重试。授权自停止录音起最多有效 24 小时；如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_confirm">确认登记延后转写</string>
+    <string name="meeting_deferred_dismiss">不登记</string>
+    <string name="meeting_deferred_close">关闭</string>
+    <string name="meeting_deferred_arming">正在核对登记状态…</string>
+    <plurals name="meeting_deferred_registered_scope"><item quantity="other">已为 %1$d 个片段接受登记，未确认转写结果。</item></plurals>
+    <string name="meeting_deferred_cancel_task">取消这项延后转写</string>
+    <string name="meeting_deferred_no_stop">未执行延后停止。如仍在录音，请使用普通「停止」。</string>
+    <string name="meeting_deferred_no_offer">录音已停止，未登记延后转写。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_stop_unconfirmed">无法确认录音是否已停止。请查看录音状态，并按需使用普通「停止」或手动重试。</string>
+    <string name="meeting_deferred_expired">这次录音的延后转写授权已失效或不再有效，未登记任务。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_active">已有有效的延后任务，未登记新任务。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_state_unconfirmed">无法验证或撤销先前的任务记录，未登记新任务。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_stale_cancel_unconfirmed">无法确认所有相关系统任务均已取消。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_unknown">无法确认系统登记位的归属，未取消未知任务，也未登记新任务。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_not_armed">未登记延后任务。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_arm_unconfirmed">无法确认登记或清理结果。请勿将其视为已登记或已完成。</string>
+    <string name="meeting_deferred_revoke_unconfirmed">未启用延后转写，但无法确认任务记录已撤销。</string>
+    <string name="meeting_deferred_registered">已接受登记，未确认转写结果。</string>
+    <string name="meeting_deferred_cancelled">已取消这项延后转写。如仍有缓存，可手动重试。</string>
+    <string name="meeting_deferred_cancel_unconfirmed">无法确认这项延后转写已取消。若仍可见，可再次尝试取消。</string>
+</resources>

@@ -1,0 +1,26 @@
+Further AI Harness native inference components
+
+The general Android runtime incorporates llama.cpp and ggml from ggml-org
+revision d3178706c44cca43ac5f4c37b60715f9aa254938, identified by archive SHA-256
+99ed1dabd75c957d0fcc70a23bde702f3cb4cf891e5c1914d544a131bfdf963e.
+Its MIT notices are in llama.cpp/. The OpenCL rotary embedding kernel carries
+an additional MIT copyright notice, Copyright (c) 2023 Jeffrey Quesnelle and
+Bowen Peng.
+
+The separate MobiInfer Qwen4 runtime uses IPADS-SAI/Mobiinfer-Android revision
+50485b2845b19a5317c88fd65a39500beb52fd57. Further AI Harness modifies the
+upstream sources with qwen4-wait-profile.patch, aih-chat.patch and
+qwen4-chat-tools.patch in engine/mobiinfer/native/. The pinned runtime uses the
+standard Qwen4 build profile. The original license and commercial-use terms,
+Android application license and third-party notices are in mobiinfer/.
+
+The general runtime uses Arm KleidiAI 1.32.0, and MobiInfer uses 1.24.0.
+Copyright (c) Arm Limited and contributors. See kleidiai/ for the applicable
+Apache-2.0 and BSD-3-Clause texts.
+
+The Android NDK supplies libc++_shared and the MobiInfer OpenMP runtime.
+See android-ndk/NOTICE.txt for the Android NDK and LLVM notices.
+
+Both runtimes contain ggml Hexagon DSP skeletons built with the Qualcomm
+Hexagon SDK 6.7.0.0 toolchain. FastRPC and OpenCL system runtime libraries are
+supplied by compatible devices.

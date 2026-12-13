@@ -1,0 +1,9 @@
+<resources>
+    <string name="chat_dictation_sensevoice_select">Fast whole-clip</string>
+    <string name="chat_dictation_sensevoice_actual">SenseVoice Fast</string>
+    <string name="chat_dictation_sensevoice_hint">Transcribes on this device after you stop. Clips over 30 seconds split at speech boundaries. Record up to 90 seconds.</string>
+    <string name="chat_dictation_sensevoice_start">Start fast dictation</string>
+    <string name="chat_dictation_sensevoice_assets">Install or redownload SenseVoice-Small and Silero VAD in Model downloads.</string>
+    <string name="chat_dictation_sensevoice_limit">Recording limit reached. Record again and tap Stop within 90 seconds.</string>
+    <string name="chat_dictation_sensevoice_failed">SenseVoice dictation did not complete.</string>
+</resources>

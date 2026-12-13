@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="stage"></canvas><script src="/scene.js"></script><script>
+'use strict';
+const canvas=document.getElementById('stage');
+const bytes64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s);};
+const packet=value=>{const result=VideoBridge.packet(JSON.stringify(value));if(result!=='ok')throw Error(result);};
+window.startVideoRun=async function(config){
+ let encoder;
+ try{
+  const {width,height,fps,durationUs,segments}=config;
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d',{alpha:false});
+  const glCanvas=document.createElement('canvas');glCanvas.width=width;glCanvas.height=height;
+  const images=new Map();
+  const stage={canvas,ctx,glCanvas,width,height,fps,duration:durationUs/1e6,segments,frame:0,time:0,
+   loadImage:async path=>{if(!images.has(path)){images.set(path,new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Cannot load project image: '+path));image.src='/project/'+path;}));}return images.get(path);}};
+  await document.fonts.ready;
+  if(typeof renderFrame!=='function')throw Error('scene.js must declare async function renderFrame(stage)');
+  packet({type:'capabilities',secureContext:isSecureContext,webCodecs:typeof VideoEncoder!=='undefined',webgl:!!document.createElement('canvas').getContext('webgl'),userAgent:navigator.userAgent});
+  const draw=async frame=>{stage.frame=frame;stage.time=frame/fps;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,width,height);ctx.save();try{await renderFrame(stage);}finally{ctx.restore();}};
+  if(config.mode==='frames'){
+   for(const frame of config.frames){await draw(frame);packet({type:'png',frame,data:canvas.toDataURL('image/png').split(',')[1]});}
+   packet({type:'done'});return;
+  }
+  if(!isSecureContext || typeof VideoEncoder==='undefined')throw Error('此系统WebView没有WebCodecs视频编码接口，请更新Android System WebView');
+  let selected=null;
+  for(const codec of ['avc1.64002a','avc1.42002a']){
+   const candidate={codec,width,height,framerate:fps,bitrate:config.bitrate,hardwareAcceleration:'prefer-hardware',latencyMode:'realtime',avc:{format:'avc'}};
+   const supported=await VideoEncoder.isConfigSupported(candidate);if(supported.supported){selected=supported.config;break;}
+  }
+  if(!selected)throw Error('设备编码器不支持请求的尺寸与帧率；请明确修改规格后重试');
+  let failed=null;let configured=false;
+  encoder=new VideoEncoder({output:(chunk,metadata)=>{
+   try{
+    if(metadata?.decoderConfig?.description){packet({type:'avcConfig',data:bytes64(new Uint8Array(metadata.decoderConfig.description))});configured=true;}
+    if(!configured)throw Error('Encoder did not provide AVC configuration');
+    const bytes=new Uint8Array(chunk.byteLength);chunk.copyTo(bytes);
+    packet({type:'chunk',timestamp:chunk.timestamp,key:chunk.type==='key',data:bytes64(bytes)});
+   }catch(error){failed=error;}
+  },error:error=>{failed=error;}});
+  encoder.configure(selected);
+  for(let frame=0;frame<config.frameCount;frame++){
+   if(failed)throw failed;
+   await draw(frame);
+   const timestamp=Math.floor(frame*1e6/fps);const duration=Math.floor((frame+1)*1e6/fps)-timestamp;
+   const vf=new VideoFrame(canvas,{timestamp,duration});
+   try{encoder.encode(vf,{keyFrame:frame%Math.max(1,fps*2)===0});}finally{vf.close();}
+   if(frame%16===15){await encoder.flush();if(failed)throw failed;packet({type:'progress',frame:frame+1});}
+  }
+  await encoder.flush();if(failed)throw failed;encoder.close();encoder=null;
+  packet({type:'done'});
+ }catch(error){try{encoder?.close();}catch(_){}try{packet({type:'error',message:String(error?.stack||error)});}catch(_){} }
+};
+</script></body></html>

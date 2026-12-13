@@ -1,0 +1,6 @@
+Harness APK Toolchain 1.0.0
+Native BusyBox, Android OpenJDK17, Android aapt2; D8/apksigner/android.jar and build helper are JVM/data assets, not ELF.
+Complete GPL/LGPL corresponding sources and Termux patches/build recipes accompany this APK as Harness-APK-Toolchain-1.0.0-sources.zip. Distribute that archive alongside this binary.
+Android platform/build tools are from Android SDK36/AOSP; Apache-2.0.
+libandroid-selinux: Public Domain, Android platform/external/selinux android-14.0.0_r11.
+OpenJDK licenses and third-party notices are also installed in runtime/legal.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="todo_widget_surface">#222327</color>
+    <color name="todo_widget_foreground">#F1F0F4</color>
+    <color name="todo_widget_secondary">#C4C3CC</color>
+</resources>

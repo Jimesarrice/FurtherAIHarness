@@ -1,0 +1,496 @@
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/llama_jni.cpp
+@@ -2048,6 +2048,25 @@
+ 
+ extern "C"
+ JNIEXPORT jint JNICALL
++Java_com_mobiinfer_demo_LlamaEngine_processChatRequestUtf8(
++        JNIEnv * env, jobject, jbyteArray request, jint n_predict) {
++    if (!g_moe_runtime || !request) {
++        env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), "A loaded Qwen4 runtime and UTF-8 request are required");
++        return 1;
++    }
++    try {
++        const auto text = read_utf8_bytes(env, request);
++        if (env->ExceptionCheck()) return 1;
++        g_moe_runtime->submitChatRequest(text, n_predict);
++        return 0;
++    } catch (const std::exception & e) {
++        throw_moe_chat_error(env, e, "Native chat request submission failed");
++        return 1;
++    }
++}
++
++extern "C"
++JNIEXPORT jint JNICALL
+ Java_com_mobiinfer_demo_LlamaEngine_processUserPromptUtf8(
+         JNIEnv * env, jobject, jbyteArray prompt, jint n_predict) {
+     if (!g_moe_runtime || !prompt) {
+@@ -2659,6 +2678,29 @@
+ 
+ extern "C"
+ JNIEXPORT jbyteArray JNICALL
++Java_com_mobiinfer_demo_LlamaEngine_generateNextChatEventUtf8(JNIEnv * env, jobject) {
++    if (!g_moe_runtime) {
++        env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), "A loaded Qwen4 runtime is required");
++        return nullptr;
++    }
++    try {
++        const auto event = g_moe_runtime->nextChatEvent();
++        if (event.empty()) return nullptr;
++        const auto size = static_cast<jsize>(event.size());
++        auto bytes = env->NewByteArray(size);
++        if (bytes) {
++            env->SetByteArrayRegion(bytes, 0, size, reinterpret_cast<const jbyte *>(event.data()));
++        }
++        if (env->ExceptionCheck()) g_moe_runtime->discardTurn();
++        return bytes;
++    } catch (const std::exception & e) {
++        throw_moe_chat_error(env, e, "Native chat generation failed");
++        return nullptr;
++    }
++}
++
++extern "C"
++JNIEXPORT jbyteArray JNICALL
+ Java_com_mobiinfer_demo_LlamaEngine_generateNextTokenUtf8(JNIEnv * env, jobject) {
+     if (!g_moe_runtime) {
+         env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), "A loaded MoE runtime is required");
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.cpp
+@@ -5,6 +5,7 @@
+ #include "speculative.h"
+ #include "q4-diag.h"
+ #include "chat.h"
++#include "qwen4_chat.h"
+ #include "log.h"
+ #include <nlohmann/json.hpp>
+ #include <algorithm>
+@@ -174,6 +175,56 @@
+     const bool benchmark = mobiinfer_benchmark_enabled();
+     bool qwen4 = false;
+     bool strict_text_turn = false;
++    bool json_chat_turn = false;
++    std::vector<std::string> chat_special_tokens;
++    std::unique_ptr<common_chat_parser_params> tool_parser;
++    std::string generated_chat;
++
++    const llama_vocab * vocab() const {
++        return llama_model_get_vocab(llama_get_model(server->get_llama_context()));
++    }
++
++    void prepare_text_task(server_task & task, const std::string & prompt, int context_limit) {
++        if (task.params.n_predict <= 0) {
++            throw Qwen4ChatLimitError("Qwen4 chat requires a positive output token limit");
++        }
++        // Use the same tokenizer and BOS/special-token flags as the server's CLI path.
++        auto prompts = tokenize_input_prompts(vocab(), nullptr, prompt, true, true);
++        task.tokens = std::move(prompts.front());
++        const int64_t required = int64_t(task.n_tokens()) + task.params.n_predict + 1;
++        if (required > context_limit) {
++            context_truncated = true;
++            throw Qwen4ChatLimitError("Qwen4 context limit exceeded: prompt " + std::to_string(task.n_tokens()) +
++                                     " + output " + std::to_string(task.params.n_predict) +
++                                     " + 1 reserved token exceeds " + std::to_string(context_limit));
++        }
++    }
++
++    void post_completion(server_task && task, bool strict_text) {
++        auto next_reader = std::make_unique<server_response_reader>(server->get_response_reader());
++        task.id = next_reader->get_new_id();
++        request_start = ggml_time_ms();
++        next_reader->post_task(std::move(task));
++        reader = std::move(next_reader);
++        strict_text_turn = strict_text;
++        last_performance_stats = {0.0, 0.0, 0.0, 0.0, 0.0};
++        first_token = 0;
++        cache_prompt = true;
++    }
++
++    void record_final(const server_task_result_cmpl_final & final) {
++        last_performance_stats = {
++            final.timings.prompt_ms,
++            static_cast<double>(final.timings.prompt_n),
++            final.timings.predicted_ms,
++            static_cast<double>(final.timings.predicted_n),
++            final.timings.vision_encode_ms
++        };
++        context_truncated = final.truncated;
++        if (strict_text_turn && final.truncated) {
++            throw Qwen4ChatLimitError("Qwen4 generation reached the context limit");
++        }
++    }
+ 
+     bool failed() {
+         std::lock_guard<std::mutex> lock(failure_mutex);
+@@ -244,7 +295,7 @@
+ 
+     void discard_turn() {
+         if (!reader) return;
+-        messages.pop_back();  // The active user message has no completed answer.
++        if (!json_chat_turn) messages.pop_back();  // Legacy turn has no completed answer.
+         cache_prompt = false;
+         clear_completion();
+     }
+@@ -255,6 +306,9 @@
+         reasoning_started = false;
+         reasoning_closed = false;
+         strict_text_turn = false;
++        json_chat_turn = false;
++        tool_parser.reset();
++        generated_chat.clear();
+         reader.reset();
+     }
+ };
+@@ -1413,21 +1467,7 @@
+             ? impl->benchmark_max_tokens : n_predict;
+     const bool strict_text = impl->qwen4 && !impl->benchmark && !meta.has_mtmd && impl->files.empty();
+     if (strict_text) {
+-        if (task.params.n_predict <= 0) {
+-            throw Qwen4ChatLimitError("Qwen4 chat requires a positive output token limit");
+-        }
+-        const auto * model = llama_get_model(impl->server->get_llama_context());
+-        // Use the same tokenizer and BOS/special-token flags as the server's CLI path.
+-        auto prompts = tokenize_input_prompts(llama_model_get_vocab(model), nullptr, formatted.prompt, true, true);
+-        task.tokens = std::move(prompts.front());
+-        // Leave one token of headroom for the server's context cutoff.
+-        const int64_t required = int64_t(task.n_tokens()) + task.params.n_predict + 1;
+-        if (required > meta.slot_n_ctx) {
+-            impl->context_truncated = true;
+-            throw Qwen4ChatLimitError("Qwen4 context limit exceeded: prompt " + std::to_string(task.n_tokens()) +
+-                                    " + output " + std::to_string(task.params.n_predict) +
+-                                    " + 1 reserved token exceeds " + std::to_string(meta.slot_n_ctx));
+-        }
++        impl->prepare_text_task(task, formatted.prompt, meta.slot_n_ctx);
+     } else {
+         task.cli = true;
+         task.cli_prompt = formatted.prompt;
+@@ -1440,25 +1480,139 @@
+     task.params.speculative = impl->params.speculative;
+     task.params.chat_parser_params = common_chat_parser_params(formatted);
+     if (!formatted.parser.empty()) task.params.chat_parser_params.parser.load(formatted.parser);
+-    auto reader = std::make_unique<server_response_reader>(impl->server->get_response_reader());
+-    task.id = reader->get_new_id();
+     // Allocate history space before posting; publish the user turn only after it succeeds.
+     impl->messages.reserve(impl->messages.size() + 1);
+-    impl->request_start = ggml_time_ms();
+-    reader->post_task(std::move(task));
++    impl->post_completion(std::move(task), strict_text);
+     impl->messages.push_back(std::move(user));
+-    impl->reader = std::move(reader);
+-    impl->strict_text_turn = strict_text;
+     impl->pending_media.clear();
+-    impl->last_performance_stats = {0.0, 0.0, 0.0, 0.0, 0.0};
+-    impl->first_token = 0;
+-    impl->cache_prompt = true;
+     if (use_benchmark_prompt) ++impl->benchmark_turn_idx;
+     LOGi("MoE runtime: request: vision=%s dspark=%d images=%zu max_tokens=%d",
+          impl->vision_htp ? "HTP" : "CPU", impl->dspark, impl->files.size(), n_predict);
+ }
+ 
++void MiniCPM47Runtime::submitChatRequest(const std::string & request, int n_predict) {
++    impl->check_worker();
++    if (impl->reader) throw std::runtime_error("A completion is already active");
++    impl->context_truncated = false;
++    if (!impl->qwen4 || impl->benchmark) {
++        throw std::runtime_error("Structured chat requires the Qwen4 application runtime");
++    }
++    const auto meta = impl->server->get_meta();
++    if (meta.has_mtmd || !impl->files.empty() || !meta.chat_params.use_jinja) {
++        throw std::runtime_error("Structured chat requires a text-only Qwen4 Jinja runtime");
++    }
++    if (impl->chat_special_tokens.empty()) impl->chat_special_tokens = qwen4_chat::special_tokens(impl->vocab());
++    auto inputs = qwen4_chat::parse_request(request, impl->chat_special_tokens);
++    inputs.enable_thinking = impl->thinking;
++    const bool has_tools = !inputs.tools.empty();
++    if (has_tools && n_predict > 2048) {
++        throw Qwen4ChatLimitError("Qwen4 tool chat permits at most 2048 output tokens");
++    }
++    const auto formatted = common_chat_templates_apply(meta.chat_params.tmpls.get(), inputs);
++    if (has_tools && (formatted.grammar.empty() || formatted.parser.empty() ||
++                      formatted.format != COMMON_CHAT_FORMAT_PEG_NATIVE)) {
++        throw std::runtime_error("The Qwen4 template did not provide a native tool parser");
++    }
++
++    server_task task(SERVER_TASK_TYPE_COMPLETION);
++    task.params.n_predict = n_predict;
++    impl->prepare_text_task(task, formatted.prompt, has_tools ? std::min(meta.slot_n_ctx, 32768) : meta.slot_n_ctx);
++    task.params.stream = true;
++    task.params.cache_prompt = impl->cache_prompt;
++    task.params.timings_per_token = true;
++    task.params.sampling = impl->params.sampling;
++    task.params.speculative = impl->params.speculative;
++    task.params.chat_parser_params = common_chat_parser_params(formatted);
++    task.params.chat_parser_params.reasoning_format = inputs.reasoning_format;
++    task.params.chat_parser_params.parse_tool_calls = has_tools;
++    if (!formatted.parser.empty()) task.params.chat_parser_params.parser.load(formatted.parser);
++
++    const auto * vocab = impl->vocab();
++    auto & sampling = task.params.sampling;
++    sampling.generation_prompt = formatted.generation_prompt;
++    task.params.antiprompt = formatted.additional_stops;
++    auto preserved = formatted.preserved_tokens;
++    // A detected marker can include a newline and thus tokenize to several ids.
++    // Preserve Qwen4's vocabulary control tokens even in that case.
++    preserved.insert(preserved.end(), {"<think>", "</think>", "<tool_call>", "</tool_call>"});
++    for (const auto & piece : preserved) {
++        const auto ids = common_tokenize(vocab, piece, false, true);
++        if (ids.size() == 1) sampling.preserved_tokens.insert(ids.front());
++    }
++    // The server sampler uses these tags to suspend lazy grammar during thinking.
++    if (!formatted.thinking_start_tag.empty() && !formatted.thinking_end_tag.empty()) {
++        sampling.reasoning_budget_start = common_tokenize(vocab, formatted.thinking_start_tag, false, true);
++        sampling.reasoning_budget_end = common_tokenize(vocab, formatted.thinking_end_tag, false, true);
++        sampling.reasoning_budget_forced = sampling.reasoning_budget_end;
++    }
++    std::unique_ptr<common_chat_parser_params> tool_parser;
++    if (has_tools) {
++        sampling.grammar = common_grammar(COMMON_GRAMMAR_TYPE_TOOL_CALLS, formatted.grammar);
++        sampling.grammar_lazy = formatted.grammar_lazy;
++        sampling.grammar_triggers = formatted.grammar_triggers;
++        for (auto & trigger : sampling.grammar_triggers) {
++            if (trigger.type != COMMON_GRAMMAR_TRIGGER_TYPE_WORD) continue;
++            const auto ids = common_tokenize(vocab, trigger.value, false, true);
++            if (ids.size() == 1 && sampling.preserved_tokens.count(ids.front())) {
++                trigger.type = COMMON_GRAMMAR_TRIGGER_TYPE_TOKEN;
++                trigger.token = ids.front();
++            }
++        }
++        tool_parser = std::make_unique<common_chat_parser_params>(task.params.chat_parser_params);
++    }
++    impl->post_completion(std::move(task), true);
++    impl->json_chat_turn = true;
++    impl->tool_parser = std::move(tool_parser);
++}
++
++static json chat_delta_event(const std::vector<common_chat_msg_diff> & diffs) {
++    std::string text;
++    std::string reasoning;
++    for (const auto & diff : diffs) {
++        text += diff.content_delta;
++        reasoning += diff.reasoning_content_delta;
++    }
++    auto event = json::object();
++    if (!text.empty()) event["text"] = std::move(text);
++    if (!reasoning.empty()) event["reasoning"] = std::move(reasoning);
++    return event;
++}
++
++std::string MiniCPM47Runtime::nextChatEvent() {
++    if (!impl->reader) return {};
++    if (!impl->json_chat_turn) throw std::runtime_error("A legacy completion is active");
++    try {
++        impl->check_worker();
++        while (auto result = impl->reader->next([this] { return impl->failed(); })) {
++            if (result->is_error()) throw std::runtime_error("Native generation failed");
++            if (const auto * partial = dynamic_cast<server_task_result_cmpl_partial *>(result.get())) {
++                if (impl->tool_parser) impl->generated_chat += partial->content;
++                auto event = chat_delta_event(partial->oaicompat_msg_diffs);
++                if (!event.empty()) return event.dump();
++            }
++            if (const auto * final = dynamic_cast<server_task_result_cmpl_final *>(result.get())) {
++                impl->record_final(*final);
++                auto event = chat_delta_event(final->oaicompat_msg_diffs);
++                if (impl->tool_parser && !final->oaicompat_msg.tool_calls.empty()) {
++                    impl->generated_chat += final->content;
++                    auto calls = qwen4_chat::complete_calls(*impl->tool_parser, impl->generated_chat);
++                    if (!calls.is_null()) event["tool_calls"] = std::move(calls);
++                }
++                const auto encoded = event.empty() ? std::string() : event.dump();
++                impl->clear_completion();
++                return encoded;
++            }
++        }
++        impl->check_worker();
++        throw std::runtime_error("Native generation ended without a final result");
++    } catch (...) {
++        impl->discard_turn();
++        throw;
++    }
++}
++
+ std::string MiniCPM47Runtime::next(bool & done) try {
++    if (impl->json_chat_turn) throw std::runtime_error("A structured completion is active");
+     done = false;
+     if (!impl->reader) { done = true; return {}; }
+     impl->check_worker();
+@@ -1495,17 +1649,7 @@
+             }
+         }
+         if (auto * final = dynamic_cast<server_task_result_cmpl_final *>(result.get())) {
+-            impl->last_performance_stats = {
+-                final->timings.prompt_ms,
+-                static_cast<double>(final->timings.prompt_n),
+-                final->timings.predicted_ms,
+-                static_cast<double>(final->timings.predicted_n),
+-                final->timings.vision_encode_ms
+-            };
+-            impl->context_truncated = final->truncated;
+-            if (impl->strict_text_turn && final->truncated) {
+-                throw Qwen4ChatLimitError("Qwen4 generation reached the context limit");
+-            }
++            impl->record_final(*final);
+             if (impl->benchmark) {
+                 const int64_t wall = ggml_time_ms() - impl->request_start;
+                 const int64_t ttft = impl->first_token ? impl->first_token - impl->request_start : -1;
+@@ -1533,11 +1677,14 @@
+     done = true;
+     return {};
+ } catch (...) {
+-    impl->discard_turn();
++    if (!impl->json_chat_turn) impl->discard_turn();
+     throw;
+ }
+ 
+-void MiniCPM47Runtime::cancel() { impl->finish(); }
++void MiniCPM47Runtime::cancel() {
++    if (impl->json_chat_turn) impl->discard_turn();
++    else impl->finish();
++}
+ 
+ void MiniCPM47Runtime::discardTurn() { impl->discard_turn(); }
+ 
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h
+--- a/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/minicpm47_runtime.h
+@@ -58,6 +58,10 @@
+     void setSystemPrompt(const std::string & text);
+     void addImage(const uint8_t * data, size_t size);
+     void submit(const std::string & text, int n_predict);
++    // Text-only Qwen4 request with a complete, caller-owned transcript.
++    void submitChatRequest(const std::string & request, int n_predict);
++    // A nonempty JSON event, or an empty string on clean end of stream.
++    std::string nextChatEvent();
+     std::string next(bool & done);
+     void cancel();
+     void discardTurn();
+diff --git a/Android-App/MobiInfer-Android/app/src/main/cpp/qwen4_chat.h b/Android-App/MobiInfer-Android/app/src/main/cpp/qwen4_chat.h
+new file mode 100644
+--- /dev/null
++++ b/Android-App/MobiInfer-Android/app/src/main/cpp/qwen4_chat.h
+@@ -0,0 +1,123 @@
++#pragma once
++
++#include "chat-peg-parser.h"
++#include "chat.h"
++#include <nlohmann/json.hpp>
++
++namespace qwen4_chat {
++
++inline std::vector<std::string> special_tokens(const llama_vocab * vocab) {
++    std::vector<std::string> tokens;
++    for (llama_token id = 0; id < llama_vocab_n_tokens(vocab); ++id) {
++        // Match the classes recognized by the native tokenizer with parse_special=true.
++        if (llama_vocab_get_attr(vocab, id) &
++                (LLAMA_TOKEN_ATTR_CONTROL | LLAMA_TOKEN_ATTR_USER_DEFINED | LLAMA_TOKEN_ATTR_UNKNOWN)) {
++            const char * text = llama_vocab_get_text(vocab, id);
++            if (text && *text) tokens.emplace_back(text);
++        }
++    }
++    return tokens;
++}
++
++inline void check_string(const std::string & value, const std::vector<std::string> & special) {
++    for (const auto & token : special) {
++        if (value.find(token) != std::string::npos) {
++            throw std::invalid_argument("Chat request contains a reserved model token");
++        }
++    }
++}
++
++inline void check_strings(const json & value, const std::vector<std::string> & special) {
++    if (value.is_string()) {
++        check_string(value.get_ref<const std::string &>(), special);
++    } else if (value.is_array() || value.is_object()) {
++        for (auto it = value.begin(); it != value.end(); ++it) {
++            if (value.is_object()) check_string(it.key(), special);
++            check_strings(*it, special);
++        }
++    }
++}
++
++inline common_chat_templates_inputs parse_request(const std::string & request,
++                                                  const std::vector<std::string> & special) {
++    const auto body = json::parse(request);
++    const auto & messages = body.at("messages");
++    if (!messages.is_array() || messages.empty()) {
++        throw std::invalid_argument("Expected a non-empty messages array");
++    }
++    check_strings(messages, special);
++    for (const auto & message : messages) {
++        const std::string role = message.at("role");
++        const bool assistant = role == "assistant";
++        if (!assistant && role != "user" && role != "tool" && role != "system" && role != "developer") {
++            throw std::invalid_argument("Unsupported chat message role");
++        }
++        if (message.contains("content")) {
++            const auto & content = message.at("content");
++            if (!content.is_string() && !(assistant && content.is_null())) {
++                throw std::invalid_argument("This endpoint requires text messages");
++            }
++        } else if (!assistant || !message.contains("tool_calls")) {
++            throw std::invalid_argument("Chat message is missing content");
++        }
++        if (!message.contains("tool_calls")) continue;
++        const auto & calls = message.at("tool_calls");
++        if (!assistant || !calls.is_array()) {
++            throw std::invalid_argument("Expected an assistant tool_calls array");
++        }
++        for (const auto & call : calls) {
++            const auto & name = call.at("function").at("name").get_ref<const std::string &>();
++            const auto args = json::parse(call.at("function").at("arguments").get_ref<const std::string &>());
++            if (name.empty() || name.find_first_of("<>\r\n") != std::string::npos || !args.is_object()) {
++                throw std::invalid_argument("Invalid historical function call");
++            }
++            // The argument string is itself JSON and can contain a second level of escapes.
++            check_strings(args, special);
++            for (auto it = args.begin(); it != args.end(); ++it) {
++                if (it.key().find_first_of("<>\r\n") != std::string::npos ||
++                    (it->is_string() && it->get_ref<const std::string &>().find("</parameter>") != std::string::npos)) {
++                    throw std::invalid_argument("Historical argument contains a Qwen4 tool delimiter");
++                }
++            }
++        }
++    }
++
++    const auto tools = body.value("tools", json::array());
++    if (!tools.is_array()) throw std::invalid_argument("Expected a tools array");
++    check_strings(tools, special);
++    for (const auto & tool : tools) {
++        const auto & function = tool.at("function");
++        const auto & name = function.at("name").get_ref<const std::string &>();
++        if (name.empty() || name.find_first_of("<>\r\n") != std::string::npos || !function.at("parameters").is_object()) {
++            throw std::invalid_argument("Invalid function definition");
++        }
++    }
++
++    common_chat_templates_inputs inputs;
++    inputs.messages = common_chat_msgs_parse_oaicompat(messages);
++    inputs.tools = common_chat_tools_parse_oaicompat(tools);
++    inputs.parallel_tool_calls = true;
++    inputs.reasoning_format = COMMON_REASONING_FORMAT_DEEPSEEK;
++    return inputs;
++}
++
++inline json complete_calls(const common_chat_parser_params & params, const std::string & generated) {
++    // The server's streaming parser uses lenient PEG even at EOF. Its mapper
++    // can close partial JSON while a function or tool envelope is still open.
++    common_peg_parse_context ctx(params.generation_prompt + generated);
++    const auto match = params.parser.parse(ctx);
++    if (!match.success() || match.end != ctx.input.size()) return nullptr;
++
++    common_chat_msg parsed;
++    common_chat_peg_mapper(parsed).from_ast(ctx.ast, match);
++    if (parsed.tool_calls.empty()) return nullptr;
++
++    auto calls = json::array();
++    for (const auto & call : parsed.tool_calls) {
++        if (call.name.empty() || !json::parse(call.arguments, nullptr, false).is_object()) return nullptr;
++        calls.push_back({{"name", call.name}, {"arguments", call.arguments}});
++    }
++    return calls;
++}
++
++} // namespace qwen4_chat

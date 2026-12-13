@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="synthetic_dictation_diagnostic_title">合成听写自检</string>
+    <string name="synthetic_dictation_diagnostic_description">仅使用合成测试数据，不录音、不联网。</string>
+    <string name="synthetic_dictation_diagnostic_run">运行自检</string>
+    <string name="synthetic_dictation_diagnostic_ready">尚未运行</string>
+    <string name="synthetic_dictation_diagnostic_running">正在运行自检</string>
+    <string name="synthetic_dictation_diagnostic_passed">自检通过</string>
+    <string name="synthetic_dictation_diagnostic_failed">自检失败</string>
+</resources>

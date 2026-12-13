@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_upload_title">Local content sharing</string>
+    <string name="privacy_upload_allow">Allow by default</string>
+    <string name="privacy_upload_ask">Approve every time</string>
+    <string name="privacy_upload_local_only">On-device processing only</string>
+    <string name="privacy_upload_unselected">The app default lets online models receive local content and asks before tools send it. Choose Allow by default to also allow routine tool sends.</string>
+    <string name="privacy_upload_allow_description">Allow local content to be sent to online models and by routine online tools. Tool action approvals, system permissions, and per-request confirmation for sensitive destinations still apply.</string>
+    <string name="privacy_upload_ask_description">Ask for each destination before sending local content to an online model or through an online tool.</string>
+    <string name="privacy_upload_local_only_description">Keep local content on this device. Block sends to online models and through online tools.</string>
+    <string name="privacy_upload_title_and_reply">Local content: %1$s\nReceiving model: %2$s\nAllow this model to title the chat and reply? These may be separate requests. If you entered text, the title request excludes attachments.</string>
+    <string name="privacy_upload_model_approval">Local content: %1$s
+Receiving model: %2$s
+Allow this send?</string>
+    <string name="privacy_tool_restricted">Tool %1$s has no authorization to send local content. Choose a privacy setting or allow this send when asked.</string>
+</resources>

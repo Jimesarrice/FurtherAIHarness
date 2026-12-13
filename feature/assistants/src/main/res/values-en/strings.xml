@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistants_new">New assistant</string>
+    <string name="assistants_empty">No assistants yet. Create one, or let the app seed the five presets on first launch.</string>
+    <string name="assistants_other_section">Other assistants</string>
+    <string name="assistants_delete">Delete</string>
+    <string name="assistants_delete_label">Delete \"%1$s\"</string>
+    <string name="assistants_delete_title">Delete assistant</string>
+    <string name="assistants_delete_message">Delete \"%1$s\"?</string>
+    <string name="assistants_tool_count">%1$d tools</string>
+    <string name="assistants_error_name">Assistant name is required</string>
+    <string name="assistants_error_prompt">System prompt is required</string>
+    <string name="assistants_error_context">Context limit must be between 1024 and 1048576</string>
+    <string name="assistants_error_load">Failed to load assistants</string>
+    <string name="assistants_error_save">Save failed; please retry</string>
+    <string name="assistants_import">Import</string>
+    <string name="assistants_export">Export</string>
+    <string name="assistants_export_empty">No assistants to export</string>
+    <string name="assistants_exported">Assistant backup exported</string>
+    <string name="assistants_imported">Imported %1$d assistant(s)</string>
+    <string name="assistants_import_partial">Imported %1$d assistant(s), skipped %2$d invalid record(s)</string>
+    <string name="assistants_import_failed">Import failed: not a valid assistant backup</string>
+    <string name="assistants_export_failed">Export failed; please retry</string>
+
+    <string name="assistant_new_title">New assistant</string>
+    <string name="assistant_edit_title">Edit assistant</string>
+    <string name="assistant_name">Name</string>
+    <string name="assistant_prompt">System prompt</string>
+    <string name="assistant_tokens">Estimated %1$d tokens (heuristic before save)</string>
+    <string name="assistant_identity_section">Identity and prompt</string>
+    <string name="assistant_model_section">Default model and reasoning</string>
+    <string name="assistant_default_model">Default model</string>
+    <string name="assistant_model_unavailable">Selected model unavailable</string>
+    <string name="assistant_default_model_title">Select default model</string>
+    <string name="assistant_none">Not set</string>
+    <string name="assistant_thinking">Default thinking level</string>
+    <string name="assistant_context">Context limit (tokens)</string>
+    <string name="assistant_tools">Enabled tools</string>
+</resources>

@@ -1,0 +1,197 @@
+﻿工具 ID,分类,Category,名称,Name,用途,Purpose,标准与极客默认候选,在线极简基线,端侧极简基线,Qwen4 Mobi 模型名单,注册条件与模式说明
+calculate,问答与检索,Answers and search,计算,Calculator,表达式求值,Evaluate a mathematical expression.,是,是,是,是,
+datetime,问答与检索,Answers and search,日期与时间,Date and time,查询日期时间或换算时区,Get the time or convert time zones.,是,是,是,是,
+web_search,问答与检索,Answers and search,网络搜索,Web search,搜索公开网页与时效信息,Search public pages for current information.,是,,,是,
+read_url,问答与检索,Answers and search,读取网页,Read web page,读取指定链接的正文,Read the contents of a link.,是,是,是,是,
+library_search,问答与检索,Answers and search,搜索资料库,Search library,按关键词查找工作区资料,Find workspace materials by keyword.,是,是,是,是,
+semantic_search,问答与检索,Answers and search,语义搜索,Semantic search,按含义搜索已索引资料,Find indexed materials by meaning.,是,是,是,,
+translate,问答与检索,Answers and search,翻译,Translate,按语言和所选路线翻译文本,Translate text through the available route.,是,是,是,是,
+doc_read,文档与表格,Documents and spreadsheets,读取文档,Read document,读取工作区文档内容,Read workspace document content.,是,是,是,是,
+doc_write,文档与表格,Documents and spreadsheets,创建文档,Create document,在工作区保存文档,Save a new workspace document.,是,是,是,是,
+doc_edit,文档与表格,Documents and spreadsheets,编辑文档,Edit document,更新工作区文档内容,Update workspace document content.,是,是,是,是,
+doc_export,文档与表格,Documents and spreadsheets,导出文档,Export document,将工作区文档排版导出,Export a formatted workspace document.,是,是,,是,
+doc_parse,文档与表格,Documents and spreadsheets,解析文档,Parse document,提取文档正文，按设置选择解析路线,Extract text using the configured parsing route.,是,,,,
+doc_scan,文档与表格,Documents and spreadsheets,扫描纸质文档,Scan document,打开扫描流程制作 PDF,Open the document scanner to create a PDF.,是,,,,
+text_diff,文档与表格,Documents and spreadsheets,文本对照,Compare text,比较两个文本的改动,Find changes between two texts.,是,,,,
+office_read,文档与表格,Documents and spreadsheets,读取 Office 文档,Read Office document,读取 Office 文档的内容或结构,Read Office document content or structure.,是,,,是,
+office_replace,文档与表格,Documents and spreadsheets,替换 Office 文本,Replace Office text,在 Office 文档中查找并替换文本,Find and replace text in an Office document.,是,,,是,
+office_fill_template,文档与表格,Documents and spreadsheets,填充文档模板,Fill document template,将数据填入 Office 文档模板,Populate an Office document template.,是,,,是,
+office_table_edit,文档与表格,Documents and spreadsheets,编辑文档表格,Edit document table,读取或修改文档表格,Read or update a document table.,是,,,是,
+office_insert,文档与表格,Documents and spreadsheets,插入文档内容,Insert document content,向 Office 文档插入内容,Insert content into an Office document.,是,,,是,
+office_review_read,文档与表格,Documents and spreadsheets,读取修订与批注,Read document review,查看 Office 文档修订信息,Inspect Office revisions and comments.,是,,,是,
+office_open_external,文档与表格,Documents and spreadsheets,打开 Office 文件,Open Office file,在系统选择的应用中打开文件,Open the file in an external Office app.,是,,,,
+xlsx_read_range,文档与表格,Documents and spreadsheets,读取工作表区域,Read spreadsheet range,读取指定单元格区域,Read cells in a workbook range.,是,,,是,
+xlsx_write_range,文档与表格,Documents and spreadsheets,写入工作表区域,Write spreadsheet range,更新指定单元格区域,Update cells in a workbook range.,是,,,是,
+xlsx_append_rows,文档与表格,Documents and spreadsheets,追加工作表行,Append spreadsheet rows,在工作表末尾追加数据,Append rows to a worksheet.,是,,,是,
+xlsx_fill_template,文档与表格,Documents and spreadsheets,填充工作簿模板,Fill workbook template,将数据填入 XLSX 模板,Populate an XLSX template.,是,,,是,
+pptx_read,文档与表格,Documents and spreadsheets,读取幻灯片,Read presentation,读取 PPTX 内容与结构,Read PPTX content and structure.,是,,,是,
+pptx_replace,文档与表格,Documents and spreadsheets,替换幻灯片文本,Replace slide text,更新 PPTX 中的文字,Replace text in a PPTX file.,是,,,是,
+pptx_fill_template,文档与表格,Documents and spreadsheets,填充演示模板,Fill presentation template,将数据填入 PPTX 模板,Populate a PPTX template.,是,,,是,
+pptx_duplicate_slide,文档与表格,Documents and spreadsheets,复制幻灯片,Duplicate slide,在演示文稿中复制指定页面,Duplicate a slide in a presentation.,是,,,是,
+pdf_merge,文档与表格,Documents and spreadsheets,合并 PDF,Merge PDFs,按顺序合并多个 PDF,Combine PDF files in order.,是,,,是,
+pdf_split,文档与表格,Documents and spreadsheets,拆分 PDF,Split PDF,将指定页面拆成独立文件,Extract selected pages into separate files.,是,,,是,
+pdf_annotate,文档与表格,Documents and spreadsheets,批注 PDF,Annotate PDF,向 PDF 添加批注,Add annotations to a PDF.,是,,,是,
+pdf_form_fill,文档与表格,Documents and spreadsheets,填写 PDF 表单,Fill PDF form,查看或填写 PDF 表单字段,Inspect or fill PDF form fields.,是,,,是,
+pdf_sign,文档与表格,Documents and spreadsheets,签署 PDF,Sign PDF,通过应用的签署流程为 PDF 签名,Sign a PDF through the app workflow.,是,,,,
+pdf_ocr_layer,文档与表格,Documents and spreadsheets,添加 PDF 文字层,Add PDF text layer,为扫描 PDF 添加可搜索的文字,Make a scanned PDF searchable.,是,,,,
+print_document,文档与表格,Documents and spreadsheets,打印文档,Print document,打开系统 PDF 打印界面,Open the system print interface for a PDF.,是,,,,
+file_read,文件与存储,Files and storage,读取文件,Read file,读取授权路径的文本文件,Read a text file at an authorized path.,是,,,是,
+file_write,文件与存储,Files and storage,写入文件,Write file,将文本保存到授权路径,Save text to an authorized path.,是,,,,
+file_list,文件与存储,Files and storage,列出文件,List files,查看目录中的文件,List files in a directory.,是,,,是,
+file_search,文件与存储,Files and storage,搜索文件,Search files,检索已索引的路径和正文,Search indexed paths and file content.,是,,,,
+file_duplicates,文件与存储,Files and storage,查找重复文件,Find duplicate files,按内容寻找重复文件,Find files with duplicate content.,是,,,,
+file_stat,文件与存储,Files and storage,查看文件属性,File properties,检查大小、修改时间等属性,Inspect file size and modification time.,是,,,,
+file_hash,文件与存储,Files and storage,计算文件哈希,Hash file,生成文件校验摘要,Calculate the checksum of a file.,是,,,,
+file_read_range,文件与存储,Files and storage,分段读取文件,Read file range,读取文件的指定范围,Read a specific range from a file.,是,,,,
+file_read_binary,文件与存储,Files and storage,读取二进制文件,Read binary file,读取文件的二进制内容,Read binary file content.,是,,,,
+file_write_range,文件与存储,Files and storage,写入指定范围,Write file range,修改文件中的指定范围,Modify a specific range in a file.,是,,,,
+file_mkdir,文件与存储,Files and storage,创建目录,Create folder,在授权位置创建目录,Create a folder at an authorized location.,是,,,,
+file_move,文件与存储,Files and storage,移动文件,Move file,将文件移动至目标路径,Move a file to a destination.,是,,,,
+file_copy,文件与存储,Files and storage,复制文件,Copy file,将文件复制到目标路径,Copy a file to a destination.,是,,,,
+file_rename,文件与存储,Files and storage,重命名文件,Rename file,修改文件名,Change the name of a file.,是,,,,
+file_delete,文件与存储,Files and storage,移到回收站,Move file to trash,将文件移入应用回收站,Move a file to the app trash.,是,,,,
+file_restore,文件与存储,Files and storage,恢复文件,Restore file,根据撤销凭据恢复文件,Restore a file using its undo token.,是,,,,
+file_zip,文件与存储,Files and storage,压缩文件,Create ZIP archive,把文件打包为 ZIP,Package files into a ZIP archive.,是,,,,
+file_unzip,文件与存储,Files and storage,解压文件,Extract ZIP archive,解压 ZIP 内容到指定位置,Extract a ZIP archive to a destination.,是,,,,
+archive_inspect,文件与存储,Files and storage,查看压缩包,Inspect archive,列出压缩包内容,List files in an archive.,是,,,,
+archive_plan,文件与存储,Files and storage,预览目录归档,Plan directory archive,生成归档操作清单,Preview a directory archive operation.,是,,,,
+archive_apply,文件与存储,Files and storage,执行目录归档,Apply directory archive,按已准备的计划归档,Apply a prepared directory archive plan.,是,,,,
+archive_undo,文件与存储,Files and storage,撤销目录归档,Undo directory archive,恢复已归档目录,Restore a directory after archiving.,是,,,,
+rename_plan,文件与存储,Files and storage,预览批量重命名,Plan batch rename,生成旧名与新名对照表,Preview the old and new names.,是,,,,
+rename_apply,文件与存储,Files and storage,执行批量重命名,Apply batch rename,按已准备的计划修改文件名,Apply a prepared rename plan.,是,,,,
+rename_undo,文件与存储,Files and storage,撤销批量重命名,Undo batch rename,恢复批量改名前的文件名,Restore names after a batch rename.,是,,,,
+trash_list,文件与存储,Files and storage,查看回收站,List trash,列出回收站项目,List items in the trash.,是,,,,
+trash_purge,文件与存储,Files and storage,清理过期回收站,Purge expired trash,按策略清理符合条件的项目,Purge eligible trash items.,是,,,,
+trash_purge_now,文件与存储,Files and storage,永久删除项目,Delete trash item permanently,立即清理所选回收站项目,Permanently delete a trash item.,是,,,,
+trash_empty,文件与存储,Files and storage,清空回收站,Empty trash,确认清单后清空指定分区,Empty a trash partition after review.,是,,,,
+path_resolve,文件与存储,Files and storage,解析文件路径,Resolve file path,解析工作区或授权路径,Resolve a workspace or authorized path.,是,,,,
+storage_diagnostics,文件与存储,Files and storage,存储诊断,Storage diagnostics,检查共享存储的实际可访问性,Check shared storage accessibility.,是,,,,
+app_storage_usage,文件与存储,Files and storage,应用存储占用,App storage usage,按类别统计应用占用空间,Report app storage by category.,是,,,,
+app_cache_clear,文件与存储,Files and storage,清理应用缓存,Clear app cache,预览并清理可释放的缓存,Preview and clear reclaimable app cache.,是,,,,
+cloud_quota_status,文件与存储,Files and storage,云解析配额,Cloud parsing quota,查看云解析用量和限制,Check cloud parsing usage and limits.,是,,,,
+index_build,文件与存储,Files and storage,建立文件索引,Build file index,为本地文件构建全文索引,Build a full-text index of local files.,是,,,,
+index_status,文件与存储,Files and storage,文件索引状态,File index status,查看索引范围和进度,Check indexing scope and progress.,是,,,,
+index_explain,文件与存储,Files and storage,文件索引诊断,Explain file index,查看索引跳过或排除原因,See why indexing skipped or excluded files.,是,,,,
+saf_pick,文件与存储,Files and storage,选择系统文件,Pick system file,通过系统选择器授权一个文件,Authorize an individual file through the system picker.,是,,,,
+saf_read,文件与存储,Files and storage,导入系统文件,Import system file,复制已选文件到工作区,Copy a selected file into the workspace.,是,,,,
+saf_write,文件与存储,Files and storage,另存到系统位置,Save via system picker,通过系统选择器另存工作区文件,Save a workspace file through the system picker.,是,,,,
+meeting_read,会议与转写,Meetings and transcription,读取会议,Read meeting,查看会议记录及转写,Read meeting details and transcription.,是,,,,
+meeting_summarize,会议与转写,Meetings and transcription,生成会议摘要,Summarize meeting,按会议原文总结内容,Summarize the meeting transcript.,是,,,,
+meeting_extract_actions,会议与转写,Meetings and transcription,提取会议待办,Extract meeting actions,从转写中提取待审核的行动项,Extract action items for review.,是,,,,须具备会议读取与宿主待办创建能力。
+asr_transcribe,会议与转写,Meetings and transcription,转写录音,Transcribe audio,识别已有音频中的语音,Recognize speech in an existing recording.,是,,,,
+view_image,图片与媒体,Images and media,预览图片,Preview image,在聊天中显示本机图片预览,Show a local image preview in chat.,是,是,,,
+image_meta,图片与媒体,Images and media,图片属性,Image metadata,查看尺寸、类型等元数据,Inspect image dimensions and type.,是,,,,
+image_ocr,图片与媒体,Images and media,识别图片文字,Recognize image text,在设备端提取图片文字,Extract text from an image on device.,是,,,,
+image_generate_local,图片与媒体,Images and media,端侧生成图片,Generate image on device,使用已配置的本地模型生成图片,Generate an image with a local model.,是,,,,
+image_edit_local,图片与媒体,Images and media,端侧编辑图片,Edit image on device,使用已配置的本地模型编辑图片,Edit an image with a local model.,是,,,,
+media_query,图片与媒体,Images and media,查找系统媒体,Find device media,在授权范围内查询照片、音频或视频,"Query authorized photos, audio, or video.",是,,,,
+media_import,图片与媒体,Images and media,导入系统媒体,Import device media,将已授权媒体复制到工作区,Copy authorized media into the workspace.,是,,,,
+media_probe,图片与媒体,Images and media,媒体属性,Media metadata,查看音视频时长、尺寸和类型,"Inspect media duration, size, and type.",是,,,,
+media_service_info,图片与媒体,Images and media,媒体服务配置,Media service details,查看当前媒体供应商和可选模型,Inspect media providers and available models.,是,是,,,
+media_provider_doc,图片与媒体,Images and media,媒体接口文档,Media provider documentation,核对供应商文档中的调用示例,Review request examples in provider documentation.,是,是,,,
+media_request_preview,图片与媒体,Images and media,预览媒体请求,Preview media request,离线查看生成请求的参数,Inspect generation request parameters offline.,是,是,,,
+media_template_update,图片与媒体,Images and media,更新媒体模板,Update media template,保存媒体生成请求模板,Save a media request template.,是,是,,,
+media_generate,图片与媒体,Images and media,提交媒体生成,Submit media generation,向已配置的服务提交生成任务,Submit generation to the configured service.,是,是,,,
+media_task,图片与媒体,Images and media,查看媒体任务,Check media task,查询或刷新已有生成任务,Check or refresh an existing generation task.,是,是,,,
+media_download,图片与媒体,Images and media,下载媒体结果,Download generated media,将生成结果下载到本机,Download generated media to the device.,是,是,,,
+video_project_create,视频制作,Video production,创建视频工程,Create video project,保存需求并建立视频工程,Save requirements and create a video project.,是,是,,,
+video_project,视频制作,Video production,查看视频工程,View video project,读取工程、时间线和渲染信息,"Read project details, timeline, and render information.",是,是,,,
+video_script_write,视频制作,Video production,保存视频文案,Save video script,保存逐句文案供确认,Save a line-by-line script for confirmation.,是,是,,,
+video_script_review,视频制作,Video production,查看视频文案,Review video script,展示当前文案与版本,Show the current script and version.,是,是,,,
+video_script_confirm,视频制作,Video production,确认视频文案,Confirm video script,核验用户已确认的版本,Verify the version the user confirmed.,是,是,,,
+video_code_write,视频制作,Video production,保存画面代码,Save scene code,更新视频工程的画面绘制代码,Update drawing code in the video project.,是,是,,,
+video_narrate,视频制作,Video production,生成视频配音,Generate video narration,按确认后的文案合成配音,Synthesize narration for a confirmed script.,是,是,,,
+video_narrate_retry,视频制作,Video production,重试视频配音,Retry video narration,经复核后重试指定配音任务,Retry a narration task after confirmation.,是,是,,,
+video_voice_settings,视频制作,Video production,查看配音配置,View narration settings,检查已有配音引擎和音色,Inspect narration engines and voices.,是,是,,,
+video_voice_configure,视频制作,Video production,修改配音配置,Configure narration,切换已有配音引擎或音色,Switch a configured narration engine or voice.,是,是,,,
+video_audio_import,视频制作,Video production,导入视频音频,Import video audio,为指定台词导入现有音频,Import existing audio for a script line.,是,是,,,
+video_audio_record,视频制作,Video production,录制视频配音,Record video narration,打开对话内录音控件,Open the in-chat recording controls.,是,是,,,
+video_sfx_write,视频制作,Video production,保存视频音效,Save video sound effects,设置合成音效及时间点,Set synthesized sound effects and timing.,是,是,,,仅在线会话。
+video_audio_merge,视频制作,Video production,合并视频音轨,Mix video audio,混合配音与音效并生成时间线,Combine narration and effects into a timeline.,是,是,,,
+video_frames,视频制作,Video production,渲染视频预览帧,Render preview frames,生成关键帧供核对,Render key frames for inspection.,是,是,,,
+video_render,视频制作,Video production,渲染 MP4 视频,Render MP4 video,按工程时间线编码成片,Encode the video from its project timeline.,是,是,,,
+video_task,视频制作,Video production,管理视频任务,Manage video task,查看、等待或取消指定任务,"Inspect, wait for, or cancel a specific task.",是,是,,,
+video_review,视频制作,Video production,检查视频成片,Review exported video,抽帧并检查音视频轨道,Extract frames and inspect media tracks.,是,是,,,
+video_cleanup_preview,视频制作,Video production,预览视频清理,Preview video cleanup,列出可以清理的中间产物,List intermediate outputs eligible for cleanup.,是,是,,,
+video_cleanup,视频制作,Video production,清理视频中间文件,Clean video intermediates,按已确认清单清理中间产物,Clean up the confirmed intermediate outputs.,是,是,,,
+svg_render,视频制作,Video production,渲染 SVG,Render SVG,将 SVG 转成 PNG 或 GIF,Convert SVG to PNG or GIF.,是,是,,,
+permission_status,设备与权限,Device and permissions,查看权限,Check permissions,核对应用当前系统权限,Inspect app permissions.,是,,,,
+permission_request,设备与权限,Device and permissions,申请权限,Request permission,打开指定权限的授权确认,Open a system permission prompt.,是,,,,
+request_approval,设备与权限,Device and permissions,请求单次审批,Request approval,对具体操作提示用户审批,Ask the user to approve a specific action.,是,,,,
+device_info,设备与权限,Device and permissions,设备信息,Device information,查看系统、内存与存储概况,"Inspect system, memory, and storage details.",是,,,,
+screen_capture,设备与权限,Device and permissions,屏幕截图,Capture screen,经系统授权后保存单次截图,Save a screenshot after system approval.,是,,,,
+clipboard_read,设备与权限,Device and permissions,读取剪贴板,Read clipboard,读取前台剪贴板内容,Read the foreground clipboard.,是,,,,
+clipboard_write,设备与权限,Device and permissions,写入剪贴板,Write clipboard,将指定文本复制到剪贴板,Copy text to the clipboard.,是,,,,
+intent_send,设备与权限,Device and permissions,分享内容,Share content,打开系统分享操作,Open a system share action.,是,,,,
+intent_view,设备与权限,Device and permissions,打开内容,Open content,请求其他应用查看指定内容,Ask another app to view selected content.,是,,,,
+app_list,设备与权限,Device and permissions,列出应用,List apps,查看系统可列出的应用,List apps visible to the system integration.,是,,,,
+app_launch,设备与权限,Device and permissions,启动应用,Launch app,请求系统打开已安装的应用,Ask the system to open an installed app.,是,,,,
+audit_query,设备与权限,Device and permissions,查看审计记录,Read audit log,查询脱敏工具操作历史,Inspect redacted tool activity.,是,,,,
+audit_undo,设备与权限,Device and permissions,撤销已记录操作,Undo audited change,使用撤销凭据恢复支持的变更,Revert a supported change with an undo token.,是,,,,
+system_undo,设备与权限,Device and permissions,撤销系统操作,Undo system action,撤销具备回执的系统变更,Revert a supported system change.,是,,,,
+map_open,设备与权限,Device and permissions,打开地图,Open map,在地图应用中查看地点,Show a place in a map app.,是,,,,
+location_get,设备与权限,Device and permissions,获取设备位置,Get device location,经授权获取一次大致位置,Request one approximate location with permission.,是,,,,
+calendar_query,通讯与日历,Communication and calendar,查询日历,Search calendar,查找日历中的事件,Find calendar events.,是,,,,
+calendar_insert,通讯与日历,Communication and calendar,创建日历事件,Create calendar event,向日历添加事件,Add an event to a calendar.,是,,,,
+calendar_update,通讯与日历,Communication and calendar,修改日历事件,Update calendar event,更新已存在的事件,Update an existing event.,是,,,,
+calendar_delete,通讯与日历,Communication and calendar,删除日历事件,Delete calendar event,移除指定事件,Remove a specific event.,是,,,,
+calendar_reminder,通讯与日历,Communication and calendar,管理日历提醒,Manage reminders,查看或修改事件提醒,Inspect or update event reminders.,是,,,,
+calendar_attendees,通讯与日历,Communication and calendar,管理日历参与者,Manage attendees,查看或修改事件参与者,Inspect or update event attendees.,是,,,,
+contacts_query,通讯与日历,Communication and calendar,查找联系人,Search contacts,按授权范围查找联系人,Find contacts within granted permissions.,是,,,,
+contacts_insert,通讯与日历,Communication and calendar,新建联系人,Add contact,打开系统新增联系人界面,Open the system contact editor.,是,,,,
+phone_dial,通讯与日历,Communication and calendar,拨号,Open dialer,打开系统拨号界面,Open the system dialer.,是,,,,
+calllog_query,通讯与日历,Communication and calendar,查询通话记录,Read call history,在支持的发行版中查询通话记录,Read call history on supported builds.,按条件,,,,在线标准模式仅在助手声明该工具时可用。可在极客模式显式选择。
+sms_compose,通讯与日历,Communication and calendar,撰写短信,Compose SMS,打开短信草稿界面,Open a draft in the SMS app.,是,,,,
+sms_query,通讯与日历,Communication and calendar,查询短信,Search SMS,在支持的发行版中查询短信,Search messages on supported builds.,按条件,,,,在线标准模式仅在助手声明该工具时可用。可在极客模式显式选择。
+mail_compose_intent,通讯与日历,Communication and calendar,撰写邮件草稿,Compose in mail app,打开外部应用的邮件编辑界面,Open a draft in an external mail app.,是,,,,
+mail_list,通讯与日历,Communication and calendar,列出邮件,List mail,查看本机已同步的邮件列表,List mail synced to the device.,按条件,,,,在线标准模式仅在助手声明该工具时可用。可在极客模式显式选择。
+mail_read,通讯与日历,Communication and calendar,读取邮件,Read mail,查看已同步邮件或提取指定附件,Read synced mail or retrieve a selected attachment.,按条件,,,,在线标准模式仅在助手声明该工具时可用。可在极客模式显式选择。
+mail_search,通讯与日历,Communication and calendar,搜索邮件,Search mail,查找已同步邮件,Search synced messages.,按条件,,,,在线标准模式仅在助手声明该工具时可用。可在极客模式显式选择。
+mail_send,通讯与日历,Communication and calendar,发送邮件,Send mail,经确认使用已配置邮箱发送,Send from a configured account after confirmation.,按条件,,,,在线标准模式仅在助手声明该工具时可用。可在极客模式显式选择。
+mail_reply,通讯与日历,Communication and calendar,回复邮件,Reply to mail,经确认回复指定邮件,Reply to a specific message after confirmation.,按条件,,,,在线标准模式仅在助手声明该工具时可用。可在极客模式显式选择。
+notification_post,通讯与日历,Communication and calendar,发布通知,Post notification,发送一条本机通知,Post a notification on the device.,是,,,,
+notification_list,通讯与日历,Communication and calendar,列出应用通知,List app notifications,查看本应用的通知记录,List notifications from this app.,是,,,,
+notification_listen_query,通讯与日历,Communication and calendar,查看通知数量,Count active notifications,查询白名单应用的活动通知数量,Count active notifications for an approved app.,是,,,,
+task_list,待办与自动化,Tasks and automation,对话任务清单,Chat task list,在对话中跟踪任务步骤与进度,Track steps and progress in the chat.,按条件,,,,在线须使用受支持的协议且模型声明 tools。端侧须有原生工具模板。极简不提供。
+todo_create,待办与自动化,Tasks and automation,创建待办,Create to-do,经宿主确认添加待办事项,Add a to-do after host confirmation.,按条件,,,,仅允许端侧未受限模型使用宿主待办定义。极简不提供。
+todo_query,待办与自动化,Tasks and automation,查询待办,List to-dos,查看已保存的待办,List saved to-dos.,按条件,,,,仅允许端侧未受限模型使用宿主待办定义。极简不提供。
+todo_update,待办与自动化,Tasks and automation,更新待办,Update to-do,修改指定待办的字段,Update fields on an existing to-do.,按条件,,,,仅允许端侧未受限模型使用宿主待办定义。极简不提供。
+todo_complete,待办与自动化,Tasks and automation,完成待办,Complete to-do,更新待办完成状态,Set a to-do completion status.,按条件,,,,仅允许端侧未受限模型使用宿主待办定义。极简不提供。
+todo_delete,待办与自动化,Tasks and automation,删除待办,Delete to-do,删除指定待办,Delete a specific to-do.,按条件,,,,仅允许端侧未受限模型使用宿主待办定义。极简不提供。
+todo_undo,待办与自动化,Tasks and automation,撤销待办变更,Undo to-do change,使用回执撤销待办操作,Revert a to-do change using its receipt.,按条件,,,,仅允许端侧未受限模型使用宿主待办定义。极简不提供。
+task_schedule,待办与自动化,Tasks and automation,安排系统任务,Schedule task,安排一个宿主支持的定时操作,Schedule a supported device task.,是,,,,
+task_cancel,待办与自动化,Tasks and automation,取消定时任务,Cancel scheduled task,取消指定的已安排任务,Cancel a specific scheduled task.,是,,,,
+automation_create,待办与自动化,Tasks and automation,创建自动化,Create automation,经确认保存后台规则,Save a background rule after confirmation.,是,,,,
+automation_list,待办与自动化,Tasks and automation,列出自动化,List automations,查看设备上的自动化规则,List automation rules on the device.,是,,,,
+automation_run_log,待办与自动化,Tasks and automation,查看自动化记录,Automation activity,查询规则的运行状态,Check rule execution history.,是,,,,
+automation_disable,待办与自动化,Tasks and automation,切换自动化,Toggle automation,暂停或重新启用规则,Pause or reactivate an automation rule.,是,,,,
+script_register,开发与脚本,Development and scripts,注册脚本,Register script,保存受限脚本和工具调用清单,Save a sandboxed script and its tool list.,按条件,,,,由现有脚本开关决定是否注册。
+script_list,开发与脚本,Development and scripts,列出脚本,List scripts,查看已注册脚本,List registered scripts.,按条件,,,,由现有脚本开关决定是否注册。
+script_remove,开发与脚本,Development and scripts,移除脚本,Remove script,移除指定脚本的注册,Remove a script registration.,按条件,,,,由现有脚本开关决定是否注册。
+termux_status,开发与脚本,Development and scripts,Termux 状态,Termux status,查看 Termux 状态或已有任务回执,Check Termux status or an existing task receipt.,按条件,,,,执行受现有 Termux 授权、安装与审批限制。
+termux_prepare,开发与脚本,Development and scripts,准备 Termux,Prepare Termux,通过应用流程准备 Termux,Open the app workflow for setting up Termux.,按条件,,,,执行受现有 Termux 授权、安装与审批限制。
+termux_run,开发与脚本,Development and scripts,运行 Termux 任务,Run Termux task,通过已授权的 Termux 运行任务,Run a task through authorized Termux integration.,按条件,,,,执行受现有 Termux 授权、安装与审批限制。
+termux_cancel,开发与脚本,Development and scripts,取消 Termux 任务,Cancel Termux task,请求停止受管的 Termux 任务,Request cancellation of a managed Termux task.,按条件,,,,执行受现有 Termux 授权、安装与审批限制。
+apk_development_guide,开发与脚本,Development and scripts,APK 开发指引,APK development guide,查看端侧 APK 开发流程,Read the on-device APK development workflow.,按条件,,,,受现有开发能力和审批限制。
+apk_workspace_status,开发与脚本,Development and scripts,APK 工作区状态,APK workspace status,查看工程路径和授权,Inspect project paths and permissions.,按条件,,,,受现有开发能力和审批限制。
+apk_toolchain_status,开发与脚本,Development and scripts,APK 工具链状态,APK toolchain status,查看已配置工具链的状态,Inspect the configured toolchain status.,按条件,,,,受现有开发能力和审批限制。
+apk_toolchain_prepare,开发与脚本,Development and scripts,准备 APK 工具链,Prepare APK toolchain,打开工具链准备流程,Open toolchain setup.,按条件,,,,受现有开发能力和审批限制。
+apk_toolchain_check,开发与脚本,Development and scripts,检查 APK 工具链,Check APK toolchain,运行应用内的工具链自检,Run the app toolchain self-check.,按条件,,,,受现有开发能力和审批限制。
+apk_project_create,开发与脚本,Development and scripts,创建 APK 工程,Create APK project,从模板创建端侧工程,Create an on-device project from a template.,按条件,,,,受现有开发能力和审批限制。
+apk_project_file,开发与脚本,Development and scripts,管理 APK 工程文件,Manage APK project files,列出、读取或保存源码,"List, read, or save source files.",按条件,,,,受现有开发能力和审批限制。
+apk_test,开发与脚本,Development and scripts,测试 APK 工程,Test APK project,运行工程的已有逻辑测试,Run the existing project logic tests.,按条件,,,,受现有开发能力和审批限制。
+apk_build,开发与脚本,Development and scripts,构建 APK,Build APK,编译并生成 APK 产物,Compile the project and produce an APK.,按条件,,,,受现有开发能力和审批限制。
+apk_install,开发与脚本,Development and scripts,安装 APK,Install APK,打开系统安装确认界面,Open the system installation confirmation.,按条件,,,,受现有开发能力和审批限制。
+apk_app_status,开发与脚本,Development and scripts,查询 APK 安装状态,Check installed app,核对应用版本和启动入口,"Check installation, version, and launch entry.",按条件,,,,受现有开发能力和审批限制。
+apk_run,开发与脚本,Development and scripts,启动工程应用,Launch project app,请求系统打开已安装的工程应用,Ask the system to open the installed project app.,按条件,,,,受现有开发能力和审批限制。
+skill_create,开发与脚本,Development and scripts,创建自定义技能,Create custom skill,保存供极客模式使用的技能,Save a skill for Geek mode.,仅极客,,,,仅极客模式且模型工具未受限。
+deepseek_fetch,DeepSeek 服务,DeepSeek services,DeepSeek 网页读取,DeepSeek page reader,通过 DeepSeek 提取网页正文,Extract web page content with DeepSeek.,按条件,,,,受 DeepSeek 总开关、模型授权和可用凭据限制。
+deepseek_ocr,DeepSeek 服务,DeepSeek services,DeepSeek OCR,DeepSeek OCR,通过 DeepSeek 识别文档或图片,Recognize documents or images with DeepSeek.,按条件,,,,受 DeepSeek 总开关、模型授权和可用凭据限制。
+deepseek_file_analyze,DeepSeek 服务,DeepSeek services,DeepSeek 文件分析,DeepSeek file analysis,经审批提交文件并分析内容,Submit and analyze a file after approval.,按条件,,,,受 DeepSeek 总开关、模型授权和可用凭据限制。
+deepseek_files,DeepSeek 服务,DeepSeek services,DeepSeek 文件列表,DeepSeek file list,查看账户已上传文件,List files uploaded to the account.,按条件,,,,受 DeepSeek 总开关、模型授权和可用凭据限制。
+deepseek_file_delete,DeepSeek 服务,DeepSeek services,删除 DeepSeek 文件,Delete DeepSeek file,经审批移除已上传文件,Remove an uploaded file after approval.,按条件,,,,受 DeepSeek 总开关、模型授权和可用凭据限制。
+deepseek_balance,DeepSeek 服务,DeepSeek services,DeepSeek 余额,DeepSeek balance,查询服务账户余额,Check the service account balance.,按条件,是,,,受 DeepSeek 总开关、模型授权和可用凭据限制。
+deepseek_models,DeepSeek 服务,DeepSeek services,DeepSeek 模型,DeepSeek models,列出服务的可用模型,List available service models.,按条件,,,,受 DeepSeek 总开关、模型授权和可用凭据限制。
+mcp_add,MCP,MCP,登记 MCP 服务器,Register MCP server,在现有审批与隐私条件下登记端点,Register an endpoint subject to existing approvals and privacy controls.,仅极客,,,,仅极客模式且模型工具未受限。
+mcp_<命名空间>_<工具名>,MCP,MCP,动态 MCP 工具,Discovered MCP tool,读取服务目录后动态列出,Listed after approved discovery,按条件,,,,仅未受限模型的标准或极客模式。在已有聊天槽位、服务器和单项均启用、名称无冲突且通过授权时可用。
+script_<名称>,开发与脚本,Development and scripts,已注册脚本,Registered script,以已注册脚本定义为准,Uses the registered script definition,按条件,,,,由现有脚本开关控制。在自定义白名单中须明确选择对应 ID。

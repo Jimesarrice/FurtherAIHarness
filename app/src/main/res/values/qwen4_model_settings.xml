@@ -1,0 +1,35 @@
+<resources>
+    <string name="qwen4_download_title">下载 Qwen4-35B MobiInfer</string>
+    <string name="qwen4_import_folder">离线导入 Qwen4-35B 模型目录</string>
+    <string name="qwen4_runtime_title">Qwen4 MobiInfer 后端</string>
+    <string name="qwen4_runtime_requirements">仅检查运行内存是否达到 16 GB。实际推理能否运行取决于设备驱动和 MobiInfer 运行库。</string>
+    <string name="qwen4_runtime_eligible">运行内存符合要求。开始聊天时初始化 MobiInfer。</string>
+    <string name="qwen4_chat_scope">聊天输入支持文本，工具调用限于已启用的文档、搜索及基础工具。</string>
+    <string name="qwen4_context">上下文上限</string>
+    <string name="local_backend_gguf">通用 GGUF 后端</string>
+    <string name="local_backend_gguf_hint">根据设备和模型的内存预算自动选择 Hexagon NPU、GPU 或 CPU。加速后端无法加载时会尝试回退。</string>
+    <string name="local_backend_preview">所选模型的后端预览</string>
+    <string name="local_backend_detected">检测到的加速后端</string>
+    <string name="local_backend_no_accelerator">未检测到</string>
+    <string name="local_backend_checking">正在检查兼容性…</string>
+    <string name="local_backend_hexagon">Hexagon NPU</string>
+    <string name="local_model_unavailable">%1$s · 当前设备或安装包不可运行</string>
+    <string name="local_model_needs_repair">%1$s · 未就绪（可删除后重新导入）</string>
+    <string name="qwen4_download_size">约 22.25 GiB</string>
+    <string name="qwen4_check_download_error">无法检查下载条件。</string>
+    <string name="qwen4_download_failed">Qwen4 下载失败。</string>
+    <string name="qwen4_download_repair">已存储，需修复</string>
+    <string name="qwen4_download_unavailable">已存储，运行内存需达到 16 GB</string>
+    <string name="qwen4_source_modelscope">魔塔（ModelScope）</string>
+    <string name="qwen4_builtin_sources">内置下载源：%1$s</string>
+    <string name="qwen4_custom_source">从自定义 HTTPS 源下载</string>
+    <string name="qwen4_custom_root">HTTPS 模型根地址</string>
+    <string name="qwen4_custom_source_hint">填写直接包含 models/ 和 experts-htp-tiled/ 的 HTTPS 根地址。请移除登录凭据、查询参数和片段。</string>
+    <string name="qwen4_confirm_download">模型大小%1$s。建议使用 Wi-Fi。取消后可保留已下载数据，再次开始时继续下载。</string>
+    <string name="qwen4_resume_download">继续下载</string>
+    <string name="qwen4_clear_partial">清除 Qwen4 下载缓存</string>
+    <string name="qwen4_confirm_clear_partial">清除缓存后，下次下载将从头开始。</string>
+    <string name="qwen4_partial_delete_error">无法清除 Qwen4 下载缓存。</string>
+    <string name="qwen4_transfer_stats">%1$s / %2$s · %3$d%%</string>
+    <string name="qwen4_import_hint">离线导入 Qwen4 时，请选择包含 models/ 和 experts-htp-tiled/ 的模型根目录。</string>
+</resources>

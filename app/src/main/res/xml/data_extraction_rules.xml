@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  备份/换机迁移一律排除（计划书 §6.1：密钥与对话不出设备）。
+  allowBackup=false 已关掉云备份；API 31+ 的「设备到设备迁移」是另一条通道，
+  必须靠 data_extraction_rules 显式排除，否则密钥密文与会话库会被搬到新机。
+  密文搬过去也解不开（Keystore 密钥不可导出），只会留下一堆坏数据，不如根本不搬。
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </device-transfer>
+</data-extraction-rules>

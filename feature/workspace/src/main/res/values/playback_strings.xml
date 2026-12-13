@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_timestamp">播放原录音，%1$s</string>
+    <string name="playback_play">播放</string>
+    <string name="playback_pause">暂停</string>
+    <string name="playback_rewind">后退 10 秒</string>
+    <string name="playback_forward">前进 10 秒</string>
+    <string name="playback_seek">片段播放进度</string>
+    <string name="playback_position">%1$.1f / %2$.1f 秒</string>
+    <string name="playback_checking">正在核验原录音片段…</string>
+    <string name="playback_integrity">原录音片段未通过完整性核验，无法播放。</string>
+    <string name="playback_missing">找不到这段原录音，时间戳已改为纯文本。</string>
+    <string name="playback_recording">正在录音，停止或暂停录音后才能回放。</string>
+    <string name="playback_focus">音频被其他应用占用。请手动继续播放。</string>
+    <string name="playback_output">无法播放原录音。请检查音频输出后重试。</string>
+    <string name="playback_expired">会议或原录音已变化。请重新打开会议后再试。</string>
+</resources>

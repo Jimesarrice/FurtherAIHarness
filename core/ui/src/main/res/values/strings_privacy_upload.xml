@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_upload_title">本地内容发送范围</string>
+    <string name="privacy_upload_allow">默认允许</string>
+    <string name="privacy_upload_ask">每次批准</string>
+    <string name="privacy_upload_local_only">仅端侧处理</string>
+    <string name="privacy_upload_unselected">当前沿用默认值。在线模型可以接收本地内容，联网工具发送前会询问。选择「默认允许」可同时授权常规工具发送。</string>
+    <string name="privacy_upload_allow_description">允许在线模型和常规联网工具发送本地内容。仍适用工具操作审批、系统权限和敏感目的地的逐次确认。</string>
+    <string name="privacy_upload_ask_description">每次向在线模型或通过联网工具发送本地内容前，按目标询问。</string>
+    <string name="privacy_upload_local_only_description">本地内容仅在设备上处理。禁止向在线模型或通过联网工具发送。</string>
+    <string name="privacy_upload_title_and_reply">本地内容：%1$s\n接收模型：%2$s\n允许此模型生成会话标题并回答？标题和回答可能分别发送一次。有文字时，标题请求不含附件。</string>
+    <string name="privacy_upload_model_approval">本地内容：%1$s
+接收模型：%2$s
+允许本次发送？</string>
+    <string name="privacy_tool_restricted">工具 %1$s 未获本地内容发送授权。请在隐私设置中选择范围，或在本次询问中允许。</string>
+</resources>

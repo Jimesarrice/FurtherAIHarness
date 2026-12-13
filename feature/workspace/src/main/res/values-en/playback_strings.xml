@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_timestamp">Play original recording, %1$s</string>
+    <string name="playback_play">Play</string>
+    <string name="playback_pause">Pause</string>
+    <string name="playback_rewind">Go back 10 seconds</string>
+    <string name="playback_forward">Go forward 10 seconds</string>
+    <string name="playback_seek">Clip playback position</string>
+    <string name="playback_position">%1$.1f / %2$.1f sec</string>
+    <string name="playback_checking">Verifying the original recording clip…</string>
+    <string name="playback_integrity">This clip failed its integrity check and cannot be played.</string>
+    <string name="playback_missing">The original clip is missing. Its timestamp is now plain text.</string>
+    <string name="playback_recording">Playback is unavailable during recording. Pause or stop recording first.</string>
+    <string name="playback_focus">Another app is using audio. Press Play to continue.</string>
+    <string name="playback_output">Could not play the original recording. Check audio output and try again.</string>
+    <string name="playback_expired">The meeting or recording changed. Reopen the meeting and try again.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s7_workspace_scan">扫描文档</string>
+    <plurals name="s7_meeting_review_count">
+        <item quantity="other">会议待办与日程 · %1$d 项建议</item>
+    </plurals>
+</resources>

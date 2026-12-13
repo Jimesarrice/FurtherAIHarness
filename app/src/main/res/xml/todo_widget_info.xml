@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/todo_widget_description"
+    android:initialLayout="@layout/todo_widget"
+    android:minWidth="210dp"
+    android:minHeight="196dp"
+    android:previewLayout="@layout/todo_widget"
+    android:resizeMode="horizontal"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

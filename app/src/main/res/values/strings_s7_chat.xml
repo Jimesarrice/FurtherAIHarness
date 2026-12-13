@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s7_scan_title">文档扫描</string>
+    <string name="s7_scan_original">原图</string>
+    <string name="s7_scan_color">增强彩色</string>
+    <string name="s7_scan_capture_error">无法处理照片</string>
+    <string name="s7_scan_save_error">无法保存 PDF</string>
+    <string name="s7_scan_share_error">无法分享 PDF</string>
+    <string name="s7_scan_saved">已保存到文件：%1$s</string>
+    <string name="s7_scan_text_pages">%1$d / %2$d 页含可搜索文字</string>
+    <string name="s7_scan_partial_text">部分字符无法加入文字层</string>
+    <string name="s7_scan_share">分享 PDF</string>
+    <string name="s7_scan_empty">拍摄第一张文档照片</string>
+    <string name="s7_scan_page">第 %1$d 页</string>
+    <string name="s7_scan_move_up">上移一页</string>
+    <string name="s7_scan_move_down">下移一页</string>
+    <string name="s7_scan_delete">删除此页</string>
+    <string name="s7_scan_add_page">拍摄下一页</string>
+    <string name="s7_scan_save">保存 PDF</string>
+    <string name="s7_scan_keep_page">保留此页</string>
+</resources>

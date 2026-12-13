@@ -1,0 +1,9 @@
+<resources>
+    <string name="s7_default_provider">Default provider</string>
+    <string name="s7_set_default_provider">Set default provider</string>
+    <string name="s7_default_model">Default model</string>
+    <string name="s7_set_default_model">Set default model</string>
+    <string name="s7_reorder">Hold and drag to reorder</string>
+    <string name="s7_move_up">Move up</string>
+    <string name="s7_move_down">Move down</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="todo_widget_title">今日待办</string>
+    <string name="todo_widget_description">只读显示今天到期或已逾期的待办摘要。标题会显示在主屏幕上。</string>
+    <string name="todo_widget_empty">没有今天到期或已逾期的待办。</string>
+    <string name="todo_widget_error">暂时无法加载待办。</string>
+    <string name="todo_widget_overdue_at">已逾期 · %1$s %2$s</string>
+    <string name="todo_widget_due_at">今天到期 · %1$s %2$s</string>
+    <string name="todo_widget_untitled">无标题待办</string>
+    <color name="todo_widget_surface">#F4F4F6</color>
+    <color name="todo_widget_foreground">#1A1B1E</color>
+    <color name="todo_widget_secondary">#4B4C53</color>
+</resources>

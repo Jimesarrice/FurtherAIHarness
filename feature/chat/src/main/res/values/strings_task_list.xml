@@ -1,0 +1,15 @@
+<resources>
+    <string name="chat_task_list_title">任务清单</string>
+    <string name="chat_task_list_summary">已完成 %1$d/%2$d · %3$s</string>
+    <string name="chat_task_list_pending">待开始</string>
+    <string name="chat_task_list_in_progress">进行中</string>
+    <string name="chat_task_list_completed">已完成</string>
+    <string name="chat_task_list_blocked">受阻</string>
+    <string name="chat_task_list_unfinished">未完成</string>
+    <string name="chat_task_list_interrupted">已中断</string>
+    <string name="chat_task_list_current">当前：%1$s</string>
+    <string name="chat_task_list_last_active">最后进行到：%1$s</string>
+    <string name="chat_task_list_collapse">收起</string>
+    <string name="chat_task_list_expand">展开</string>
+    <string name="chat_task_list_item">%1$s：%2$s</string>
+</resources>

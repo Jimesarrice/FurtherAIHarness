@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_review_title">审阅会议行动项</string>
+    <string name="meeting_review_notice">这些建议尚未确认，也未创建任何事项。</string>
+    <string name="meeting_review_loading">正在准备会议行动项建议…</string>
+    <string name="meeting_review_unavailable">会议行动项建议暂不可用。</string>
+    <string name="meeting_review_empty">没有提出行动项。</string>
+    <string name="meeting_review_todo">待办建议</string>
+    <string name="meeting_review_schedule">日程建议</string>
+    <string name="meeting_review_assignee">负责人：%1$s</string>
+    <string name="meeting_review_due">截止时间：%1$s</string>
+    <string name="meeting_review_time">建议时间：%1$s</string>
+    <string name="meeting_review_unknown">未知</string>
+    <string name="meeting_review_uncertainties">已报告的不确定之处</string>
+    <string name="meeting_review_no_uncertainties">未报告不确定之处，这并不表示建议已得到核实。</string>
+    <string name="meeting_review_show_quotes">显示转写引用</string>
+    <string name="meeting_review_hide_quotes">收起转写引用</string>
+</resources>

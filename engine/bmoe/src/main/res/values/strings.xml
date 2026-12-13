@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bmoe_channel_name">局域网模型服务</string>
+    <string name="bmoe_channel_desc">手机运行大模型并对局域网提供 OpenAI 兼容 API</string>
+    <string name="bmoe_notification_title">BigMoeOnEdge 局域网服务</string>
+    <string name="bmoe_notification_stop">停止</string>
+</resources>

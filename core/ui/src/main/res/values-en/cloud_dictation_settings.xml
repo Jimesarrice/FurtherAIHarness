@@ -1,0 +1,4 @@
+<resources>
+    <string name="settings_cloud_dictation">Offer cloud per-utterance dictation</string>
+    <string name="settings_cloud_dictation_hint">Off by default. Turning this on only shows the option in chat. Each recording still asks you to confirm the recipient before sending any speech audio.</string>
+</resources>

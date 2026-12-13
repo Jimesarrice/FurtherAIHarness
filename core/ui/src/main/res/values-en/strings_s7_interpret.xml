@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="interpret_languages">Languages</string>
+    <string name="interpret_default_languages">Default languages</string>
+    <string name="interpret_pair_zh_en">Chinese ↔ English</string>
+    <string name="interpret_pair_zh_ja">Chinese ↔ Japanese</string>
+    <string name="interpret_pair_en_ja">English ↔ Japanese</string>
+    <string name="interpret_russian_unavailable">Russian unavailable: the interpretation recognizers do not support it.</string>
+    <string name="interpret_sensevoice_needed">This language needs SenseVoice. Install it in Model downloads.</string>
+    <string name="interpret_decoding">Recognizing…</string>
+    <string name="interpret_caption_direction">%1$s → %2$s</string>
+    <string name="interpret_caption_edit">Correct original text</string>
+    <string name="interpret_caption_original">Original text</string>
+    <string name="interpret_caption_edited">Corrected</string>
+    <string name="interpret_caption_retranslating">Retranslating…</string>
+    <string name="interpret_caption_awaiting_retranslation">Waiting to retranslate</string>
+    <string name="interpret_caption_edit_too_long">Original text must be %1$d characters or fewer.</string>
+    <string name="interpret_caption_speak">Read this translation</string>
+    <string name="interpret_caption_speech_stop">Stop reading</string>
+    <string name="interpret_caption_speech_loading">Generating speech; tap to cancel</string>
+    <string name="interpret_caption_speech_memory">Not enough memory to read this caption.</string>
+    <string name="interpret_caption_speech_model">Install Qwen3-TTS from Settings → Model downloads.</string>
+    <string name="interpret_caption_speech_failed">Could not read this caption.</string>
+</resources>

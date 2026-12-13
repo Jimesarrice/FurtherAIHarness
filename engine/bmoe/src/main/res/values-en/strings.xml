@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bmoe_channel_name">LAN model server</string>
+    <string name="bmoe_channel_desc">Run a large model on this phone and serve an OpenAI-compatible API on the LAN</string>
+    <string name="bmoe_notification_title">BigMoeOnEdge LAN server</string>
+    <string name="bmoe_notification_stop">Stop</string>
+</resources>

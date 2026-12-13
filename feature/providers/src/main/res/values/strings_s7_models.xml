@@ -1,0 +1,9 @@
+<resources>
+    <string name="s7_default_provider">默认供应商</string>
+    <string name="s7_set_default_provider">设为默认供应商</string>
+    <string name="s7_default_model">默认模型</string>
+    <string name="s7_set_default_model">设为默认模型</string>
+    <string name="s7_reorder">长按拖动排序</string>
+    <string name="s7_move_up">上移</string>
+    <string name="s7_move_down">下移</string>
+</resources>

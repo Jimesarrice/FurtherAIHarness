@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_chat_project">工程：%1$s · %2$s · 文案版本 %3$s</string>
+    <string name="video_chat_record_hint">点击开始才会启用麦克风。停止后保存到当前工程；离开应用时停止并保存，最长10分钟。</string>
+    <string name="video_chat_import_hint">选择本句音频，原文件保留；导入后继续在本对话合并和渲染。</string>
+    <string name="video_chat_recording">正在录音…</string>
+    <string name="video_chat_stop_recording">停止并保存</string>
+    <string name="video_chat_start_recording">开始录音</string>
+    <string name="video_chat_pick_audio">选择音频文件</string>
+    <string name="video_chat_microphone_denied">未授予麦克风权限，没有开始录音；可取消后改用音频导入或TTS。</string>
+
+    <string name="media_provider_docs_title">供应商接入文档</string>
+    <string name="media_provider_docs_privacy_hint">核对将交给执行模型的文档文字。不要导入密钥、个人数据或私有链接。</string>
+    <string name="media_provider_docs_return">返回文档</string>
+    <string name="media_provider_docs_confirm">确认导入</string>
+    <string name="media_provider_docs_reload">重新加载</string>
+    <string name="media_provider_docs_reading">正在读取…</string>
+    <string name="media_provider_docs_preview">预览导入内容</string>
+    <string name="media_provider_docs_http_error">文档打开失败（HTTP %1$d）。可重新加载，或取消后粘贴脱敏示例。</string>
+    <string name="media_provider_docs_load_error">无法打开文档，请检查网络或文档访问权限。</string>
+    <string name="media_provider_docs_read_error">未能读取同域文档正文。请等待页面加载完成后再试，或粘贴脱敏示例。</string>
+
+    <string name="pdf_sign_title">PDF 签名</string>
+    <string name="pdf_sign_pad_hint">在下方空白区域手写签名。这是可视签名图片，不是数字证书签名；确认位置前不会写入文件。</string>
+    <string name="pdf_sign_clear">清除重写</string>
+    <string name="pdf_sign_use_saved">使用已保存的签名</string>
+    <string name="pdf_sign_next">下一步：选择位置</string>
+    <string name="pdf_sign_place_hint">第 %1$d 页：拖动签名到合适位置，用滑块调整大小，确认后才会写入。</string>
+    <string name="pdf_sign_size">签名宽度</string>
+    <string name="pdf_sign_save">加密保存此签名，供下次使用</string>
+    <string name="pdf_sign_back">返回手写</string>
+    <string name="pdf_sign_confirm">确认并签名</string>
+    <string name="pdf_sign_render_error">无法预览该页，请取消后检查文件。</string>
+
+    <string name="doc_scan_title">扫描文档 · 第 %1$d 页</string>
+    <string name="doc_scan_corners">拖动四个角点，使边框贴合纸张。</string>
+    <string name="doc_scan_corners_fallback">未找到足够大的纸张边框。请拖动四角，使边框贴合纸张。</string>
+    <string name="doc_scan_corners_invalid">四角不能交叉，且须围住足够大的区域。</string>
+    <string name="doc_scan_preview_failed">无法显示预览。请取消扫描，或重拍本页。</string>
+    <string name="doc_scan_image_preview_failed">无法显示预览。请取消扫描并检查图片。</string>
+    <string name="doc_scan_color">彩色</string>
+    <string name="doc_scan_gray">灰度</string>
+    <string name="doc_scan_bw">黑白</string>
+    <string name="doc_scan_take_next">再拍一页</string>
+    <string name="doc_scan_retake">重拍本页</string>
+    <string name="doc_scan_next_image">下一页</string>
+    <string name="doc_scan_finish">完成</string>
+    <string name="doc_scan_cancel">取消</string>
+</resources>

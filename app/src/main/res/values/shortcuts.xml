@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 桌面长按快捷方式 -->
+    <string name="shortcut_new_chat">新对话</string>
+    <string name="shortcut_new_chat_long">新建对话</string>
+    <string name="shortcut_record_meeting">记会议</string>
+    <string name="shortcut_record_meeting_long">新建会议记录</string>
+    <!-- 快捷设置磁贴 -->
+    <string name="tile_record_meeting">记会议</string>
+</resources>
